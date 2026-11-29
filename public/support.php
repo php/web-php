@@ -43,6 +43,15 @@ site_header(
 
 <p>You casn find the PHP community both online and in-person.</p>
 
+<h2 id="in-person">In-Person</h2>
+
+<p>
+ See <a href="http://php.ug/">PHP.ug</a> for a directory of active regional PHP user groups.
+</p>
+<p>
+ PHP also has a number of  <a href="/conferences/">conferences</a> around the world organized by various members of its community.
+</p>
+
 <h2 id="online">Online</h2>
 
 <ul>
@@ -68,15 +77,6 @@ site_header(
   <strong>Stack Overflow:</strong> browse or ask questions using the <a href="https://stackoverflow.com/questions/tagged/php">php tag</a>.
  </li>
 </ul>
-
-<h2 id="user-groups-events">In-Person</h2>
-
-<p>
- See <a href="http://php.ug/">PHP.ug</a> for a directory of active regional PHP user groups.
-</p>
-<p>
- PHP also has a number of  <a href="/conferences/">conferences</a> around the world organized by various members of its community.
-</p>
 
 <h2 id="archive">Archive (Legacy Resources)</h2>
 
