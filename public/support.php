@@ -56,8 +56,7 @@ site_header(
 </p>
 <ul>
  <li>Find a user group near you on <a href="http://php.ug/">PHP.ug</a>.</li>
- <li>Browse upcoming events on the <a href="/cal.php">event calendar</a>.</li>
- <li>Want to list an event? Submit it <a href="/submit-event.php">here</a>.</li>
+ <li>See upcoming conferences around the world on the <a href="/conferences/">conferences page</a>.</li>
 </ul>
 
 <h2 id="archive">Archive (Legacy Resources)</h2>
