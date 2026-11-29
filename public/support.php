@@ -1,6 +1,31 @@
 <?php
+
+use phpweb\News\ConferenceSchedule;
+use phpweb\News\NewsHandler;
+
 $_SERVER['BASE_PAGE'] = 'support.php';
 require_once __DIR__ . '/../include/prepend.inc';
+
+// Sidebar teaser with the same upcoming conferences as listed on the conferences page.
+$schedule = new ConferenceSchedule((new NewsHandler())->getConferences(), gmdate('Y-m-d'));
+$upcomingConferenceLinks = '';
+foreach ($schedule->upcomingConferences as $conference) {
+    $link = preg_replace('~^(http://php.net/|https://www.php.net/)~', '', $conference['id']);
+    $upcomingConferenceLinks .= sprintf(
+        "\n      <li><a href=\"%s\">%s</a></li>",
+        $conference['newsImage']['link'] ?? $link,
+        $conference['title'],
+    );
+}
+
+$upcomingConferencesPanel = $upcomingConferenceLinks === '' ? '' : '
+<div class="panel">
+  <div class="headline">Upcoming conferences</div>
+  <div class="body">
+    <ul>' . $upcomingConferenceLinks . '
+    </ul>
+  </div>
+</div>';
 
 $SIDEBAR_DATA = '
 <div class="panel">
@@ -11,7 +36,7 @@ $SIDEBAR_DATA = '
     <li><a href="#online-communities">Online Communities</a></li>
     </ul>
   </div>
-</div>
+</div>' . $upcomingConferencesPanel . '
 <div class="panel">
     <div class="headline">Issues with this site</div>
     <div class="body">
