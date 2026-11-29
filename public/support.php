@@ -68,17 +68,20 @@ site_header(
 
 <h2 id="in-person">User Groups & Events</h2>
 
-<p>
- See <a href="http://php.ug/">PHP.ug</a> for a world map of active PHP user groups, including when their next events are held.
- You can also <a href="https://php.ug/ug/promote">add your user group</a> to the directory.
-</p>
-<p>
- PHP also has a number of  <a href="/conferences/">conferences</a> around the world organized by various members of its community.
- See the sidebar of this page for upcoming events. If you want to add your PHP-related conference to the list,
- <a href="https://wiki.php.net/conferences">follow these instructions</a>.
-</p>
+<p>Connect with local and regional PHP User Groups and find upcoming meetups, conferences, and training sessions:</p>
+
+<ul>
+    <li><strong><a href="http://php.ug/">PHP.ug</a>:</strong> a world map of active PHP user groups, including when their next events are held.
+    You can also <a href="https://php.ug/ug/promote">add your user group</a> to the directory.</li>
+</ul><ul>
+    <li><strong><a href="/conferences/">Conferences</a>:</strong> organized by various members of its community.
+    See the sidebar of this page for upcoming events. To add your PHP-related conference to the list,
+    <a href="https://wiki.php.net/conferences">follow these instructions</a>.</li>
+</ul>
 
 <h2 id="online">Online Communities</h2>
+
+<p>For day-to-day help and troubleshooting, the broader PHP community is very active in a few places:</p>
 
 <ul>
  <li>
