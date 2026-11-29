@@ -73,8 +73,8 @@
                         <h3>Learn</h3>
                         <ul role="list">
                             <li><a href="/docs.php">Documentation</a></li>
-                            <li><a href="/get-involved.php">Get Involved</a></li>
-                            <li><a href="/support.php">Help</a></li>
+                            <li><a href="/get-involved.php">Contributing</a></li>
+                            <li><a href="/support.php">Community</a></li>
                         </ul>
                     </div>
                 </div>
