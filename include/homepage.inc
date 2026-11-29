@@ -119,7 +119,7 @@ function homepage_release_url(string $branch): ?string
 }
 
 /**
- * @return array{width: int, releases: list<array{branch: string, label: string, title: string, url: ?string, major: bool, left: int, timestamp: int}>, years: list<array{year: int, left: int}>}
+ * @return array{width: int, releases: list<array{branch: string, label: string, title: string, released: string, url: ?string, major: bool, left: int, timestamp: int}>, years: list<array{year: int, left: int}>}
  */
 function homepage_release_history(): array
 {
