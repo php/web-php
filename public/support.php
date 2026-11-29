@@ -7,9 +7,8 @@ $SIDEBAR_DATA = '
   <div class="headline">Table of Contents</div>
   <div class="body">
     <ul>
-      <li><a href="#online">Online</a></li>
-      <li><a href="#user-groups-events">User Groups &amp; Events</a></li>
-      <li><a href="#archive">Archive (Legacy resources)</a></li>
+    <li><a href="#user-groups-events">User Groups &amp; Events</a></li>
+    <li><a href="#online-communities">Online Communities</a></li>
     </ul>
   </div>
 </div>
@@ -41,18 +40,16 @@ site_header(
 );
 ?>
 
-<p>You casn find the PHP community both online and in-person.</p>
-
-<h2 id="in-person">In-Person</h2>
+<h2 id="in-person">User Groups & Events</h2>
 
 <p>
- See <a href="http://php.ug/">PHP.ug</a> for a directory of active regional PHP user groups.
+ See <a href="http://php.ug/">PHP.ug</a> for a world map of active PHP user groups, including when their next events are held.
 </p>
 <p>
  PHP also has a number of  <a href="/conferences/">conferences</a> around the world organized by various members of its community.
 </p>
 
-<h2 id="online">Online</h2>
+<h2 id="online">Online Communities</h2>
 
 <ul>
  <li>
@@ -77,24 +74,11 @@ site_header(
   <strong>Stack Overflow:</strong> browse or ask questions using the <a href="https://stackoverflow.com/questions/tagged/php">php tag</a>.
  </li>
 </ul>
-
-<h2 id="archive">Archive (Legacy Resources)</h2>
-
-<h3 id="mailing-lists">Mailing Lists</h3>
-<p>
- Historically, a number of mailing lists were devoted to talking about PHP and related projects. While
- many are no longer active, you can still find their descriptions and archives on <a href="mailing-lists.php">this page</a>.
-</p>
-
-<h3 id="newsgroups">Newsgroups</h3>
-<p>
- There was a PHP language NNTP newsgroup at comp.lang.php, and many of our support mailing
- lists are also reflected onto our news server at <a href="news://news.php.net">news://news.php.net/</a>.
- The server also has a read only web interface at
- <a href="https://news-web.php.net/">https://news-web.php.net/</a>.
-</p>
-<p>
- Please note that these are legacy resources and primarily useful for historical reference.
-</p>
+<ul>
+ <li>
+  <strong>Mailing Lists:</strong> less active outside the Internals list (viewable at <a href="https://externals.io">externals.io</a>).
+  See descriptions and archives of all mailing lists at <a href="https://news-web.php.net/">news-web.php.net</a>.
+ </li>
+</ul>
 
 <?php site_footer(['sidebar' => $SIDEBAR_DATA]); ?>
