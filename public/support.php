@@ -3,39 +3,49 @@ $_SERVER['BASE_PAGE'] = 'support.php';
 require_once __DIR__ . '/../include/prepend.inc';
 
 $SIDEBAR_DATA = '
-<div class="panel" style="position:fixed">
+<div class="panel">
   <div class="headline">Table of Contents</div>
   <div class="body">
     <ul>
       <li><a href="#online">Online</a></li>
       <li><a href="#user-groups-events">User Groups &amp; Events</a></li>
       <li><a href="#archive">Archive (Legacy resources)</a></li>
-      <!-- Purposefully no link to the webmasters -->
     </ul>
   </div>
+</div>
+<div class="panel">
+    <div class="headline">Issues with this site</div>
+    <div class="body">
+      <p>This site is open-source, with source code hosted on
+      <a href="https://github.com/php/web-php">GitHub</a>.
+      </p>
+      <p>
+      If you have a problem or suggestion in connection with the PHP.net
+      website, <a href="/contact.php">please contact the webmasters</a>
+      or file an issue on GitHub,</a>.
+      </p>
+      <p>
+      If you have problems setting up PHP or using some functionality,
+      refer to the documentation or use one of the other resources on this page
+      instead of contacting the webmasters.
+      </p>
+    </div>
 </div>
 ';
 
 site_header(
-    'Getting Help',
+    'Community',
     [
         'current' => 'help',
     ],
 );
 ?>
 
+<p>You casn find the PHP community both online and in-person.</p>
+
 <h2 id="online">Online</h2>
 
-<p>
- For day-to-day help and troubleshooting, the broader PHP community is very active in a few places:
-</p>
 <ul>
- <li>
-  <p><strong>Reddit:</strong> <a href="https://www.reddit.com/r/PHP/">r/PHP</a> — look for the Weekly help threads that are pinned to the top for beginner and general questions.</p>
- </li>
- <li>
-  <p><strong>Stack Overflow:</strong> browse or ask questions using the <a href="https://stackoverflow.com/questions/tagged/php">php tag</a>.</p>
- </li>
  <li>
   <strong>Discord:</strong> there are many community-ran servers for chat-based help and discussion. Here are a couple of popular ones:
   <ul>
@@ -48,16 +58,25 @@ site_header(
   This channel is also bridged with Discord via <a href="https://phpc.chat/">phpc.chat</a>.
  </li>
 </ul>
+<ul>
+ <li>
+  <strong>Reddit:</strong> <a href="https://www.reddit.com/r/PHP/">r/PHP</a>
+ </li>
+</ul>
+<ul>
+ <li>
+  <strong>Stack Overflow:</strong> browse or ask questions using the <a href="https://stackoverflow.com/questions/tagged/php">php tag</a>.
+ </li>
+</ul>
 
-<h2 id="user-groups-events">User Groups &amp; Events</h2>
+<h2 id="user-groups-events">In-Person</h2>
 
 <p>
- Connect with local and regional PHP User Groups and find upcoming meetups, conferences, and training sessions:
+ See <a href="http://php.ug/">PHP.ug</a> for a directory of active regional PHP user groups.
 </p>
-<ul>
- <li>Find a user group near you on <a href="http://php.ug/">PHP.ug</a>.</li>
- <li>See upcoming conferences around the world on the <a href="/conferences/">conferences page</a>.</li>
-</ul>
+<p>
+ PHP also has a number of  <a href="/conferences/">conferences</a> around the world organized by various members of its community.
+</p>
 
 <h2 id="archive">Archive (Legacy Resources)</h2>
 
@@ -76,18 +95,6 @@ site_header(
 </p>
 <p>
  Please note that these are legacy resources and primarily useful for historical reference.
-</p>
-
-<h2 id="webmasters">PHP.net webmasters</h2>
-
-<p>
- If you have a problem or suggestion <em>in connection with the PHP.net
- website</em>, <a href="/contact.php">please contact the webmasters</a>.
-</p>
-<p>
- If you have problems setting up PHP or using some functionality,
- please ask your question on a support channel detailed above,
- the webmasters will not answer any such questions.
 </p>
 
 <?php site_footer(['sidebar' => $SIDEBAR_DATA]); ?>
