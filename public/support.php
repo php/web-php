@@ -109,5 +109,11 @@ site_header(
   See descriptions and archives of all mailing lists at <a href="https://news-web.php.net/">news-web.php.net</a>.
  </li>
 </ul>
+<ul>
+ <li>
+  <strong><a href="https://phpc.tv">phpc.tv</a>:</strong> streaming and recorded videos from the community,
+  with no ads baked into the platform.
+ </li>
+</ul>
 
 <?php site_footer(['sidebar' => $SIDEBAR_DATA]); ?>
