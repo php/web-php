@@ -278,7 +278,12 @@ $first = true; foreach ($examples as $id => $example):
                   <div class="ecosystem__stat-row">
                     <div class="stat-card">
                       <p class="stat-card__value"><span aria-hidden="true"><?= PackagistStats::abbreviate($packagist['versions']) ?></span><span class="sr-only"><?= PackagistStats::spoken($packagist['versions']) ?></span></p>
-                      <p class="stat-card__label">versions</p>
+                      <p class="stat-card__label">
+                        <span class="stat-hint">
+                          <span class="stat-hint__term" tabindex="0" aria-describedby="versions-hint">versions</span>
+                          <span id="versions-hint" class="stat-hint__tip" role="tooltip">Versions include explicit tagged releases and implicit branch records like <code>dev-main</code>.</span>
+                        </span>
+                      </p>
                     </div>
                     <div class="stat-card">
                       <p class="stat-card__value"><span aria-hidden="true"><?= PackagistStats::abbreviate($packagist['downloads']) ?></span><span class="sr-only"><?= PackagistStats::spoken($packagist['downloads']) ?></span></p>
@@ -444,8 +449,9 @@ $first = true; foreach ($examples as $id => $example):
             <ol role="list" aria-label="PHP release milestones" aria-describedby="history-help">
 <?php foreach ($history['releases'] as $i => $release): ?>
               <li class="history__release" style="left: <?= $release['left'] ?>px">
-                <a draggable="false" data-history-release<?php if ($release['url']): ?> href="<?= $release['url'] ?>"<?php endif; ?> title="<?= $release['title'] ?>" aria-label="<?= $release['title'] ?>"<?= $i === array_key_last($history['releases']) ? '' : ' tabindex="-1"' ?> class="history__mark<?= $release['major'] ? ' history__mark--major' : '' ?>">
+                <a draggable="false" data-history-release<?php if ($release['url']): ?> href="<?= $release['url'] ?>"<?php endif; ?> aria-label="<?= $release['title'] ?>"<?= $i === array_key_last($history['releases']) ? '' : ' tabindex="-1"' ?> class="history__mark<?= $release['major'] ? ' history__mark--major' : '' ?>">
                   <span class="history__label"><?= $release['branch'] ?></span>
+                  <span class="history__tip" aria-hidden="true"><?= $release['label'] ?> · <?= $release['released'] ?></span>
                 </a>
               </li>
 <?php endforeach; ?>

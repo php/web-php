@@ -196,6 +196,7 @@
 .dot-paper {
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     background-image: radial-gradient(var(--draft) .7px, transparent .7px);
     background-size: 12px 12px;
     opacity: .3;
@@ -889,7 +890,6 @@
 
 .ecosystem__stats {
     position: relative;
-    overflow: hidden;
     padding: 2rem 2rem 4rem;
     border-bottom: 1px solid var(--line);
     border-radius: 1.5rem 1.5rem 0 0;
@@ -943,6 +943,49 @@
     font-size: .875rem;
     line-height: 1.25rem;
     color: var(--muted);
+}
+
+.stat-hint {
+    position: relative;
+}
+
+.stat-hint__term {
+    text-decoration: underline dotted;
+    text-underline-offset: .25em;
+    cursor: help;
+}
+
+.stat-hint__term:focus-visible {
+    outline-offset: 2px;
+}
+
+.stat-hint__tip {
+    position: absolute;
+    top: calc(100% + .5rem);
+    left: 0;
+    z-index: 10;
+    width: max-content;
+    max-width: 15rem;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: .8125rem;
+    line-height: 1.125rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .15s ease, visibility .15s;
+}
+
+.stat-hint__tip code {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+}
+
+.stat-hint:hover .stat-hint__tip,
+.stat-hint:focus-within .stat-hint__tip {
+    opacity: 1;
+    visibility: visible;
 }
 
 .ecosystem__composer {
@@ -1445,7 +1488,7 @@
 
 .history__track {
     position: relative;
-    height: 7rem;
+    height: 8rem;
 }
 
 .history__release {
@@ -1523,6 +1566,31 @@
 
 .history__mark--major .history__label {
     font-size: .75rem;
+}
+
+/* Sits above the label; the track is tall enough that the scroller doesn't clip it. */
+.history__tip {
+    position: absolute;
+    bottom: calc(100% + 1.75rem);
+    left: 50%;
+    padding: .25rem .5rem;
+    border-radius: .375rem;
+    background: var(--ink);
+    color: var(--paper);
+    white-space: nowrap;
+    font-size: .75rem;
+    line-height: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity .15s ease, visibility .15s;
+}
+
+.history__mark:hover .history__tip,
+.history__mark:focus-visible .history__tip {
+    opacity: 1;
+    visibility: visible;
 }
 
 /* The ruler uses repeating gradients so its fine ticks stay crisp at any width. */

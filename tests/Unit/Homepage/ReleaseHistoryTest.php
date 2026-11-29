@@ -38,6 +38,7 @@ final class ReleaseHistoryTest extends TestCase
 
         self::assertSame('PHP 8.0', $major['label']);
         self::assertSame('PHP 8.0, released November 26, 2020', $major['title']);
+        self::assertSame('Nov 26, 2020', $major['released']);
         self::assertSame('/releases/8.0/', $major['url']);
         self::assertTrue($major['major']);
         self::assertFalse($minor['major']);
@@ -73,31 +74,31 @@ final class ReleaseHistoryTest extends TestCase
         self::assertCount(1, $timeline['releases']);
     }
 
-    public function testMarksEveryYearThroughTheCurrentOne(): void
+    public function testMarksEveryYearThroughNextYear(): void
     {
         $timeline = $this->timeline(['8.0' => '2020-11-26'], currentYear: 2026);
 
-        self::assertSame(range(1995, 2026), array_column($timeline['years'], 'year'));
+        self::assertSame(range(1995, 2027), array_column($timeline['years'], 'year'));
         self::assertSame(80, $timeline['years'][0]['left']);
 
-        // 2026 is 31 years after our start year of 1995
-        self::assertSame(80 + (31 * 64), $timeline['years'][31]['left']);
+        // 2027 is 32 years after our start year of 1995
+        self::assertSame(80 + (32 * 64), $timeline['years'][32]['left']);
     }
 
     public function testExtendsTheTrackToAReleaseAfterTheCurrentYear(): void
     {
         $timeline = $this->timeline(['8.0' => '2020-11-26'], currentYear: 1997);
 
-        self::assertSame(range(1995, 2020), array_column($timeline['years'], 'year'));
+        self::assertSame(range(1995, 2021), array_column($timeline['years'], 'year'));
 
-        // 2020 is 25 years after 1995; 112px is our right margin
-        self::assertSame(80 + (25 * 64) + 112, $timeline['width']);
+        // 2021, the year after that release, is 26 years after 1995; 112px is our right margin
+        self::assertSame(80 + (26 * 64) + 112, $timeline['width']);
     }
 
     /**
      * @param array<string, ?string> $dates Branch => x.y.0 release date.
      * @param array<string, array{label?: string, date?: string, url?: string}> $overrides
-     * @return array{width: int, releases: list<array{branch: string, label: string, title: string, url: ?string, major: bool, left: int, timestamp: int}>, years: list<array{year: int, left: int}>}
+     * @return array{width: int, releases: list<array{branch: string, label: string, title: string, released: string, url: ?string, major: bool, left: int, timestamp: int}>, years: list<array{year: int, left: int}>}
      */
     private function timeline(array $dates, array $overrides = [], int $currentYear = 2026): array
     {

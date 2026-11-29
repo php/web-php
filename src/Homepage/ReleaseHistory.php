@@ -46,7 +46,7 @@ final class ReleaseHistory
     }
 
     /**
-     * @return array{width: int, releases: list<array{branch: string, label: string, title: string, url: ?string, major: bool, left: int, timestamp: int}>, years: list<array{year: int, left: int}>}
+     * @return array{width: int, releases: list<array{branch: string, label: string, title: string, released: string, url: ?string, major: bool, left: int, timestamp: int}>, years: list<array{year: int, left: int}>}
      */
     public function timeline(): array
     {
@@ -79,6 +79,7 @@ final class ReleaseHistory
                 'branch' => $branch,
                 'label' => $label,
                 'title' => $label . ', released ' . $date->format('F j, Y'),
+                'released' => $date->format('M j, Y'),
                 'url' => $override['url'] ?? ($this->releaseUrl)($branch),
                 'major' => str_ends_with($branch, '.0'),
                 'left' => (int) round(self::START + $yearsSinceStart * self::YEAR_WIDTH),
@@ -87,6 +88,9 @@ final class ReleaseHistory
         }
 
         usort($releases, static fn (array $a, array $b): int => $a['timestamp'] <=> $b['timestamp']);
+
+        // One extra year past the last release (or this year) leaves room on the right.
+        $lastYear++;
 
         $years = [];
         for ($year = self::FIRST_YEAR; $year <= $lastYear; $year++) {
