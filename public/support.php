@@ -7,8 +7,7 @@ $SIDEBAR_DATA = '
   <div class="headline">Table of Contents</div>
   <div class="body">
     <ul>
-      <li><a href="#documentation">Documentation</a></li>
-      <li><a href="#community-support">Community Support</a></li>
+      <li><a href="#online">Online</a></li>
       <li><a href="#user-groups-events">User Groups &amp; Events</a></li>
       <li><a href="#archive">Archive (Legacy resources)</a></li>
       <!-- Purposefully no link to the webmasters -->
@@ -25,16 +24,7 @@ site_header(
 );
 ?>
 
-<h2 id="documentation">Documentation</h2>
-
-<p>
- A good place to start is by skimming through the ever-growing list of <a
- href="/FAQ.php">frequently asked questions (with answers, of course)</a>. Then
- have a look at the rest of the online manual and other resources in the <a
- href="/docs.php">documentation</a> section.
-</p>
-
-<h2 id="community-support">Community Support</h2>
+<h2 id="online">Online</h2>
 
 <p>
  For day-to-day help and troubleshooting, the broader PHP community is very active in a few places:
