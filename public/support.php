@@ -46,12 +46,13 @@ $SIDEBAR_DATA = '
       <p>
       If you have a problem or suggestion in connection with the PHP.net
       website, <a href="/contact.php">please contact the webmasters</a>
-      or file an issue on GitHub,</a>.
+      or file an issue on GitHub</a>.
       </p>
       <p>
-      If you have problems setting up PHP or using some functionality,
-      refer to the documentation or use one of the other resources on this page
-      instead of contacting the webmasters.
+      If you have a problem with setting up or using PHP, refer to the
+      <a href="/docs.php">documentation</a>
+      or use one of the other resources on this page instead of contacting the
+      webmasters.
       </p>
     </div>
 </div>
@@ -69,9 +70,12 @@ site_header(
 
 <p>
  See <a href="http://php.ug/">PHP.ug</a> for a world map of active PHP user groups, including when their next events are held.
+ You can also <a href="https://php.ug/ug/promote">add your user group</a> to the directory.
 </p>
 <p>
  PHP also has a number of  <a href="/conferences/">conferences</a> around the world organized by various members of its community.
+ See the sidebar of this page for upcoming events. If you want to add your PHP-related conference to the list,
+ <a href="https://wiki.php.net/conferences">follow these instructions</a>.
 </p>
 
 <h2 id="online">Online Communities</h2>
