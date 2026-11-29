@@ -34,34 +34,34 @@
         --code-text: #393343;
         --code-comment: #6c6478;
         --code-string: #39714c;
-        --code-keyword: #8150b0;
+        --code-keyword: #3560b0;
         --code-function: #8d5c21;
         --code-gutter: #8b8295;
     }
 
     :root.dark {
         color-scheme: dark;
-        --paper: #1b1922;
-        --surface: #22202b;
-        --ink: #eeebf4;
-        --muted: #b0aabf;
+        --paper: #1b1b1e;
+        --surface: #222226;
+        --ink: #ededf0;
+        --muted: #aeadb5;
         --brand: #b8a0f1;
         --brand-strong: #cbb9fa;
         --lavender: #282332;
-        --soft: #24212c;
-        --line: rgb(223 209 255 / 14%);
-        --grid: rgb(199 176 243 / 5%);
+        --soft: #252528;
+        --line: rgb(230 230 240 / 14%);
+        --grid: rgb(220 220 235 / 5%);
         --draft: #6c5a8e;
         --peach: #29232a;
         --mint: #202723;
-        --editor-canvas: #24212e;
-        --editor-sidebar: #1c1924;
-        --code-text: #e2dced;
-        --code-comment: #a59aac;
+        --editor-canvas: #242428;
+        --editor-sidebar: #1c1c20;
+        --code-text: #e0e0e5;
+        --code-comment: #a3a2a9;
         --code-string: #b9d7b3;
-        --code-keyword: #c5a6f5;
+        --code-keyword: #8fb4f5;
         --code-function: #e6c397;
-        --code-gutter: #81798f;
+        --code-gutter: #807f88;
     }
 }
 

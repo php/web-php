@@ -270,10 +270,6 @@
     color: var(--brand);
 }
 
-.dark .hero__accent {
-    color: var(--ink);
-}
-
 .hero__lead {
     position: relative;
     z-index: 10;
@@ -1207,8 +1203,7 @@
 .dark .release-card__logo {
     fill: var(--ink);
 }
-.dark .release-card__numeral,
-.dark .release-card__dates a {
+.dark .release-card__numeral {
     color: var(--ink);
 }
 
@@ -1352,6 +1347,11 @@
 
 .dark .foundation-card__footer {
     background: #342a47;
+}
+
+/* The footer's tint is too dark for --brand text to meet 4.5:1 contrast */
+.foundation-card__footer .text-link--brand {
+    color: var(--brand-strong);
 }
 
 /* --- Get started ----------------------------------------------------------------- */

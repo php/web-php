@@ -88,7 +88,7 @@ site_header(null, [
           <div class="hero__cta">
             <div class="hero__actions">
               <a href="#start" class="button button--primary">Start building with PHP<?= site_icon('arrow-down-right') ?></a>
-              <a href="#proof" class="text-link">Learn more<?= site_icon('arrow-down-right') ?></a>
+              <a href="#proof" class="text-link text-link--brand">Learn more<?= site_icon('arrow-down-right') ?></a>
             </div>
           </div>
           <div class="hero__art draft-enter" aria-hidden="true">
@@ -379,7 +379,7 @@ $first = true; foreach ($examples as $id => $example):
             <p class="lead">Contribute to the language, improve the docs, or help someone get started. There’s a place for you here.</p>
             <div class="community__actions">
               <a href="/get-involved.php" class="button button--primary">Get involved<?= site_icon('arrow-right') ?></a>
-              <a href="https://wiki.php.net/rfc" class="text-link">Explore the RFCs<?= site_icon('arrow-up-right') ?></a>
+              <a href="https://wiki.php.net/rfc" class="text-link text-link--brand">Explore the RFCs<?= site_icon('arrow-up-right') ?></a>
             </div>
           </div>
           <div class="foundation-card">
@@ -390,7 +390,7 @@ $first = true; foreach ($examples as $id => $example):
             </div>
             <div class="foundation-card__footer">
               <a href="https://thephp.foundation/sponsor/" class="button button--soft">Donate to PHP<?= site_icon('arrow-right') ?></a>
-              <a href="https://thephp.foundation/" class="text-link">Meet the Foundation<?= site_icon('arrow-up-right') ?></a>
+              <a href="https://thephp.foundation/" class="text-link text-link--brand">Meet the Foundation<?= site_icon('arrow-up-right') ?></a>
             </div>
           </div>
         </div>
