@@ -176,10 +176,6 @@ site_header(null, [
                 <?= site_svg('web-capabilities') ?>
               </div>
             </div>
-            <div class="panel__footer language-panel__footer">
-              <p>From a single request to long-running services.</p>
-              <p class="language-panel__since">Open source since 1995</p>
-            </div>
           </div>
 
           <p class="tagline tagline--center">We’ve come a long way from a <?= homepage_scribble('personal home page.') ?></p>
