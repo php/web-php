@@ -66,7 +66,7 @@ site_header(
 );
 ?>
 
-<h2 id="in-person">User Groups & Events</h2>
+<h2 id="user-groups-events">User Groups & Events</h2>
 
 <p>Connect with local and regional PHP User Groups and find upcoming meetups, conferences, and training sessions:</p>
 
@@ -79,7 +79,7 @@ site_header(
     <a href="https://wiki.php.net/conferences">follow these instructions</a>.</li>
 </ul>
 
-<h2 id="online">Online Communities</h2>
+<h2 id="online-communities">Online Communities</h2>
 
 <p>For day-to-day help and troubleshooting, the broader PHP community is very active in a few places:</p>
 
