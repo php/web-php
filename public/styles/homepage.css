@@ -778,6 +778,41 @@
     color: var(--ink);
 }
 
+/* The Composer packages an example needs, as a copyable command. */
+.code-showcase__requires {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .5rem 1.25rem .5rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--brand) 5%, var(--editor-canvas));
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    line-height: 1rem;
+}
+
+.code-showcase__requires-label {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: .375rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--brand);
+}
+
+.code-showcase__requires-label .icon {
+    width: .875rem;
+    height: .875rem;
+}
+
+.code-showcase__requires-command {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    color: var(--ink);
+}
+
 .code-showcase__code {
     display: flex;
     gap: 1rem;

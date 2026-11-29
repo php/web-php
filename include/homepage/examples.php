@@ -7,11 +7,15 @@
  *
  * `imports` is optional. It is shown folded to a single `use ...;` line (expandable)
  * after the first blank line of `code`.
+ *
+ * `requires` is optional: the Composer packages the example needs, shown above
+ * the code as a copyable `composer require` command.
  */
 return [
     'controller' => [
         'file' => 'UserController.php',
         'description' => 'Attributes, typed properties, and constructor injection; a whole JSON endpoint in one class.',
+        'requires' => ['symfony/http-foundation', 'symfony/routing', 'symfony/http-kernel'],
         'imports' => <<<'PHP'
 use App\Repository\UserRepository;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -47,6 +51,7 @@ PHP,
     'cli' => [
         'file' => 'GreetCommand.php',
         'description' => 'Attributes describe arguments and options; the method signature <em>is</em> the command.',
+        'requires' => ['symfony/console'],
         'imports' => <<<'PHP'
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -80,6 +85,7 @@ PHP,
     'api' => [
         'file' => 'release_date.php',
         'description' => 'Code against PSR standard interfaces, then plug in whichever HTTP client you like.',
+        'requires' => ['guzzlehttp/guzzle'],
         'imports' => <<<'PHP'
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\HttpFactory;

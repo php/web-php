@@ -161,14 +161,14 @@ site_header(null, [
       <section id="language" class="section" aria-labelledby="language-heading">
         <div class="container">
           <div class="section-intro section-intro--center">
-            <h2 id="language-heading" class="section-title section-title--large">Everything the web needs.</h2>
-            <p class="lead">Security. AI &amp; agents. APIs &amp; JSON. Databases. Scalability. Performance. PHP connects the pieces of the modern web.</p>
+            <h2 id="language-heading" class="section-title section-title--large">Everything you need.</h2>
+            <p class="lead">Ship APIs, talk to any database, run AI agents, and serve millions of requests, all from PHP's standard library and a few battle-tested packages.</p>
           </div>
           <div class="panel language-panel">
             <div class="split">
               <div class="split__body">
-                <h3 class="card-title">Made for the web,<br>from the beginning.</h3>
-                <p class="lead">PHP has grown with the web. From dynamic pages and forms to data pipelines and AI agents, the language and its ecosystem grow with your application.</p>
+                <h3 class="card-title">Built for the web in 1995;<br>still built for it today.</h3>
+                <p class="lead">PHP grew up alongside the web: first dynamic pages and forms, then data pipelines, and now AI agents. Whatever you build next, the language and its ecosystem will grow with it.</p>
                 <div class="link-row"><a href="/manual/introduction.php" class="text-link text-link--brand">Meet the language<?= site_icon('arrow-right') ?></a></div>
               </div>
               <div class="language-panel__art" aria-hidden="true">
@@ -233,6 +233,16 @@ $first = true; foreach ($examples as $id => $example):
                     </button>
                   </div>
                   <p class="code-showcase__description"><?= $example['description'] ?></p>
+<?php if (isset($example['requires'])): $composerCommand = 'composer require ' . implode(' ', $example['requires']); ?>
+                  <div data-copy-scope class="code-showcase__requires">
+                    <p class="code-showcase__requires-label"><?= site_icon('cube') ?>Requires</p>
+                    <pre class="code-showcase__requires-command"><code><?= htmlspecialchars($composerCommand) ?></code></pre>
+                    <button type="button" data-copy-code class="copy-button" aria-label="Copy <?= htmlspecialchars($composerCommand) ?>" title="Copy command">
+                      <?= site_icon('document-duplicate', 'icon copy-button__icon copy-button__icon--copy') ?>
+                      <?= site_icon('check', 'icon copy-button__icon copy-button__icon--done') ?>
+                    </button>
+                  </div>
+<?php endif; ?>
                   <div role="region" aria-label="<?= $example['file'] ?> code" tabindex="0" class="code-showcase__code">
                     <pre aria-hidden="true" class="code-showcase__gutter" data-lines="<?= implode("\n", range(1, $lines)) ?>" data-lines-expanded="<?= implode("\n", range(1, $expandedLines)) ?>"></pre>
                     <pre class="phpcode"><code><?= $code ?></code></pre>
@@ -321,7 +331,7 @@ $first = true; foreach ($examples as $id => $example):
       <section id="release" class="section" aria-labelledby="release-heading">
         <div class="container">
           <div class="section-intro section-intro--split">
-            <h2 id="release-heading" class="section-title">Still moving.<br>Always improving.</h2>
+            <h2 id="release-heading" class="section-title">Always improving.</h2>
             <p class="tagline">More to <?= homepage_scribble('build with.') ?></p>
           </div>
           <div class="panel release-card">
@@ -364,9 +374,9 @@ $first = true; foreach ($examples as $id => $example):
       <section id="community" class="section section--lavender circuit-texture" aria-labelledby="community-heading">
         <div class="container community">
           <div class="community__intro">
-            <h2 id="community-heading" class="section-title">Built by people.<br>Open by design.</h2>
-            <p class="lead">PHP has been community-owned for <?= $yearsOpen ?> years. The language evolves through public proposals, discussion, and votes, and is <strong>free from corporate control.</strong></p>
-            <p class="lead">Contribute to the language, improve the docs, or help someone find their feet. There’s a place for you here.</p>
+            <h2 id="community-heading" class="section-title">Owned by the community.</h2>
+            <p class="lead">For <?= $yearsOpen ?> years, PHP has evolved through public proposals, discussion, and votes, <strong>free from corporate control.</strong></p>
+            <p class="lead">Contribute to the language, improve the docs, or help someone get started. There’s a place for you here.</p>
             <div class="community__actions">
               <a href="/get-involved.php" class="button button--primary">Get involved<?= site_icon('arrow-right') ?></a>
               <a href="https://wiki.php.net/rfc" class="text-link">Explore the RFCs<?= site_icon('arrow-up-right') ?></a>
@@ -376,7 +386,7 @@ $first = true; foreach ($examples as $id => $example):
             <div class="foundation-card__body">
               <?= site_svg('logos/php-foundation', ['class' => 'foundation-card__logo', 'role' => 'img', 'aria-label' => 'The PHP Foundation']) ?>
               <h3 class="card-title">Funding the people behind PHP.</h3>
-              <p class="lead">Your support funds work on PHP’s core, helping maintain and improve the language that so much of the web depends on.</p>
+              <p class="lead">Your support funds work on PHP’s core, helping maintain and improve the language that so much of the Internet depends on.</p>
             </div>
             <div class="foundation-card__footer">
               <a href="https://thephp.foundation/sponsor/" class="button button--soft">Donate to PHP<?= site_icon('arrow-right') ?></a>
@@ -390,21 +400,21 @@ $first = true; foreach ($examples as $id => $example):
         <div class="container">
           <div class="section-intro section-intro--split">
             <div>
-              <h2 id="start-heading" class="section-title section-title--large">Get started.</h2>
+              <h2 id="start-heading" class="section-title section-title--large">Get started</h2>
               <p class="lead">Get PHP running, find your feet in the language, and explore a world of packages ready to help.</p>
             </div>
             <a href="/manual/getting-started.php" class="button button--primary">Get started with PHP<?= site_icon('arrow-right') ?></a>
           </div>
           <ol role="list" class="start-steps">
             <li class="start-step">
-              <h3 class="start-step__title">Get set up.</h3>
+              <h3 class="start-step__title">Get set up</h3>
               <p>Install PHP locally or configure it for your servers. Find the setup that fits your tools and infrastructure.</p>
               <div class="link-row">
                 <a href="/manual/install.php" class="text-link text-link--brand">Installation guide<?= site_icon('arrow-right') ?></a>
               </div>
             </li>
             <li class="start-step">
-              <h3 class="start-step__title">Learn the language.</h3>
+              <h3 class="start-step__title">Learn the language</h3>
               <p>Dive into the documentation or follow a guided tutorial. Explore the features, functions, and patterns you’ll use.</p>
               <div class="link-row">
                 <a href="/docs.php" class="text-link text-link--brand">Read the docs<?= site_icon('arrow-right') ?></a>
@@ -412,7 +422,7 @@ $first = true; foreach ($examples as $id => $example):
               </div>
             </li>
             <li class="start-step">
-              <h3 class="start-step__title">Explore the package ecosystem.</h3>
+              <h3 class="start-step__title">Explore the package ecosystem</h3>
               <p>Find reusable packages and native extensions for the work your application needs to do.</p>
               <div class="link-row">
                 <a href="https://packagist.org/" class="text-link text-link--brand">Browse Packagist<?= site_icon('arrow-up-right') ?></a>
@@ -425,7 +435,7 @@ $first = true; foreach ($examples as $id => $example):
 
       <section id="history" data-release-history aria-labelledby="history-heading" class="history">
         <div class="container history__intro">
-          <h2 id="history-heading" class="section-title section-title--small">PHP through the years.</h2>
+          <h2 id="history-heading" class="section-title section-title--small">PHP through the years</h2>
           <p class="history__hint">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5M4 12h16"/></svg>
             <span>Three decades of releases. Drag, scroll, or use your arrow keys to explore. Open any version for its notes, or <a href="/manual/history.php.php">read the story</a>.</span>
