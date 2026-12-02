@@ -1,4 +1,5 @@
 <?php
+
 /*
 
  This file is included directly on all manual pages,
