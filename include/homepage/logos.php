@@ -13,6 +13,8 @@
  * `width` sizes the mark below the 640px breakpoint;
  *     above the 640px breakpoint, `width_sm` and `height_sm` bound it (the mark scales to fit).
  * `wordmark` is shown beside the mark above 640px.
+ * `full` is a full-width logo that replaces the mark above 640px, sized by
+ *     `full_width` and, optionally, bounded by `full_height`.
  */
 return [
     [
@@ -37,10 +39,11 @@ return [
         'name' => 'The New York Times',
         'story' => 'Built with WordPress and Twill',
         'source' => 'https://wordpress.org/showcase/the-new-york-times-company/',
-        'icon' => 'new-york-times',
-        'width' => '3.5rem',
-        'width_sm' => '8rem',
-        'height_sm' => '1.5rem',
+        'icon' => 'new-york-times-t',
+        'width' => '1.125rem',
+        'full' => 'new-york-times',
+        'full_width' => '8rem',
+        'full_height' => '1.5rem',
     ],
     [
         'name' => 'Zillow',
@@ -48,7 +51,8 @@ return [
         'source' => 'https://github.com/AryeoHQ',
         'icon' => 'zillow',
         'width' => '1.25rem',
-        'wordmark' => 'Zillow',
+        'full' => 'zillow-full',
+        'full_width' => '5.5rem',
     ],
     [
         'name' => 'Asana',
@@ -56,7 +60,8 @@ return [
         'source' => 'https://blog.asana.com/2014/02/scaling-asana-com/',
         'icon' => 'asana',
         'width' => '1.25rem',
-        'wordmark' => 'asana',
+        'full' => 'asana-full',
+        'full_width' => '6rem',
     ],
     [
         'name' => 'PlayStation',
@@ -64,7 +69,8 @@ return [
         'source' => 'https://wordpress.org/showcase/playstationblog/',
         'icon' => 'playstation',
         'width' => '1.5rem',
-        'wordmark' => 'PlayStation',
+        'full' => 'playstation-full',
+        'full_width' => '7.5rem',
     ],
     [
         'name' => 'DHL',
@@ -102,13 +108,13 @@ return [
         'width_sm' => '7rem',
     ],
     [
-        'name' => 'Lemon Squeezy',
-        'story' => 'Built on Laravel',
-        'source' => 'https://www.lemonsqueezy.com/blog/lemonhead-gilbert-pellegrom',
-        'icon' => 'lemon-squeezy',
-        'width' => '1.25rem',
-        'wordmark' => 'Lemon Squeezy',
-        'wordmark_class' => 'logo-wall__wordmark--small',
+        'name' => 'BetterHelp',
+        'story' => 'Migrating a large PHP application to Laravel',
+        'source' => 'https://laravel.com/blog/evolving-legacy-at-scale-the-artisan-of-the-day-is-sara-bine',
+        'icon' => 'betterhelp',
+        'width' => '2.25rem',
+        'full' => 'betterhelp-full',
+        'full_width' => '7.5rem',
     ],
     [
         'name' => 'Wikipedia',
@@ -116,7 +122,7 @@ return [
         'source' => 'https://www.mediawiki.org/wiki/PHP',
         'icon' => 'wikipedia',
         'width' => '1.5rem',
-        'wordmark' => 'Wikipedia',
-        'wordmark_class' => 'logo-wall__wordmark--serif',
+        'full' => 'wikipedia-full',
+        'full_width' => '7.5rem',
     ],
 ];

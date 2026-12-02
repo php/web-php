@@ -507,6 +507,10 @@
     fill: currentColor;
 }
 
+.logo-wall__mark--full {
+    display: none;
+}
+
 .logo-wall__wordmark {
     display: none;
     font-size: 1rem;
@@ -1727,6 +1731,14 @@
 
     .logo-wall__wordmark {
         display: inline;
+    }
+
+    .logo-wall__mark--compact {
+        display: none;
+    }
+
+    .logo-wall__mark--full {
+        display: block;
     }
 
     .split__body {

@@ -144,7 +144,16 @@ site_header(null, [
         . (isset($logo['height_sm']) ? "; --logo-height-sm: {$logo['height_sm']}" : '');
 ?>
               <li role="img" aria-label="<?= htmlspecialchars($title) ?>" title="<?= htmlspecialchars($title) ?>" class="logo-wall__item">
+<?php if (isset($logo['full'])): ?>
+                <?= site_svg('logos/' . $logo['icon'], ['class' => 'logo-wall__mark logo-wall__mark--compact', 'style' => $size]) ?>
+                <?= site_svg('logos/' . $logo['full'], [
+                    'class' => 'logo-wall__mark logo-wall__mark--full',
+                    'style' => "--logo-width: {$logo['full_width']}"
+                        . (isset($logo['full_height']) ? "; --logo-height-sm: {$logo['full_height']}" : ''),
+                ]) ?>
+<?php else: ?>
                 <?= site_svg('logos/' . $logo['icon'], ['class' => 'logo-wall__mark', 'style' => $size]) ?>
+<?php endif; ?>
 <?php if (isset($logo['wordmark'])): ?>
                 <span class="logo-wall__wordmark <?= $logo['wordmark_class'] ?? '' ?>"><?= $logo['wordmark'] ?></span>
 <?php endif; ?>
