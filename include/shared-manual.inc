@@ -1,5 +1,4 @@
 <?php
-
 /*
 
  This file is included directly on all manual pages,
@@ -35,28 +34,10 @@ use phpweb\UserNotes\UserNote;
 function manual_notes($notes):void {
     global $LANG;
 
-    // Get needed values
-    [$filename] = $GLOBALS['PGI']['this'];
-
-    // Drop file extension from the name
-    if (substr($filename, -4) == '.php') {
-        $filename = substr($filename, 0, -4);
-    }
-
     $sorter = new Sorter();
     $sorter->sort($notes);
 
-    $repo = strtolower($LANG);
-    $addNote = autogen('add_a_note', $LANG);
-    // Link target to add a note to the current manual page,
-    // and it's extended form with a [+] image
-    $addnotelink = '/manual/add-note.php?sect=' . $filename .
-                   '&amp;repo=' . $repo .
-                   '&amp;redirect=' . $_SERVER['BASE_HREF'];
-    $addnotesnippet = make_link(
-        $addnotelink,
-        "＋<small>$addNote</small>",
-    );
+    $disabled = autogen('notes_disabled', $LANG);
 
     $num_notes = count($notes);
     $noteCountHtml = '';
@@ -68,7 +49,6 @@ function manual_notes($notes):void {
     echo <<<END_USERNOTE_HEADER
 <section id="usernotes">
  <div class="head">
-  <span class="action">{$addnotesnippet}</span>
   <h3 class="title">$userContributedNotes {$noteCountHtml}</h3>
  </div>
 END_USERNOTE_HEADER;
@@ -84,8 +64,8 @@ END_USERNOTE_HEADER;
             manual_note_display($note);
         }
         echo "</div>\n";
-        echo "<div class=\"foot\">$addnotesnippet</div>\n";
     }
+    echo "<div class=\"foot\">$disabled</div>\n";
     echo "</section>";
 }
 
@@ -410,7 +390,7 @@ function manual_footer($setup): void {
     $reportBug = autogen('report_a_bug', $LANG);
     echo <<<CONTRIBUTE
     <div class="contribute">
-      <h3 class="title">$improveThisPage</h3>
+      <h3 class="title" id="ImproveThisPage">$improveThisPage</h3>
       <div>
         $lastUpdate $contributors
       </div>
