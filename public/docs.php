@@ -15,7 +15,10 @@ site_header(
 );
 ?>
 
+<p>You may want to look at <a href="/FAQ.php">the FAQ</a> first.</p>
+
 <h1>Documentation</h1>
+
 <p>
  The PHP Manual is available online in a selection of languages.
  Please pick a language from the list below.
