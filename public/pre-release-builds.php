@@ -83,7 +83,7 @@ whether no regressions have been introduced.
   <?php
     $sourceReleases = $QA_RELEASES['releases'];
     uksort($sourceReleases, static function ($a, $b) {
-        return version_compare($b, $a);
+        return version_compare((string) $b, (string) $a);
     });
     $plural = count($sourceReleases) > 1 ? 's' : '';
   ?>

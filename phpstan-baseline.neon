@@ -1597,12 +1597,6 @@ parameters:
 			path: public/cal.php
 
 		-
-			message: '#^Parameter \#5 \$day of function mktime expects int\|null, float\|int\<\-13, max\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: public/cal.php
-
-		-
 			message: '#^Parameter \#6 \$year of function mktime expects int\|null, int\<min, \-1\>\|int\<1, max\>\|string given\.$#'
 			identifier: argument.type
 			count: 1
@@ -2011,19 +2005,7 @@ parameters:
 			path: public/pre-release-builds.php
 
 		-
-			message: '#^Parameter \#1 \$version1 of function version_compare expects string, TKey of int\|string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: public/pre-release-builds.php
-
-		-
 			message: '#^Parameter \#2 \$timestamp of function date expects int\|null, int\<0, max\>\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: public/pre-release-builds.php
-
-		-
-			message: '#^Parameter \#2 \$version2 of function version_compare expects string, TKey of int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: public/pre-release-builds.php
