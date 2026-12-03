@@ -13,4 +13,5 @@ enum Category: string
     case Releases = 'releases';
     case Conferences = 'conferences';
     case Cfp = 'cfp';
+    case Security = 'security';
 }

@@ -6,8 +6,10 @@ namespace phpweb\News;
 
 use DateTimeImmutable;
 
+use function array_column;
 use function array_filter;
 use function array_values;
+use function in_array;
 use function is_array;
 
 final class NewsHandler
@@ -60,6 +62,12 @@ final class NewsHandler
         }
 
         return $conferences;
+    }
+
+    /** @param array<array-key, mixed> $entry */
+    public static function isSecurity(array $entry): bool
+    {
+        return in_array(Category::Security->value, array_column($entry['category'], 'term'), true);
     }
 
     /** @return list<array> */

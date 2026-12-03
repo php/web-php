@@ -9,6 +9,7 @@ class Entry
         'releases' => 'New PHP release',
         'conferences' => 'Conference announcement',
         'cfp' => 'Call for Papers',
+        'security' => 'Security notice',
     ];
 
     public const WEBROOT = "https://www.php.net";
