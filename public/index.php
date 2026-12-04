@@ -420,7 +420,7 @@ $first = true; foreach ($examples as $id => $example):
               <h3 class="start-step__title">Get set up</h3>
               <p>Install PHP locally or configure it for your servers. Find the setup that fits your tools and infrastructure.</p>
               <div class="link-row">
-                <a href="/manual/install.php" class="text-link text-link--brand">Installation guide<?= site_icon('arrow-right') ?></a>
+                <a href="/downloads.php" class="text-link text-link--brand">Download PHP<?= site_icon('arrow-right') ?></a>
               </div>
             </li>
             <li class="start-step">
