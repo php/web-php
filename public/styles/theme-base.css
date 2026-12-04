@@ -1505,10 +1505,6 @@ aside.tips div.inner {
 .newsentry h2 {
   font-weight:normal;
 }
-.newsentry--security {
-  border-left: 4px solid #c0392b;
-  padding-left: 1rem;
-}
 .newsentry__badge {
   display: inline-block;
   padding: 0 0.5rem;
