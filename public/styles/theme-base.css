@@ -1505,6 +1505,17 @@ aside.tips div.inner {
 .newsentry h2 {
   font-weight:normal;
 }
+.newsentry__badge {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 3px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
 .newsentry h2 .release-state {
   float: right;
   opacity: 0.8;
