@@ -15,6 +15,7 @@ const LANGUAGES = [
     'fr' => 'Français',
     'it' => 'Italiano',
     'pt_BR' => 'Brazilian Portuguese',
+    'uk' => 'Українська',
     'ja' => '日本語',
     'vi' => "Tiếng Việt"
 ];
