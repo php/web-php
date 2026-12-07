@@ -73,25 +73,86 @@ if (isset($_GET["serialize"]) || isset($_GET["json"])) {
     return;
 }
 
-// Human Readable.
 site_header("Releases", [
     'current' => 'downloads',
     'css' => '/styles/releases.css',
     'cache_control' => 60 * 60, // 60 minutes
 ]);
 
-echo "<h1>Unsupported Historical Releases</h1>\n\n";
-echo "<p>
+// Switch between "every release", "still supported", "un-supported"
+$view = $_GET['view'] ?? 'all';
+if (!in_array($view, ['all', 'supported', 'unsupported'], true)) {
+    $view = 'all';
+}
+
+$viewLinks = [
+    'all' => ['label' => 'All releases', 'href' => '/releases/'],
+    'supported' => ['label' => 'Supported releases', 'href' => '/releases/?view=supported'],
+    'unsupported' => ['label' => 'Unsupported historical releases', 'href' => '/releases/?view=unsupported'],
+];
+
+echo '<nav class="release-views" aria-label="Release views">';
+foreach ($viewLinks as $key => $viewLink) {
+    $isActive = $key === $view;
+    printf(
+        '<a class="release-view%s" href="%s"%s>%s</a>',
+        $isActive ? ' is-active' : '',
+        $viewLink['href'],
+        $isActive ? ' aria-current="page"' : '',
+        $viewLink['label'],
+    );
+}
+echo "</nav>\n";
+
+if ($view === 'supported') {
+    echo "<h1>Supported Releases</h1>\n\n";
+    echo "<p>
+ These are all releases from PHP branches that are still
+ <a href=\"/supported-versions.php\">actively supported</a>. You can find
+ the current release of each branch on <a href=\"/downloads.php\">our
+ downloads page</a>.
+</p>\n";
+} elseif ($view === 'unsupported') {
+    echo "<h1>Unsupported Historical Releases</h1>\n\n";
+    echo "<p>
  We have collected all the official information and code available for
  past PHP releases. You can find more details on the current release
  on <a href=\"/downloads.php\">our downloads page</a>. Please note that
- <em>older releases are listed for archival purposes only, and
+ <em>these releases are listed for archival purposes only, and
  they are no longer supported</em>.
 </p>\n";
+} else {
+    echo "<h1>Releases</h1>\n\n";
+    echo "<p>
+ We have collected all the official information and code available for
+ PHP releases, both current and historical. You can find more details on
+ the current release on <a href=\"/downloads.php\">our downloads page</a>.
+ Please note that <em>releases from branches that have reached
+ <a href=\"/eol.php\">end of life</a> are listed for archival purposes
+ only, and they are no longer supported</em>.
+</p>\n";
+}
 
 $active_majors = array_keys($RELEASES);
 $latest = max($active_majors);
-foreach ($OLDRELEASES as $major => $a) {
+// Every major version (8, 7, 5, ...) from both lists, as ints, deduplicated, newest first
+$majors = array_unique(array_map('intval', array_merge($active_majors, array_keys($OLDRELEASES))));
+rsort($majors);
+
+foreach ($majors as $major) {
+    // $RELEASES holds the newest release of each active branch, which is not
+    // repeated in $OLDRELEASES, so it goes first to keep newest-first order.
+    $a = array_filter(
+        ($RELEASES[$major] ?? []) + ($OLDRELEASES[$major] ?? []),
+        static fn (string $ver): bool => $view === 'all'
+            || ($view === 'supported') === is_supported_release($ver),
+        ARRAY_FILTER_USE_KEY,
+    );
+
+    if ($a === []) {
+        continue;
+    }
+
     echo '<a id="v' . $major . '"></a>';
     if (!in_array($major, $active_majors, false)) {
         echo "\n<br>\n";
@@ -132,6 +193,9 @@ site_footer(['sidebar' =>
   </div>
 </div>
 
+<p class="panel">
+ <a href="/ChangeLog-8.php">PHP 8 ChangeLog</a>
+</p>
 <p class="panel">
  <a href="/ChangeLog-7.php">PHP 7 ChangeLog</a>
 </p>
@@ -180,6 +244,23 @@ function recentEOLBranchesHTML(): string {
     }
     krsort($eol);
     return implode('', array_slice($eol, 0, 2));
+}
+
+/**
+ * Whether the branch a release belongs to is still supported (receiving bug
+ * or security fixes). Branches with no known support dates count as unsupported.
+ */
+function is_supported_release(string $version): bool {
+    static $states = [];
+
+    $branch = version_number_to_branch($version);
+    if ($branch === null) {
+        return false;
+    }
+
+    $states[$branch] ??= get_branch_support_state($branch);
+
+    return in_array($states[$branch], ['stable', 'security'], true);
 }
 
 /**
