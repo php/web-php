@@ -324,7 +324,7 @@ if (!isset($config["languages"])) {
 <?php if (!empty($config["headsup"])): ?>
 <div class="headsup"><?php echo $config["headsup"]?></div>
 <?php endif ?>
-<nav id="trick"><div><?php doc_toc($config["lang"] === "extensions" ? "extensions" : $lang) ?></div></nav>
+<nav id="trick"><div><?php doc_toc($config["toc_lang"]) ?></div></nav>
 <div id="goto">
     <div class="search">
          <input class="text" type="text" placeholder="Type to search this page" aria-label="Search this page" autocomplete="off" spellcheck="false">
