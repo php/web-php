@@ -14,7 +14,7 @@
         "ext-curl": "*",
         "friendsofphp/php-cs-fixer": "^3.95.32",
         "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-phpunit": "^2.1",
         "phpunit/phpunit": "^11.5.50"
     },
