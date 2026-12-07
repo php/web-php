@@ -586,19 +586,31 @@ function doc_toc($lang): void {
     }
     require ProjectGlobals::getPublicRoot() . "/manual/$lang/toc/index.inc";
 
-    echo "<dl>\n";
-    doc_toc_list($lang, $TOC, "getting-started");
-    doc_toc_list($lang, $TOC, "langref");
-    echo "</dl>\n";
+    if ($lang === "extensions") {
+        // The third-party extensions manual (php/doc-extensions) has its own,
+        // smaller set of sections.
+        echo "<dl>\n";
+        doc_toc_list($lang, $TOC, "langref");
+        echo "</dl>\n";
 
-    echo "<dl>\n";
-    doc_toc_list($lang, $TOC, "security");
-    doc_toc_list($lang, $TOC, "features");
-    echo "</dl>\n";
+        echo "<dl>\n";
+        doc_toc_list($lang, $TOC, "extensions");
+        echo "</dl>\n";
+    } else {
+        echo "<dl>\n";
+        doc_toc_list($lang, $TOC, "getting-started");
+        doc_toc_list($lang, $TOC, "langref");
+        echo "</dl>\n";
 
-    echo "<dl>\n";
-    doc_toc_list($lang, $TOC, "funcref");
-    echo "</dl>\n";
+        echo "<dl>\n";
+        doc_toc_list($lang, $TOC, "security");
+        doc_toc_list($lang, $TOC, "features");
+        echo "</dl>\n";
+
+        echo "<dl>\n";
+        doc_toc_list($lang, $TOC, "funcref");
+        echo "</dl>\n";
+    }
 
     echo "<dl>\n";
     echo "<dt>Keyboard Shortcuts</dt>";
