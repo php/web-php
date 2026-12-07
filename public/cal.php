@@ -28,7 +28,7 @@ $cd = isset($_GET['cd']) ? (int) $_GET['cd'] : 0;
 // This excludes all the "too old", or "too far in the future"
 // calendar displays (so search engines can handle this page too)
 if ($cy != 0 && !valid_year($cy)) {
-    $cy = date("Y");
+    $cy = (int) date("Y");
 }
 
 // We need to look up an event with an ID
@@ -75,7 +75,7 @@ elseif ($cy && $cm && $cd) {
     // Wrong date specified
     else {
         $errors[] = "The specified date (" . htmlentities("$cy/$cm/$cd", ENT_QUOTES | ENT_IGNORE, 'UTF-8') . ") was not valid.";
-        unset($cm, $cd, $cy);
+        $cm = $cy = 0;
     }
 }
 
@@ -87,7 +87,7 @@ if ($cm && $cy && !checkdate($cm,1,$cy)) {
 
 // Give defaults for the month and day values if they were invalid
 if (empty($cm)) { $cm = date("m"); }
-if (empty($cy)) { $cy = date("Y"); }
+if (empty($cy)) { $cy = (int) date("Y"); }
 
 // Start of the month date
 $date = mktime(0, 0, 1, $cm, 1, $cy);
@@ -209,10 +209,18 @@ site_footer();
 
 // Generate the date on which a recurring event falls for a given month
 // $bom and $eom are the first and last day of the month to look at
-function date_for_recur($recur, $day, $bom, $eom)
+function date_for_recur($recur, $day, $bom, $eom): int|false
 {
+    $recur = filter_var($recur, FILTER_VALIDATE_INT);
+    if ($recur === false || $recur < -3 || $recur > 4 || $recur === 0) {
+        return false;
+    }
 
     // $day == 1 == 'Sunday' == date("w",'some sunday')+1
+    $day = filter_var($day, FILTER_VALIDATE_INT);
+    if ($day === false || $day < 1 || $day > 7) {
+        return false;
+    }
 
     // ${recur}th $day of the month
     if ($recur > 0) {
@@ -312,6 +320,9 @@ function load_events($from, $whole_month = false)
              // Recurring event
             case 3:
                 $date = date_for_recur($event['recur'], $event['recur_day'], $bom, $eom);
+                if ($date === false) {
+                    break;
+                }
                 $event['start'] = date("Y-m-d", $date);
                 // Fall through. Now it is just like a single-day event
 
@@ -343,7 +354,7 @@ function load_events($from, $whole_month = false)
 function read_event($fp)
 {
     // We were unable to read a line from the file, return
-    if (($linearr = fgetcsv($fp, 8192)) === false) {
+    if (($linearr = fgetcsv($fp, 8192, escape: '\\')) === false) {
         return false;
     }
 
