@@ -126,7 +126,7 @@ site_header(null, [
 <?php endforeach; ?>
                 </ul>
               </div>
-              <a href="/releases/" class="text-link text-link--brand latest__all">All releases<?= site_icon('arrow-right') ?></a>
+              <a href="/ChangeLog-8.php" class="text-link text-link--brand latest__all">All releases<?= site_icon('arrow-right') ?></a>
             </div>
           </section>
         </div>
