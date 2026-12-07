@@ -7,6 +7,7 @@ $css_files = [
     '/fonts/Font-Awesome/css/fontello.css',
     '/styles/theme-base.css',
     '/styles/theme-medium.css',
+    '/styles/search-modal.css',
 ];
 
 if (isset($config['css'])) {
