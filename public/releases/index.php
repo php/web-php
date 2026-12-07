@@ -161,9 +161,7 @@ foreach ($majors as $major) {
         echo "Please consider upgrading to $latest.</p>\n";
     }
 
-    $i = 0;
     foreach ($a as $ver => $release) {
-        $i++;
         mk_rel(
             $major,
             $ver,
@@ -171,7 +169,8 @@ foreach ($majors as $major) {
             $release["announcement"] ?? false,
             $release["source"] ?? [],
             $release["windows"] ?? [],
-            $release["museum"] ?? ($i >= 3),
+            // Only current releases (from $RELEASES) lack this, and they aren't in the museum
+            $release["museum"] ?? false,
         );
     }
 }
