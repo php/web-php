@@ -373,7 +373,9 @@ function manual_footer($setup): void {
     if (isset($setup['source'])) {
         $source_lang = $setup['source']['lang'];
         if ($source_lang === $repo || $source_lang === 'base') {
-            $edit_url = "https://github.com/php/doc-{$source_lang}/blob/master/{$setup['source']['path']}";
+            // php/doc-extensions uses "main"; the other doc repositories are using "master".
+            $branch = $source_lang === 'extensions' ? 'main' : 'master';
+            $edit_url = "https://github.com/php/doc-{$source_lang}/blob/{$branch}/{$setup['source']['path']}";
         }
     }
 
