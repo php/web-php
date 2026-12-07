@@ -273,8 +273,17 @@ function mk_rel(int $major,
                 array $source,
                 array $windows,
                 bool $museum): void {
-    printf("<a id=\"%s\"></a>\n<h2>%1\$s</h2>\n<ul>\n <li>Released: %s</li>\n <li>Announcement: ",
-           ($pos = strpos($ver, " ")) ? substr($ver, 0, $pos) : $ver,
+    $id = ($pos = strpos($ver, " ")) ? substr($ver, 0, $pos) : $ver;
+
+    // Link .0 releases to their branch's feature overview page, where one exists
+    $heading = $id;
+    if (preg_match('/^(\d+\.\d+)\.0$/', $id, $m) && is_file(__DIR__ . "/{$m[1]}/en.php")) {
+        $heading = "<a href=\"/releases/{$m[1]}/en.php\">$id</a>";
+    }
+
+    printf("<a id=\"%s\"></a>\n<h2>%s</h2>\n<ul>\n <li>Released: %s</li>\n <li>Announcement: ",
+           $id,
+           $heading,
            $date);
 
     if ($announcement) {
