@@ -500,6 +500,8 @@ META
     $config["headsup"] = get_news_changes();
 
     $lang = (new Languages())->convert($config["lang"]);
+    // The third-party extensions manual is not a language, but has its own TOC.
+    $config["toc_lang"] = $config["lang"] === "extensions" ? "extensions" : $lang;
     $curr = $config["current"];
     $classes = $config['classes'];
 
@@ -607,12 +609,14 @@ function doc_toc($lang): void {
     if ($lang === "extensions") {
         // The third-party extensions manual (php/doc-extensions) has its own,
         // smaller set of sections.
+        $extensionsToc = $TOC ?? [];
+
         echo "<dl>\n";
-        doc_toc_list($lang, $TOC, "langref");
+        doc_toc_list($lang, $extensionsToc, "langref");
         echo "</dl>\n";
 
         echo "<dl>\n";
-        doc_toc_list($lang, $TOC, "extensions");
+        doc_toc_list($lang, $extensionsToc, "extensions");
         echo "</dl>\n";
     } else {
         echo "<dl>\n";
