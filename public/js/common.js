@@ -264,7 +264,7 @@ function globalsearch(txt) {
             ) {
                 $("#goto .results ul").append(`
                     <li>
-                        <a href='/manual/${language}/${node.id}.php'>
+                        <a href='/manual/${node.manual ?? language}/${node.id}.php'>
                             ${node.name}: ${node.description}
                         </a>
                     </li>`);
