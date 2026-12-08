@@ -296,9 +296,13 @@ class ReleasePage
     private static function getRfcLink(string $namedLink): string
     {
         // Use 'title|link' string since multiple links may have the same title
-        preg_match('!^((.+)\|)?(.+)$!', $namedLink, $matches);
-        $link = $matches[3];
-        $title = $matches[2] ?: 'Link';
+        preg_match('!^(?:(.+)\|)?([^|\r\n]+)$!', trim($namedLink), $matches);
+        if (!isset($matches[2])) {
+            return '';
+        }
+
+        $link = $matches[2];
+        $title = $matches[1] ?: 'Link';
 
         return '<a target="_blank" href="' . $link . '">' . $title . ' <span>↗</span></a>';
     }

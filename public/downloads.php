@@ -172,7 +172,7 @@ $versions = [
 <hr>
 <h2>GPG Keys</h2>
 <p>
-The releases are tagged and signed in the <a href='../git.php'>PHP Git Repository</a>.
+The releases are tagged and signed in the <a href='/git.php'>PHP Git Repository</a>.
 The following official GnuPG keys of the current PHP Release Manager can be used
 to verify the tags:
 </p>
