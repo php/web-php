@@ -432,8 +432,7 @@ function print_news($news, $dog, $max = 5, $return = false) {
 <article class="{$classes}">
   <header class="title">
     <time class="newsdate" datetime="{$item["published"]}">{$newsdate}</time>
-    {$badge}
-    <h2 class="newstitle"><a id="{$id}" href="{$permlink}" rel="bookmark" class="bookmark">{$item["title"]}</a></h2>
+    <h2 class="newstitle">{$badge}<a id="{$id}" href="{$permlink}" rel="bookmark" class="bookmark">{$item["title"]}</a></h2>
   </header>
   <div class="newscontent">
     <div class="newsImage">{$image}</div>
