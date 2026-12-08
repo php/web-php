@@ -74,8 +74,8 @@ foreach (Languages::ACTIVE_ONLINE_LANGUAGES as $langcode => $langname) {
   you should read the <a href="https://doc.php.net/guide/">contribution guide</a>.
  </li>
  <li>
-  Extensions that are not bundled with PHP, typically distributed via PECL
-  or PIE, are documented in the
+  Extensions that are not bundled with PHP, typically distributed via PIE
+  (and formerly PECL), are documented in the
   <a href="/manual/extensions/">Third-Party Extension Manual</a>,
   which is available in English only.
  </li>
