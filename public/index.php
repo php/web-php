@@ -75,9 +75,8 @@ foreach ((new NewsHandler())->getFrontPageNews() as $entry) {
 <article class="{$classes}">
   <header class="title">
     <time datetime="$date_w3c">$date_human</time>
-    {$badge}
     <h2 class="newstitle">
-      <a href="{$MYSITE}{$link}" id="{$id}">{$entry["title"]}</a>
+      {$badge}<a href="{$MYSITE}{$link}" id="{$id}">{$entry["title"]}</a>
     </h2>
   </header>
   <div class="newscontent">
