@@ -8,3 +8,26 @@ a[id]:empty {
   margin-top:-4.25rem;
   border:none;
 }
+
+/* Switcher between the all / supported / unsupported release views */
+.release-views {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  margin: 0 0 1.5rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.release-views .release-view {
+  padding: .5rem .25rem;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  color: #666;
+  text-decoration: none;
+}
+
+.release-views .release-view.is-active {
+  border-bottom-color: var(--dark-blue-color);
+  color: var(--dark-grey-color);
+  font-weight: 600;
+}
