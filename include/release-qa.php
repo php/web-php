@@ -71,41 +71,41 @@ $QA_RELEASES = [
         ],
     ],
 
-    '8.4.28' => [
+    '8.4.29' => [
         'active'  => true,
         'release' => [
             'type'       => 'RC',
-            'number'     => 0,
-            'sha256_bz2' => '',
-            'sha256_gz'  => '',
-            'sha256_xz'  => '',
-            'date'       => '05 November 2026',
-            'baseurl'    => 'https://downloads.php.net/~saki/',
+            'number'     => 1,
+            'sha256_bz2' => 'be5f914c2b9ca56caa11248134fb1adb490a87de236bab780ef849e06c169566',
+            'sha256_gz'  => '2650573acb6e48bdf4889d9020c457d54c0ff6c09a5a3b4a98c19d7dd4fd2fb3',
+            'sha256_xz'  => '06ed3982b80e75d3ecb076de755c43c01709cd60ea83274be80bbd952404e20a',
+            'date'       => '03 December 2026',
+            'baseurl'    => 'https://downloads.php.net/~calvinb/',
         ],
     ],
 
-    '8.5.13' => [
+    '8.5.14' => [
         'active'  => true,
         'release' => [
             'type'       => 'RC',
-            'number'     => 0,
-            'sha256_bz2' => '',
-            'sha256_gz'  => '',
-            'sha256_xz'  => '',
-            'date'       => '05 November 2026',
-            'baseurl'    => 'https://downloads.php.net/~edorian/',
+            'number'     => 1,
+            'sha256_bz2' => 'c33e928f868af3156a273cf25591feaf00e14026a7a5fe6cc142f599be77872e',
+            'sha256_gz'  => 'a9964e5fbd0e0ae9d3824d3b3eacd81a48ab39b187970c55c2a33bdf707b8e60',
+            'sha256_xz'  => '9f7fdff0b08114835b2567c8f0fdafc75632fe5fd6aa7175df22c282074545ef',
+            'date'       => '03 December 2026',
+            'baseurl'    => 'https://downloads.php.net/~daniels/',
         ],
     ],
 
-    '8.6.0' => [
+    '8.6.1' => [
         'active'  => true,
         'release' => [
             'type'       => 'RC',
-            'number'     => 0,
-            'sha256_bz2' => '',
-            'sha256_gz'  => '',
-            'sha256_xz'  => '',
-            'date'       => '12 November 2026',
+            'number'     => 1,
+            'sha256_bz2' => 'c3800bf210769ebc67f6a0f31d3c490bcbcd130ebad53bca1d53229bd900d6ff',
+            'sha256_gz'  => '42131de83f4a206b41f97a116fd7b85a7c3864079eeadea0d0fe8a56085465a5',
+            'sha256_xz'  => 'eb8c212d606f65667abf1a08a855ad5fbdc2b78df05e57eabc9cb71695de700a',
+            'date'       => '3 December 2026',
             'baseurl'    => 'https://downloads.php.net/~svpernova09/',
         ],
     ],

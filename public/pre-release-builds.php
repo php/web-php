@@ -82,7 +82,7 @@ whether no regressions have been introduced.
 <?php if (!empty($QA_RELEASES['releases'])) : ?>
   <?php
     $sourceReleases = $QA_RELEASES['releases'];
-    uksort($sourceReleases, static function ($a, $b) {
+    uksort($sourceReleases, static function (int|string $a, int|string $b): int {
         return version_compare((string) $b, (string) $a);
     });
     $plural = count($sourceReleases) > 1 ? 's' : '';
@@ -206,7 +206,7 @@ if (is_readable($winQaFile)) {
         continue;
       }
 
-      if (!empty($allowedBranches) && empty($allowedBranches[$branch])) {
+      if (empty($allowedBranches[$branch])) {
         continue;
       }
 

@@ -8,13 +8,16 @@ require_once __DIR__ . '/../../../include/prepend.inc';
 
 const LANGUAGES = [
     'en' => 'English',
+    'es' => 'Español',
     'ru' => 'Русский',
     'zh' => '简体中文',
     'nl' => 'Nederlands',
     'fr' => 'Français',
     'it' => 'Italiano',
     'pt_BR' => 'Brazilian Portuguese',
-    'ja' => '日本語'
+    'uk' => 'Українська',
+    'ja' => '日本語',
+    'vi' => "Tiếng Việt"
 ];
 
 function common_header(string $description): void {

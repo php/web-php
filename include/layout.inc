@@ -15,28 +15,10 @@ ini_set('highlight.keyword', 'keyword');
 ini_set('highlight.string',  'string');
 ini_set('highlight.html',    'html');
 
-// convert PHP 8.2 highlight_string() output to match PHP 8.3+
-function normalize_highlight_string(string $html): string
-{
-    $search = ["\r\n", "\n", '<br />', '&nbsp;'];
-    $replace = ["\n", '', "\n", ' '];
-    $result = str_replace($search, $replace, $html);
-
-    // strip extra span tag
-    $result = substr_replace($result, '', 5, 6);
-    $result = substr_replace($result, '', -14, 7);
-
-    return '<pre>' . $result . '</pre>';
-}
-
 // Highlight PHP code
 function highlight_php($code, $return = false)
 {
     $highlighted = highlight_string($code, true);
-
-    if (PHP_VERSION_ID < 80300) {
-        $highlighted = normalize_highlight_string($highlighted);
-    }
 
     // Fix output to use CSS classes
     $search = ['<code style="color: ', '<span style="color: '];
