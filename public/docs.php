@@ -74,6 +74,10 @@ foreach (Languages::ACTIVE_ONLINE_LANGUAGES as $langcode => $langname) {
   you should read the <a href="https://doc.php.net/guide/">contribution guide</a>.
  </li>
  <li>
+  The <a href="/manual/extensions/">PHP extensions manual</a> documents
+  extensions that are no longer bundled with PHP.
+ </li>
+ <li>
   <a href="https://pear.php.net/manual/">Documentation of PEAR and the various
   packages</a> can be found on a separate server.
  </li>
