@@ -87,8 +87,8 @@ if (!in_array($view, ['all', 'supported', 'unsupported'], true)) {
 
 $viewLinks = [
     'all' => ['label' => 'All releases', 'href' => '/releases/'],
-    'supported' => ['label' => 'Supported releases', 'href' => '/releases/?view=supported'],
-    'unsupported' => ['label' => 'Unsupported historical releases', 'href' => '/releases/?view=unsupported'],
+    'supported' => ['label' => 'Supported branches', 'href' => '/releases/?view=supported'],
+    'unsupported' => ['label' => 'Unsupported historical branches', 'href' => '/releases/?view=unsupported'],
 ];
 
 echo '<nav class="release-views" aria-label="Release views">';
@@ -105,7 +105,7 @@ foreach ($viewLinks as $key => $viewLink) {
 echo "</nav>\n";
 
 if ($view === 'supported') {
-    echo "<h1>Supported Releases</h1>\n\n";
+    echo "<h1>Supported Branches</h1>\n\n";
     echo "<p>
  These are all releases from PHP branches that are still
  <a href=\"/supported-versions.php\">actively supported</a>. You can find
@@ -113,7 +113,7 @@ if ($view === 'supported') {
  downloads page</a>.
 </p>\n";
 } elseif ($view === 'unsupported') {
-    echo "<h1>Unsupported Historical Releases</h1>\n\n";
+    echo "<h1>Unsupported Historical Branches</h1>\n\n";
     echo "<p>
  We have collected all the official information and code available for
  past PHP releases. You can find more details on the current release
