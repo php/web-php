@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<entry xmlns="http://www.w3.org/2005/Atom" xmlns:default="http://php.net/ns/news">
+  <title>Balcan PHP 2027</title>
+  <id>https://www.php.net/archive/2026.php#2026-12-08-1</id>
+  <published>2026-12-08T11:50:00+00:00</published>
+  <updated>2026-12-08T11:50:00+00:00</updated>
+  <link href="https://www.php.net/conferences/index.php#2026-12-08-1" rel="alternate" type="text/html"/>
+  <link href="https://balcanphp.com/" rel="via" type="text/html"/>
+  <default:finalTeaserDate xmlns="http://php.net/ns/news">2027-05-15</default:finalTeaserDate>
+  <category term="conferences" label="Conference announcement"/>
+  <content type="xhtml">
+    <div xmlns="http://www.w3.org/1999/xhtml">
+     <p>Balcan PHP 2027 is a PHP and web technology conference taking place on May 15–16, 2027 in Cristian, near Brașov, Romania.</p>
+
+     <p>The first day is dedicated to workshops and the second day to the main conference, with talks on modern PHP, Laravel, Symfony, static analysis, AI integration in web development, SEO, web performance and security.</p>
+
+     <p>The Call for Papers is open until February 28, 2027, with 30–45 minute talk proposals welcome.</p>
+
+     <p>For tickets, the schedule and more information, visit <a href="https://balcanphp.com/">https://balcanphp.com/</a>.</p>
+    </div>
+  </content>
+</entry>
