@@ -365,7 +365,9 @@ const initSearchUI = ({ searchCallback, language, limit = 30 }) => {
             const icon = ["General", "Extension"].includes(item.type)
                 ? DOCUMENT_ICON
                 : BRACES_ICON;
-            let link = `/manual/${encodeURIComponent(language)}/${encodeURIComponent(item.id)}.php`;
+
+            const manual = item.manual ?? language;
+            let link = `/manual/${encodeURIComponent(manual)}/${encodeURIComponent(item.id)}.php`;
             if (language === 'local') {
                 link = encodeURIComponent(item.id) + '.html';
             }

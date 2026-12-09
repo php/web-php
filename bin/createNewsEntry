@@ -176,7 +176,7 @@ function parseOptions(): Entry {
 	if (isset($opts['h']) || isset($opts['help'])) {
 		echo "Usage: {$_SERVER['argv'][0]} --title 'Name of event' --category cfp ( --content 'text' | --content-file '-') [...options]\n\n";
 		echo "  --title 'value'        The title of the entry (required)\n";
-		echo "  --category 'value'     'frontpage', 'release', 'cfp', or 'conference' (required; may repeat)\n";
+		echo "  --category 'value'     'frontpage', 'releases', 'security', 'cfp', or 'conferences' (required; may repeat)\n";
 		echo "  --conf-time 'value'    When the event will be occurign (cfp and conference categories only)\n";
 		echo "  --content 'value'      Text content for the entry, may include XHTML\n";
 		echo "  --content-file 'value' Name of file to load content from, may not be specified with --content\n";

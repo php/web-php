@@ -421,11 +421,18 @@ function print_news($news, $dog, $max = 5, $return = false) {
             continue;
         }
 
+        $classes = 'newsItem';
+        $badge = '';
+        if (NewsHandler::isSecurity($item)) {
+            $classes .= ' newsentry--security';
+            $badge = '<span class="newsentry__badge">Security</span>';
+        }
+
         echo <<<EOT
-<article class="newsItem">
+<article class="{$classes}">
   <header class="title">
     <time class="newsdate" datetime="{$item["published"]}">{$newsdate}</time>
-    <h2 class="newstitle"><a id="{$id}" href="{$permlink}" rel="bookmark" class="bookmark">{$item["title"]}</a></h2>
+    <h2 class="newstitle">{$badge}<a id="{$id}" href="{$permlink}" rel="bookmark" class="bookmark">{$item["title"]}</a></h2>
   </header>
   <div class="newscontent">
     <div class="newsImage">{$image}</div>
@@ -486,6 +493,8 @@ META
     $config["headsup"] = get_news_changes();
 
     $lang = (new Languages())->convert($config["lang"]);
+    // The third-party extensions manual is not a language, but has its own TOC.
+    $config["toc_lang"] = $config["lang"] === "extensions" ? "extensions" : $lang;
     $curr = $config["current"];
     $classes = $config['classes'];
 
@@ -634,19 +643,33 @@ function doc_toc($lang): void {
     }
     require ProjectGlobals::getPublicRoot() . "/manual/$lang/toc/index.inc";
 
-    echo "<dl>\n";
-    doc_toc_list($lang, $TOC, "getting-started");
-    doc_toc_list($lang, $TOC, "langref");
-    echo "</dl>\n";
+    if ($lang === "extensions") {
+        // The third-party extensions manual (php/doc-extensions) has its own,
+        // smaller set of sections.
+        $extensionsToc = $TOC ?? [];
 
-    echo "<dl>\n";
-    doc_toc_list($lang, $TOC, "security");
-    doc_toc_list($lang, $TOC, "features");
-    echo "</dl>\n";
+        echo "<dl>\n";
+        doc_toc_list($lang, $extensionsToc, "langref");
+        echo "</dl>\n";
 
-    echo "<dl>\n";
-    doc_toc_list($lang, $TOC, "funcref");
-    echo "</dl>\n";
+        echo "<dl>\n";
+        doc_toc_list($lang, $extensionsToc, "extensions");
+        echo "</dl>\n";
+    } else {
+        echo "<dl>\n";
+        doc_toc_list($lang, $TOC, "getting-started");
+        doc_toc_list($lang, $TOC, "langref");
+        echo "</dl>\n";
+
+        echo "<dl>\n";
+        doc_toc_list($lang, $TOC, "security");
+        doc_toc_list($lang, $TOC, "features");
+        echo "</dl>\n";
+
+        echo "<dl>\n";
+        doc_toc_list($lang, $TOC, "funcref");
+        echo "</dl>\n";
+    }
 
     echo "<dl>\n";
     echo "<dt>Keyboard Shortcuts</dt>";

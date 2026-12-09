@@ -46,6 +46,18 @@ final class NewsHandlerTest extends TestCase
         }
     }
 
+    public function testIsSecurity(): void
+    {
+        self::assertTrue(NewsHandler::isSecurity(['category' => [
+            ['term' => 'frontpage', 'label' => 'PHP.net frontpage news'],
+            ['term' => 'security', 'label' => 'Security notice'],
+        ]]));
+        self::assertFalse(NewsHandler::isSecurity(['category' => [
+            ['term' => 'frontpage', 'label' => 'PHP.net frontpage news'],
+            ['term' => 'releases', 'label' => 'New PHP release'],
+        ]]));
+    }
+
     public function testGetFrontPageNews(): void
     {
         $frontPage = (new NewsHandler())->getFrontPageNews();

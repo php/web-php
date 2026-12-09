@@ -103,7 +103,7 @@ site_header(null, [
               <div class="latest__body">
 <?php if ($latestNews): ?>
                 <p class="latest-news">
-                  <time datetime="<?= $latestNews['date']->format(DATE_W3C) ?>" class="latest-news__date"><?= $latestNews['date']->format('j M Y') ?></time><a href="<?= $latestNews['url'] ?>" class="latest-news__title"><?= $latestNews['title'] ?></a>
+                  <time datetime="<?= $latestNews['date']->format(DATE_W3C) ?>" class="latest-news__date"><?= $latestNews['date']->format('j M Y') ?></time><?php if ($latestNews['security']): ?><span class="latest-news__badge">Security</span><?php endif; ?><a href="<?= $latestNews['url'] ?>" class="latest-news__title"><?= $latestNews['title'] ?></a>
                 </p>
 <?php endif; ?>
               </div>
