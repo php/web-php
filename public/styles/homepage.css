@@ -245,6 +245,16 @@
     padding-top: 4rem;
 }
 
+/* Purple wash, easing the blue header into the purple accents. */
+.hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    opacity: .35;
+    background: url("/images/php8/hero-bg.svg") center / cover no-repeat;
+}
+
 .hero__grid {
     position: absolute;
     inset: 0;
@@ -255,8 +265,33 @@
     mask-image: linear-gradient(to right, transparent 42%, #000 85%);
 }
 
+/* Light lines on dark read much stronger than dark lines on light. */
+.dark .hero__grid {
+    opacity: .5;
+}
+
 .hero__inner {
     position: relative;
+}
+
+/* A soft glow behind the text to offset from the purple background. */
+.hero__inner::before {
+    content: "";
+    position: absolute;
+    top: -6rem;
+    bottom: -5rem;
+    left: -20%;
+    width: 100%;
+    pointer-events: none;
+    background-image: radial-gradient(at 50% 50%, rgb(255 255 255 / 75%), transparent 72%);
+}
+
+.dark .hero__inner::before {
+    background-image: radial-gradient(at 50% 50%, color-mix(in srgb, var(--lavender) 50%, transparent), transparent 72%);
+}
+
+.dark .hero__bg {
+    opacity: .175;
 }
 
 .hero__title {
@@ -271,6 +306,10 @@
 
 .hero__accent {
     color: var(--brand);
+}
+
+.dark .hero__accent {
+    color: #6b4cda;
 }
 
 .hero__lead {
@@ -325,7 +364,17 @@
  * The logo wall's top border closes off the last row.
  */
 .latest {
+    position: relative;
     margin-top: 4rem;
+}
+
+/* Keeps the hero's purple wash out from under the rows, with the grid still on top. */
+.latest::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--paper);
 }
 
 .latest__row {
@@ -406,7 +455,7 @@
 }
 
 .latest-news__title:hover {
-    color: var(--brand);
+    color: var(--brand-text);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -440,7 +489,7 @@
 }
 
 .latest-releases__item a:hover {
-    color: var(--brand);
+    color: var(--brand-text);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -794,7 +843,7 @@
     gap: .375rem;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--brand);
+    color: var(--brand-text);
 }
 
 .code-showcase__requires-label .icon {
@@ -891,7 +940,7 @@
 }
 
 .terminal__prompt {
-    color: var(--brand);
+    color: var(--brand-text);
     user-select: none;
 }
 
@@ -1084,7 +1133,7 @@
 
 .command-line__prompt {
     margin-right: .75rem;
-    color: var(--brand);
+    color: var(--brand-text);
 }
 
 .ecosystem__pie {
@@ -1237,7 +1286,7 @@
 }
 
 .release-card__dates a {
-    color: var(--brand);
+    color: var(--brand-text);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -1286,7 +1335,7 @@
 }
 
 .feature-list dt a:hover {
-    color: var(--brand);
+    color: var(--brand-text);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -1387,12 +1436,13 @@
     font-weight: 500;
 }
 
+/* A slightly bluer step down from the card, in the header's family. */
 .dark .foundation-card__footer {
-    background: #342a47;
+    background: color-mix(in oklab, var(--wash) 25%, var(--surface));
 }
 
-/* The footer's tint is too dark for --brand text to meet 4.5:1 contrast */
-.foundation-card__footer .text-link--brand {
+/* The footer's light-mode tint is too dark for --brand text to meet 4.5:1 contrast */
+:root:not(.dark) .foundation-card__footer .text-link--brand {
     color: var(--brand-strong);
 }
 
@@ -1439,7 +1489,7 @@
     margin-top: auto;
     padding-top: 1.75rem;
     gap: .75rem 1.25rem;
-    color: var(--brand);
+    color: var(--brand-text);
 }
 
 /* --- Release history -------------------------------------------------------------- */
@@ -1482,7 +1532,7 @@
     bottom: 0;
     height: 1.5rem;
     border-top: 1px solid rgb(0 0 0 / 5%);
-    background: var(--surface);
+    background: var(--footer);
     pointer-events: none;
 }
 
@@ -1652,7 +1702,6 @@
 
 .dark .history__base {
     border-color: rgb(255 255 255 / 3%);
-    background-color: color-mix(in oklab, var(--draft) 30%, var(--paper));
 }
 
 /* --- Breakpoints --------------------------------------------------------------------- */

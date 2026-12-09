@@ -231,7 +231,7 @@ main a:not(.button) {
 }
 
 .hero-content:where(.dark,.dark *) {
-    background-image: radial-gradient(at 50% 50%, var(--lavender), transparent 65%)
+    background-image: radial-gradient(at 50% 50%, var(--paper), transparent 65%)
 }
 
 .hero .hero-bg {
@@ -243,6 +243,12 @@ main a:not(.button) {
     -webkit-user-select: none;
     user-select: none;
     position: absolute
+}
+
+/* Shifts the purple wash toward the header's blue in dark mode. */
+.hero .hero-bg:where(.dark,.dark *) {
+    opacity: .25;
+    filter: hue-rotate(-15deg)
 }
 
 .hero-badge {
@@ -426,7 +432,7 @@ main a:not(.button) {
 }
 
 .features:where(.dark,.dark *) {
-    background-color: color-mix(in oklab, var(--draft) 40%, transparent)
+    background-color: color-mix(in oklab, var(--wash) 40%, transparent)
 }
 
 .features-pattern {
@@ -705,7 +711,7 @@ main a:not(.button) {
 }
 
 .before-and-after-container:where(.dark,.dark *) {
-    background-color: color-mix(in oklab, var(--draft) 30%, transparent)
+    background-color: color-mix(in oklab, var(--wash) 30%, transparent)
 }
 
 .before-and-after-container.last {
@@ -1037,7 +1043,7 @@ main a:not(.button) {
 }
 
 .release-notes:where(.dark,.dark *) {
-    background-color: color-mix(in oklab, var(--draft) 10%, transparent)
+    background-color: color-mix(in oklab, var(--wash) 10%, transparent)
 }
 
 .release-notes h2 {
@@ -1291,7 +1297,7 @@ main a:not(.button) {
 }
 
 .cta-footer:where(.dark,.dark *) {
-    background-color: color-mix(in oklab, var(--draft) 20%, transparent)
+    background-color: color-mix(in oklab, var(--wash) 20%, transparent)
 }
 
 .cta-footer > svg {

@@ -303,11 +303,7 @@
     --footer-accent: var(--brand);
     --footer-accent-hover: var(--brand-strong);
     --footer-border: var(--line);
-    background-color: var(--surface);
-}
-
-.dark .design-2026 .php-footer {
-    background-color: color-mix(in oklab, var(--draft) 30%, var(--paper));
+    background-color: var(--footer);
 }
 
 .design-2026 .php-footer .button-primary {
@@ -315,8 +311,13 @@
     color: #fff;
 }
 
+/* Dark mode matches the site's primary buttons: saturated purple, white text. */
 .dark .design-2026 .php-footer .button-primary {
-    color: var(--paper);
+    background-color: #6b4cda;
+}
+
+.dark .design-2026 .php-footer .button-primary:hover {
+    background-color: #7a5ce6;
 }
 
 .design-2026 .php-footer .footer-container {

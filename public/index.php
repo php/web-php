@@ -80,6 +80,7 @@ site_header(null, [
 
     <main id="main" class="page-guides">
       <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero__bg" aria-hidden="true"></div>
         <div class="hero__grid" aria-hidden="true"></div>
         <div class="container hero__inner">
           <h1 id="hero-heading" class="hero__title">The web runs<br>on <span class="hero__accent">PHP.</span></h1>

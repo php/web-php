@@ -16,12 +16,17 @@
         color-scheme: light;
         --font-sans: "InterVariable", "Inter", ui-sans-serif, system-ui, sans-serif;
         --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-        --paper: #fbfaf7;
+        --paper: #fbfaf8;
         --surface: #ffffff;
+        --footer: #ffffff;
+        /* Dark navy BG, for dark-mode section tints. */
+        --wash: oklab(39.07% .0043 -.1035);
         --ink: #292631;
         --muted: #6a6573;
         --brand: #6b4cda;
         --brand-strong: #573bb6;
+        /* Purple for small text and links; matches --brand in light mode. */
+        --brand-text: #6b4cda;
         --lavender: #eee9fa;
         --soft: #f2f0ed;
         --line: rgb(54 42 76 / 14%);
@@ -41,21 +46,25 @@
 
     :root.dark {
         color-scheme: dark;
-        --paper: #1b1b1e;
-        --surface: #222226;
+        --paper: #1d2536;
+        --surface: #21293a;
+        --footer: color-mix(in oklab, var(--wash) 20%, var(--paper));
         --ink: #ededf0;
         --muted: #aeadb5;
-        --brand: #b8a0f1;
+        --brand: #826ae2;
         --brand-strong: #cbb9fa;
-        --lavender: #282332;
-        --soft: #252528;
+        /* Lighter than --brand so links on the dark cards meet 4.5:1 contrast. */
+        --brand-text: #a38cec;
+        /* In the header's blue family rather than purple; purple is kept for accents. */
+        --lavender: color-mix(in oklab, var(--wash) 25%, var(--paper));
+        --soft: #272f40;
         --line: rgb(230 230 240 / 14%);
         --grid: rgb(220 220 235 / 5%);
         --draft: #6c5a8e;
         --peach: #29232a;
         --mint: #202723;
-        --editor-canvas: #242428;
-        --editor-sidebar: #1c1c20;
+        --editor-canvas: #262e3f;
+        --editor-sidebar: #1e2638;
         --code-text: #e0e0e5;
         --code-comment: #a3a2a9;
         --code-string: #b9d7b3;
