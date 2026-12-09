@@ -614,6 +614,56 @@
     fill: none;
 }
 
+.build-range {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--line);
+}
+
+.build-range__body p {
+    max-width: 58ch;
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.75rem;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+
+.build-range__kinds {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: .5rem;
+}
+
+.build-range__kinds li {
+    padding: .375rem .875rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: .8125rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+}
+
+.build-range__kinds li:nth-child(3n + 1) {
+    transform: rotate(-1.5deg);
+}
+
+.build-range__kinds li:nth-child(4n + 2) {
+    transform: rotate(1deg);
+}
+
+.build-range__kinds .build-range__more {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+    background: transparent;
+    color: var(--brand);
+}
+
 /* --- Code showcase ----------------------------------------------------------- */
 
 .code-showcase {
@@ -1992,6 +2042,11 @@
         align-items: center;
         justify-content: space-between;
         gap: 3rem;
+    }
+
+    .build-range {
+        grid-template-columns: 7fr 5fr;
+        gap: 4rem;
     }
 
     .release-card__version {
