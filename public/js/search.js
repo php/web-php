@@ -1,3 +1,60 @@
+let phpSearchIndexPromise = null;
+
+/**
+ * Load the search index on demand. The index is only fetched on the first
+ * call, later calls reuse the same index. Falls back to English when the
+ * index of the given language can not be loaded.
+ *
+ * @param {string} language The language for which the search index should be
+ * loaded.
+ * @returns {Promise<Array>} The search index.
+ */
+const loadPHPSearchIndex = (language) => {
+    /**
+     * Fetch the search index of a language.
+     *
+     * @param {string} indexLanguage
+     * @returns {Promise<Array>}
+     */
+    const fetchIndex = async (indexLanguage) => {
+        if (indexLanguage === "local") {
+            // Only defined in locally built manuals (by PhD).
+            return localSearchIndexes;
+        }
+
+        const response = await fetch(
+            `/js/search-index.php?lang=${indexLanguage}`,
+        );
+        return response.json();
+    };
+
+    /**
+     * Fetch the language index, falling back to English on error.
+     *
+     * @returns {Promise<Array>}
+     */
+    const fetchIndexWithFallback = async () => {
+        try {
+            return await fetchIndex(language);
+        } catch (error) {
+            if ((language !== "en") && (language !== "local")) {
+                return fetchIndex("en");
+            }
+            throw error;
+        }
+    };
+
+    if (phpSearchIndexPromise === null) {
+        phpSearchIndexPromise = fetchIndexWithFallback().catch((error) => {
+            // Allow a retry the next time the search is used.
+            phpSearchIndexPromise = null;
+            throw error;
+        });
+    }
+
+    return phpSearchIndexPromise;
+};
+
 /**
  * Initialize the PHP search functionality with a given language.
  * Loads the search index, sets up FuzzySearch, and returns a search function.
@@ -8,100 +65,6 @@
  * and performs a search using the loaded index.
  */
 const initPHPSearch = async (language) => {
-    const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
-    const CACHE_DAYS = 14;
-
-    /**
-     * Looks up the search index cached in localStorage.
-     *
-     * @returns {Array|null}
-     */
-    const lookupIndexCache = () => {
-        const key = `search2-${language}`;
-        const cache = window.localStorage.getItem(key);
-
-        if ((!cache) || (language === 'local')) {
-            return null;
-        }
-
-        const { data, time: cachedDate } = JSON.parse(cache);
-
-        const expireDate = cachedDate + CACHE_DAYS * MILLISECONDS_PER_DAY;
-
-        // Reject old format indexes
-        if (
-          (typeof data[0] !== 'object')
-          || Array.isArray(data[0])
-        ) {
-          return null;
-        }
-        if (Date.now() > expireDate) {
-            return null;
-        }
-
-        return data;
-    };
-
-    /**
-     * Fetch the search index.
-     *
-     * @returns {Promise<Array>} The search index.
-     */
-    const fetchIndex = async () => {
-        const key = `search2-${language}`;
-        let items;
-        if (language === 'local') {
-            items = localSearchIndexes;
-        } else {
-            const response = await fetch(`/js/search-index.php?lang=${language}`);
-            items = await response.json();
-
-            try {
-                // Note: These indexes are also used by globalsearch in common.js
-                localStorage.setItem(
-                    key,
-                    JSON.stringify({
-                        data: items,
-                        time: Date.now(),
-                    }),
-                );
-            } catch (e) {
-                // Local storage might be full, or other error.
-                // Just continue without caching.
-                console.error("Failed to cache search index", e);
-            }
-        }
-
-        return items;
-    };
-
-    /**
-     * Loads the search index, using cache if available.
-     *
-     * @returns {Promise<Array>}
-     */
-    const loadIndex = async () => {
-        const cached = lookupIndexCache();
-        return cached || fetchIndex();
-    };
-
-    /**
-     * Load the language index, falling back to English on error.
-     *
-     * @returns {Promise<Array>}
-     */
-    const loadIndexWithFallback = async () => {
-        try {
-            return await loadIndex();
-        } catch (error) {
-            if ((language !== "en") && (language !== "local")) {
-                language = "en";
-                return loadIndexWithFallback();
-            }
-            throw error;
-        }
-    };
-
     /**
      * Perform a search using the given query and a FuzzySearch instance.
      *
@@ -122,7 +85,7 @@ const initPHPSearch = async (language) => {
             .sort((a, b) => b.score - a.score);
     };
 
-    const searchIndex = await loadIndexWithFallback();
+    const searchIndex = await loadPHPSearchIndex(language);
     if (!searchIndex) {
         throw new Error("Failed to load search index");
     }
@@ -145,10 +108,32 @@ const initPHPSearch = async (language) => {
     return (query) => search(query, fuzzyhound);
 };
 
+let phpSearchPromise = null;
+
+/**
+ * @param {string} language The language for which the search index should be
+ * loaded.
+ * @returns {Promise<(query: string) => Array>} See initPHPSearch().
+ */
+const loadPHPSearch = (language) => {
+    if (phpSearchPromise === null) {
+        phpSearchPromise = initPHPSearch(language).catch((error) => {
+            // Allow a retry the next time the search is used.
+            phpSearchPromise = null;
+            throw error;
+        });
+    }
+
+    return phpSearchPromise;
+};
+
 /**
  * Initialize the search modal, handling focus trap and modal transitions.
+ *
+ * @param {object} options An object containing an optional onShow callback,
+ * which is called every time the modal is opened.
  */
-const initSearchModal = () => {
+const initSearchModal = ({ onShow } = {}) => {
     const backdropElement = document.getElementById("search-modal__backdrop");
     const modalElement = document.getElementById("search-modal");
     const resultsElement = document.getElementById("search-modal__results");
@@ -201,6 +186,8 @@ const initSearchModal = () => {
         inputElement.focus();
         inputElement.value = "";
         document.addEventListener("keydown", focusTrapHandler);
+
+        onShow?.();
 
         onModalTransitionEnd(() => {
             backdropElement.classList.remove("showing");
@@ -309,8 +296,8 @@ const initSearchModal = () => {
  * Initialize the search modal UI, setting up search result rendering and
  * input handling.
  *
- * @param {object} options An object containing the search callback, language,
- * and result limit.
+ * @param {object} options An object containing the search callback (which may
+ * return a promise), language, and result limit.
  */
 const initSearchUI = ({ searchCallback, language, limit = 30 }) => {
     const DEBOUNCE_DELAY = 200;
@@ -449,8 +436,15 @@ const initSearchUI = ({ searchCallback, language, limit = 30 }) => {
         }
     };
 
-    const handleInput = (event) => {
-        const results = searchCallback(event.target.value);
+    const handleInput = async (event) => {
+        const query = event.target.value;
+        const results = await searchCallback(query);
+
+        // The input changed while the search index was still loading.
+        if (inputElement.value !== query) {
+            return;
+        }
+
         renderResults(results.slice(0, limit), language, resultsElement);
         selectedIndex = -1;
     };
