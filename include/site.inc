@@ -160,6 +160,18 @@ function header_nocache(): void
     }
 }
 
+/**
+ * Sets Content-Type and Cache-Control headers for non-HTML responses.
+ *
+ * @param string $contentType Example: application/json
+ * @param int    $maxAge      The maximum time this should be cached in seconds; default is 15 minutes
+ */
+function header_cacheable(string $contentType, int $maxAge = 60 * 15): void
+{
+    header(sprintf('Content-Type: %s; charset=UTF-8', $contentType));
+    header(sprintf('Cache-Control: public, max-age=%d', $maxAge));
+}
+
 function get_available_sqlites() {
 
     $allsqlites = [1 => 'sqlite', 2 => 'sqlite3', 4 => 'pdo_sqlite', 8 => 'pdo_sqlite2'];

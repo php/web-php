@@ -7,8 +7,6 @@ require_once __DIR__ . '/../../include/prepend.inc';
 require_once ProjectGlobals::getProjectRoot() . '/include/branches.inc';
 
 if (isset($_GET["serialize"]) || isset($_GET["json"])) {
-    header('Cache-Control: public, max-age=300'); // 5 minutes
-
     $RELEASES = $RELEASES + $OLDRELEASES;
 
     $machineReadable = [];
@@ -66,10 +64,10 @@ if (isset($_GET["serialize"]) || isset($_GET["json"])) {
     }
 
     if (isset($_GET["serialize"])) {
-        header('Content-type: text/plain');
+        header_cacheable('text/plain');
         echo serialize($machineReadable);
     } elseif (isset($_GET["json"])) {
-        header('Content-Type: application/json');
+        header_cacheable('application/json');
         echo json_encode($machineReadable);
     }
     return;
