@@ -27,6 +27,7 @@ if (isset($_SERVER["HTTP_IF_MODIFIED_SINCE"]) &&
 }
 
 header("Last-Modified: " . $tsstring);
+header('Cache-Control: public, max-age=10800'); // 3 hours
 header("Content-Type: application/javascript");
 
 $index = file_get_contents($combinedIndex);
