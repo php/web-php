@@ -73,7 +73,6 @@ site_header(null, [
     'design' => '2026',
     'css' => ['homepage.css'],
     'js_files' => ['js/homepage.js'],
-    'release_pill_href' => '#release',
     'cache_control' => 5 * 60, // 5 minutes
 ]);
 ?>

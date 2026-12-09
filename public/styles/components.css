@@ -201,22 +201,19 @@ body::after {
     fill: currentColor;
 }
 
-.release-pill {
-    display: none;
-    align-items: center;
-    gap: .5rem;
-    padding: .375rem .5rem .375rem .75rem;
-    border: 1px solid color-mix(in srgb, var(--brand) 15%, transparent);
-    border-radius: 9999px;
-    background: color-mix(in srgb, var(--lavender) 70%, transparent);
-    color: var(--brand);
-    font-size: .75rem;
-    line-height: 1rem;
-    font-weight: 500;
+/* The current release's logo, which sits in the nav (include/svg/releases/). */
+.release-logo {
+    display: block;
+    width: auto;
+    height: 1.375rem;
 }
 
-.release-pill:hover {
-    background: var(--lavender);
+.release-logo__accent {
+    fill: var(--brand);
+}
+
+.release-logo__accent-light {
+    fill: color-mix(in srgb, var(--brand) 45%, transparent);
 }
 
 .site-header__nav {
@@ -228,7 +225,7 @@ body::after {
     font-weight: 500;
 }
 
-.site-header__nav a:hover {
+.site-header__nav a:hover:not(:has(.release-logo)) {
     color: var(--brand);
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -332,23 +329,6 @@ body::after {
 .mobile-menu a:hover {
     background: var(--lavender);
     color: var(--brand);
-}
-
-/* Narrow headers have no room for the release pill, so the menu carries it. */
-.mobile-menu .release-pill--menu {
-    display: inline-flex;
-    margin: .75rem .75rem .5rem;
-    padding: .375rem .5rem .375rem .75rem;
-    border-radius: 9999px;
-}
-
-@media (min-width: 40rem) {
-    .release-pill {
-        display: inline-flex;
-    }
-    .mobile-menu .release-pill--menu {
-        display: none;
-    }
 }
 
 @media (min-width: 64rem) {

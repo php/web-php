@@ -4,12 +4,10 @@
  * Styled by /styles/components.css; /js/site-header.js wires up the theme
  * switcher, search, mobile menu and language switcher.
  *
- * The pill beside the logo announces the featured release (see
- * homepage_featured_release()) and links to its release page.
+ * The nav item with an image is the current release's logo, drawn inline from
+ * include/svg/releases/ (named after the image) so it can follow the theme.
  *
  * Optional site_header() options:
- *   'release_pill_href' where the pill links to instead (the homepage uses its
- *                       own release section).
  *   'language_switcher' list of ['name' => ..., 'url' => ..., 'selected' => bool];
  *                       the switcher only shows on pages that have translations.
  */
@@ -17,26 +15,20 @@
 /** @var array<string, mixed> $config */
 $languages = $config['language_switcher'] ?? [];
 
-// This runs inside site_header(), so the release data files that homepage.inc
-// loads would otherwise define their variables locally and the release helpers,
-// which read them from $GLOBALS, would find nothing.
-global $RELEASES, $OLDRELEASES, $BRANCHES, $KEEP_EOL;
-require_once __DIR__ . '/homepage.inc';
-
-$navItems = array_filter(get_nav_items(), fn ($item) => $item->image === null);
-$featured = homepage_featured_release();
-$releasePillHref = $config['release_pill_href'] ?? $featured['url'];
+$navItems = get_nav_items();
+$navLabel = fn ($item) => $item->image === null
+    ? $item->name
+    : site_svg('releases/' . basename($item->image, '.svg'), ['class' => 'release-logo', 'role' => 'img', 'aria-label' => $item->name]);
 ?>
   <a href="#main" class="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="site-header__bar">
       <div class="site-header__brand">
         <a href="/" aria-label="PHP homepage"><?= site_icon('logos/php-mark', 'site-header__logo') ?></a>
-        <a href="<?= htmlspecialchars($releasePillHref) ?>" class="release-pill"><?= $featured['branch'] ?> is here<?= site_icon('arrow-right') ?></a>
       </div>
       <nav aria-label="Main navigation" class="site-header__nav">
 <?php foreach ($navItems as $item): ?>
-        <a href="<?= $item->href ?>"><?= $item->name ?></a>
+        <a href="<?= $item->href ?>"><?= $navLabel($item) ?></a>
 <?php endforeach; ?>
       </nav>
       <div class="site-header__actions">
@@ -71,8 +63,7 @@ $releasePillHref = $config['release_pill_href'] ?? $featured['url'];
     </div>
     <nav id="mobile-menu" aria-label="Mobile navigation" hidden class="mobile-menu">
 <?php foreach ($navItems as $item): ?>
-      <a href="<?= $item->href ?>"><?= $item->name ?></a>
+      <a href="<?= $item->href ?>"><?= $navLabel($item) ?></a>
 <?php endforeach; ?>
-      <a href="<?= htmlspecialchars($releasePillHref) ?>" class="release-pill release-pill--menu"><?= $featured['branch'] ?> is here<?= site_icon('arrow-right') ?></a>
     </nav>
   </header>
