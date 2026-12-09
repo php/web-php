@@ -7,8 +7,6 @@ require_once __DIR__ . '/../include/prepend.inc';
 require_once __DIR__ . '/../include/release-qa.php';
 
 if (isset($_GET["format"])) {
-    header('Cache-Control: public, max-age=300'); // 5 minutes
-
     $output = $QA_RELEASES;
 
     if (($_GET['only'] ?? null) === 'dev_versions') {
@@ -17,12 +15,12 @@ if (isset($_GET["format"])) {
 
     switch ($_GET['format'] ?? null) {
         case 'json':
-            header('Content-Type: application/json; charset=UTF-8');
+            header_cacheable('application/json');
             echo json_encode($output);
             exit;
         case 'serialize':
         default:
-            header('Content-Type: text/plain; charset=UTF-8');
+            header_cacheable('text/plain');
             echo serialize($output);
             exit;
     }

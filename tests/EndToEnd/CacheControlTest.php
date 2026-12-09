@@ -28,7 +28,7 @@ final class CacheControlTest extends TestCase
             $response['status'],
         ));
 
-        self::assertSame('public, max-age=300', $response['cacheControl'], sprintf(
+        self::assertSame('public, max-age=900', $response['cacheControl'], sprintf(
             'Unexpected Cache-Control header for "%s".',
             $path,
         ));

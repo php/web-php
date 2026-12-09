@@ -1,7 +1,8 @@
 <?php
 
-header("Content-Type: application/atom+xml");
-header("Cache-Control: public, max-age=300"); // 5 minutes
+require_once __DIR__ . '/../../include/site.inc';
+
+header_cacheable('application/atom+xml');
 
 require __DIR__ . "/../../include/version.inc";
 
