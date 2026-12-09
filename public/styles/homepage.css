@@ -11,12 +11,14 @@
 :root {
     --native-purple: #505b93;
     --native-teal: #00aaa6;
+    --security: #b42318;
     --badge-shadow: 0 2px 3px -1px rgb(49 35 74 / 8%), 0 14px 18px -8px rgb(49 35 74 / 20%), 0 28px 28px -16px rgb(49 35 74 / 18%);
 }
 
 :root.dark {
     --native-purple: #8696ed;
     --native-teal: #3edad7;
+    --security: #f97066;
     --badge-shadow: none;
 }
 
@@ -384,6 +386,18 @@
     font-size: .8125rem;
     font-variant-numeric: tabular-nums;
     color: var(--muted);
+}
+
+.latest-news__badge {
+    flex-shrink: 0;
+    padding: .125rem .5rem;
+    border: 1px solid color-mix(in srgb, var(--security) 25%, transparent);
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--security) 10%, transparent);
+    color: var(--security);
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 500;
 }
 
 .latest-news__title {

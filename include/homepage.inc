@@ -46,7 +46,7 @@ function homepage_actively_supported_releases(): array
 /**
  * The newest front page news entry, shown above the latest releases.
  *
- * @return ?array{title: string, url: string, date: DateTimeImmutable}
+ * @return ?array{title: string, url: string, date: DateTimeImmutable, security: bool}
  */
 function homepage_latest_news(): ?array
 {
@@ -59,6 +59,7 @@ function homepage_latest_news(): ?array
         'title' => $entry['title'],
         'url' => preg_replace('~^https?://(www\.)?php\.net/~', '/', $entry['id']),
         'date' => new DateTimeImmutable($entry['updated']),
+        'security' => NewsHandler::isSecurity($entry),
     ];
 }
 
