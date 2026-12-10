@@ -65,12 +65,18 @@ foreach ((new NewsHandler())->getFrontPageNews() as $entry) {
     $date = date_create($entry['updated']);
     $date_human = date_format($date, 'd M Y');
     $date_w3c = date_format($date, DATE_W3C);
+    $classes = 'newsentry';
+    $badge = '';
+    if (NewsHandler::isSecurity($entry)) {
+        $classes .= ' newsentry--security';
+        $badge = '<span class="newsentry__badge">Security</span>';
+    }
     $content .= <<<NEWSENTRY
-<article class="newsentry">
+<article class="{$classes}">
   <header class="title">
     <time datetime="$date_w3c">$date_human</time>
     <h2 class="newstitle">
-      <a href="{$MYSITE}{$link}" id="{$id}">{$entry["title"]}</a>
+      {$badge}<a href="{$MYSITE}{$link}" id="{$id}">{$entry["title"]}</a>
     </h2>
   </header>
   <div class="newscontent">

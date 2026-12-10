@@ -74,8 +74,10 @@ foreach (Languages::ACTIVE_ONLINE_LANGUAGES as $langcode => $langname) {
   you should read the <a href="https://doc.php.net/guide/">contribution guide</a>.
  </li>
  <li>
-  <a href="https://pear.php.net/manual/">Documentation of PEAR and the various
-  packages</a> can be found on a separate server.
+  Extensions that are not bundled with PHP, typically distributed via PIE
+  (and formerly PECL), are documented in the
+  <a href="/manual/extensions/">Third-Party Extension Manual</a>,
+  which is available in English only.
  </li>
  <li>
   You can still read a copy of the original <a href="/manual/phpfi2.php">PHP/FI
