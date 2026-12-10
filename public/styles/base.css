@@ -50,7 +50,7 @@
         --surface: #21293a;
         --footer: color-mix(in oklab, var(--wash) 20%, var(--paper));
         --ink: #ededf0;
-        --muted: #aeadb5;
+        --muted: #b6bac6;
         --brand: #826ae2;
         --brand-strong: #cbb9fa;
         /* Lighter than --brand so links on the dark cards meet 4.5:1 contrast. */
