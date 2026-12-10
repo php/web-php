@@ -10,7 +10,7 @@ $_SERVER['BASE_PAGE'] = 'releases/active.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 require_once ProjectGlobals::getProjectRoot() . '/include/branches.inc';
 
-header('Content-Type: application/json; charset=UTF-8');
+header_cacheable('application/json');
 
 $states = [];
 

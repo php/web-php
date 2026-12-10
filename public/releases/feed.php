@@ -1,6 +1,8 @@
 <?php
 
-header("Content-Type: application/atom+xml");
+require_once __DIR__ . '/../../include/prepend.inc';
+
+header_cacheable('application/atom+xml');
 
 require __DIR__ . "/../../include/version.inc";
 

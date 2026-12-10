@@ -64,10 +64,10 @@ if (isset($_GET["serialize"]) || isset($_GET["json"])) {
     }
 
     if (isset($_GET["serialize"])) {
-        header('Content-type: text/plain');
+        header_cacheable('text/plain');
         echo serialize($machineReadable);
     } elseif (isset($_GET["json"])) {
-        header('Content-Type: application/json');
+        header_cacheable('application/json');
         echo json_encode($machineReadable);
     }
     return;
