@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../../include/site.inc';
+require_once __DIR__ . '/../../include/prepend.inc';
 
 header_cacheable('application/atom+xml');
 
