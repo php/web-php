@@ -45,7 +45,7 @@ final class SmokeTest extends Framework\TestCase
             throw new \RuntimeException('Environment variable "HTTP_HOST" is not set.');
         }
 
-        $pathToRoot = realpath(__DIR__ . '/../..');
+        $pathToRoot = realpath(__DIR__ . '/../../public');
 
         $patterns = [
             $pathToRoot . '/*.php',
