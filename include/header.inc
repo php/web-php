@@ -22,6 +22,11 @@ if (isset($config['css'])) {
     $css_files = array_merge($css_files, (array) $config['css']);
 }
 
+// After the page's own stylesheets, so it can restyle what they bring (e.g. prism.css).
+if ($is2026Design && site_layout() === 'content') {
+    $css_files[] = '/styles/content.css';
+}
+
 // (Conditionally) load fonts to support base.css
 if (array_intersect(['base.css', '/styles/base.css'], $css_files)) {
     array_unshift($css_files, '/fonts/Inter/inter.css', '/fonts/IBM-Plex-Mono/plex-mono.css');
@@ -46,7 +51,7 @@ $js_files = array_merge($is2026Design ? [
     'js/search.js',
     'js/keyboard.js',
     'js/site-header.js',
-    'js/copy-code.js',
+    'js/copy.js',
 ] : [], $config['js_files'] ?? []);
 
 $JS = [];
@@ -161,6 +166,9 @@ if (!isset($config["languages"])) {
 // 2026 design pages get the new header and render their own layout.
 if ($is2026Design) {
     require __DIR__ . '/site-header.inc';
+    if (site_layout() === 'content') {
+        content_layout_open($pageTitle);
+    }
     return;
 }
 ?>

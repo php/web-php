@@ -450,6 +450,8 @@ function site_header(?string $title = NULL, array $config = []): void
 {
     global $MYSITE, $LANG;
 
+    // The content layout shows the title as passed, without the "PHP: " prefix.
+    $pageTitle = (string) $title;
     $title = $title ? "PHP: {$title}" : 'PHP';
     $meta_image_path = $MYSITE . 'images/meta-image.png';
     $meta_description = $config['description'] ?? "PHP is a popular general-purpose scripting language that powers everything from your blog to the most popular websites in the world.";
@@ -463,6 +465,8 @@ function site_header(?string $title = NULL, array $config = []): void
         // 'classic', or '2026' for the redesigned pages (the homepage and the
         // release pages), which use the new header and their own layout.
         'design' => 'classic',
+        // 'content' implies 'design' => 2026 and sets up layout for that style.
+        'layout' => null,
         "cache" => false,
         'cache_control' => false,
         "headsup" => "",
@@ -488,7 +492,11 @@ META
     ];
 
     $config = array_merge($defaults, $config);
+    if ($config['layout'] === 'content') {
+        $config['design'] = '2026';
+    }
     site_design($config['design']);
+    site_layout($config['layout'] ?? '');
 
     $config["headsup"] = get_news_changes();
 
@@ -515,6 +523,21 @@ function site_design(?string $design = null): string
 
     if ($design !== null) {
         $current = $design;
+    }
+
+    return $current;
+}
+
+/**
+ * The layout the current 2026 design page uses ('content', or '' when the page
+ * renders its own). site_header() sets it, so site_footer() can close it.
+ */
+function site_layout(?string $layout = null): string
+{
+    static $current = '';
+
+    if ($layout !== null) {
+        $current = $layout;
     }
 
     return $current;
