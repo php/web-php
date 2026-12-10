@@ -432,7 +432,7 @@
 
 .latest-news__date {
     font-family: var(--font-mono);
-    font-size: .8125rem;
+    font-size: .875rem;
     font-variant-numeric: tabular-nums;
     color: var(--muted);
 }
@@ -483,7 +483,7 @@
 }
 
 .latest-releases__link {
-    font-size: .8125rem;
+    font-size: .875rem;
     line-height: 1.25rem;
     color: var(--muted);
 }
