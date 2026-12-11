@@ -292,6 +292,11 @@
     color: var(--accent);
 }
 
+/* Same hue as --accent, lifted just enough for 3:1 on the dark hero. */
+.dark .hero__accent {
+    color: #7e63f2;
+}
+
 .hero__lead {
     position: relative;
     z-index: 10;
