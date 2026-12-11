@@ -24,7 +24,7 @@ site_header("ElePHPant", ["current" => "footer"]);
 
 <p>
  <img src="images/logos/elephpant-running-78x48.gif" alt="Running ElePHPant">
- <img src="images/elephpant-trisaieul-544x410.png" alt="Portrait of Trisaieul, the first ElePHPant.">
+ <img src="images/elephpant-trisaieul-544x410.png" alt="Portrait of Trisaieul, the first ElePHPant." style="display: block; max-width: 100%; height: auto; margin: 0 auto;">
 </p>
 
 <p>
