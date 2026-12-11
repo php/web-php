@@ -14,7 +14,7 @@
     --body: color-mix(in srgb, var(--ink) 80%, var(--paper));
     --security: #b42318;
     --link: #336699;
-    --link-hover: var(--brand);
+    --link-hover: var(--accent-fg);
 }
 
 :root.dark {
@@ -360,16 +360,16 @@
 }
 
 .content div.code-toolbar > .toolbar > .toolbar-item > button:hover {
-    background: color-mix(in srgb, var(--brand) 10%, transparent);
+    background: color-mix(in srgb, var(--accent-fg) 10%, transparent);
     color: var(--ink);
 }
 
 .content blockquote,
 .content .tip {
     padding: 1rem 1.25rem;
-    border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
     border-radius: .75rem;
-    background: color-mix(in srgb, var(--lavender) 60%, transparent);
+    background: color-mix(in srgb, var(--tint) 60%, transparent);
 }
 
 .content .warn {
@@ -445,14 +445,14 @@
 }
 
 .content select:hover {
-    background-color: var(--lavender);
+    background-color: var(--tint);
 }
 
 .content :where(input[type="checkbox"],input[type="radio"]) {
     width: 1.125rem;
     height: 1.125rem;
     margin: 0;
-    accent-color: var(--brand);
+    accent-color: var(--accent-fg);
     vertical-align: -.1875rem;
 }
 
@@ -464,7 +464,7 @@
     padding: .625rem 1.25rem;
     border: 0;
     border-radius: .75rem;
-    background: var(--brand);
+    background: var(--accent);
     color: #fff;
     font: inherit;
     font-size: .875rem;
@@ -474,7 +474,7 @@
 }
 
 .content :where(button,.button,input[type="submit"]):hover {
-    background: var(--brand-strong);
+    background: var(--accent-hover);
 }
 
 .content a.button,
@@ -555,7 +555,7 @@
 
 .page-sidebar a:hover,
 .page-sidebar .body li a:hover {
-    color: var(--brand);
+    color: var(--accent-fg);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -572,7 +572,7 @@
 }
 
 .page-sidebar p.panel > a:first-child:hover {
-    background: var(--lavender);
+    background: var(--tint);
     text-decoration: none;
 }
 
@@ -634,10 +634,10 @@
 .content .release-state {
     margin-right: .5rem;
     padding: .125rem .5rem;
-    border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
     border-radius: 9999px;
-    background: var(--lavender);
-    color: var(--brand);
+    background: var(--tint);
+    color: var(--accent-fg);
     font-size: .75rem;
     line-height: 1rem;
     font-weight: 500;
@@ -684,19 +684,15 @@
     min-width: 4rem;
     min-height: 1.75rem;
     padding: .125rem .625rem;
-    border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
     border-radius: .5rem;
-    background: var(--lavender);
-    color: var(--brand);
+    background: var(--surface);
+    color: var(--accent-fg);
     font-size: .75rem;
     line-height: 1rem;
 }
 
 .content .sha256-copy:hover {
-    background: color-mix(in srgb, var(--brand) 15%, transparent);
-    color: var(--brand-strong);
-}
-
-.dark .content .sha256-copy {
-    color: var(--brand);
+    background: color-mix(in srgb, var(--accent-fg) 15%, transparent);
+    color: var(--accent-strong);
 }
