@@ -1,51 +1,89 @@
 <?php
+
+use phpweb\News\ConferenceSchedule;
+use phpweb\News\NewsHandler;
+
 $_SERVER['BASE_PAGE'] = 'support.php';
 require_once __DIR__ . '/../include/prepend.inc';
 
+// Sidebar teaser with the same upcoming conferences as listed on the conferences page.
+$schedule = new ConferenceSchedule((new NewsHandler())->getConferences(), gmdate('Y-m-d'));
+$upcomingConferenceLinks = '';
+foreach ($schedule->upcomingConferences as $conference) {
+    $link = preg_replace('~^(http://php.net/|https://www.php.net/)~', '', $conference['id']);
+    $upcomingConferenceLinks .= sprintf(
+        "\n      <li><a href=\"%s\">%s</a></li>",
+        $conference['newsImage']['link'] ?? $link,
+        $conference['title'],
+    );
+}
+
+$upcomingConferencesPanel = $upcomingConferenceLinks === '' ? '' : '
+<div class="panel">
+  <div class="headline">Upcoming conferences</div>
+  <div class="body">
+    <ul>' . $upcomingConferenceLinks . '
+    </ul>
+  </div>
+</div>';
+
 $SIDEBAR_DATA = '
-<div class="panel" style="position:fixed">
+<div class="panel">
   <div class="headline">Table of Contents</div>
   <div class="body">
     <ul>
-      <li><a href="#documentation">Documentation</a></li>
-      <li><a href="#community-support">Community Support</a></li>
-      <li><a href="#user-groups-events">User Groups &amp; Events</a></li>
-      <li><a href="#archive">Archive (Legacy resources)</a></li>
-      <!-- Purposefully no link to the webmasters -->
+    <li><a href="#user-groups-events">User Groups &amp; Events</a></li>
+    <li><a href="#online-communities">Online Communities</a></li>
     </ul>
   </div>
+</div>' . $upcomingConferencesPanel . '
+<div class="panel">
+    <div class="headline">Issues with this site</div>
+    <div class="body">
+      <p>This site is open-source, with source code hosted on
+      <a href="https://github.com/php/web-php">GitHub</a>.
+      </p>
+      <p>
+      If you have a problem or suggestion in connection with the PHP.net
+      website, <a href="/contact.php">please contact the webmasters</a>
+      or file an issue on GitHub</a>.
+      </p>
+      <p>
+      If you have a problem with setting up or using PHP, refer to the
+      <a href="/docs.php">documentation</a>
+      or use one of the other resources on this page instead of contacting the
+      webmasters.
+      </p>
+    </div>
 </div>
 ';
 
 site_header(
-    'Getting Help',
+    'Community',
     [
         'current' => 'help',
     ],
 );
 ?>
 
-<h2 id="documentation">Documentation</h2>
+<h2 id="user-groups-events">User Groups & Events</h2>
 
-<p>
- A good place to start is by skimming through the ever-growing list of <a
- href="/FAQ.php">frequently asked questions (with answers, of course)</a>. Then
- have a look at the rest of the online manual and other resources in the <a
- href="/docs.php">documentation</a> section.
-</p>
+<p>Connect with local and regional PHP User Groups and find upcoming meetups, conferences, and training sessions:</p>
 
-<h2 id="community-support">Community Support</h2>
-
-<p>
- For day-to-day help and troubleshooting, the broader PHP community is very active in a few places:
-</p>
 <ul>
- <li>
-  <p><strong>Reddit:</strong> <a href="https://www.reddit.com/r/PHP/">r/PHP</a> — look for the Weekly help threads that are pinned to the top for beginner and general questions.</p>
- </li>
- <li>
-  <p><strong>Stack Overflow:</strong> browse or ask questions using the <a href="https://stackoverflow.com/questions/tagged/php">php tag</a>.</p>
- </li>
+    <li><strong><a href="http://php.ug/">PHP.ug</a>:</strong> a world map of active PHP user groups, including when their next events are held.
+    You can also <a href="https://php.ug/ug/promote">add your user group</a> to the directory.</li>
+</ul><ul>
+    <li><strong><a href="/conferences/">Conferences</a>:</strong> organized by various members of its community.
+    See the sidebar of this page for upcoming events. To add your PHP-related conference to the list,
+    <a href="https://wiki.php.net/conferences">follow these instructions</a>.</li>
+</ul>
+
+<h2 id="online-communities">Online Communities</h2>
+
+<p>For day-to-day help and troubleshooting, the broader PHP community is very active in a few places:</p>
+
+<ul>
  <li>
   <strong>Discord:</strong> there are many community-ran servers for chat-based help and discussion. Here are a couple of popular ones:
   <ul>
@@ -58,47 +96,27 @@ site_header(
   This channel is also bridged with Discord via <a href="https://phpc.chat/">phpc.chat</a>.
  </li>
 </ul>
-
-<h2 id="user-groups-events">User Groups &amp; Events</h2>
-
-<p>
- Connect with local and regional PHP User Groups and find upcoming meetups, conferences, and training sessions:
-</p>
 <ul>
- <li>Find a user group near you on <a href="http://php.ug/">PHP.ug</a>.</li>
- <li>Browse upcoming events on the <a href="/cal.php">event calendar</a>.</li>
- <li>Want to list an event? Submit it <a href="/submit-event.php">here</a>.</li>
+ <li>
+  <strong>Reddit:</strong> <a href="https://www.reddit.com/r/PHP/">r/PHP</a>
+ </li>
 </ul>
-
-<h2 id="archive">Archive (Legacy Resources)</h2>
-
-<h3 id="mailing-lists">Mailing Lists</h3>
-<p>
- Historically, a number of mailing lists were devoted to talking about PHP and related projects. While
- many are no longer active, you can still find their descriptions and archives on <a href="mailing-lists.php">this page</a>.
-</p>
-
-<h3 id="newsgroups">Newsgroups</h3>
-<p>
- There was a PHP language NNTP newsgroup at comp.lang.php, and many of our support mailing
- lists are also reflected onto our news server at <a href="news://news.php.net">news://news.php.net/</a>.
- The server also has a read only web interface at
- <a href="https://news-web.php.net/">https://news-web.php.net/</a>.
-</p>
-<p>
- Please note that these are legacy resources and primarily useful for historical reference.
-</p>
-
-<h2 id="webmasters">PHP.net webmasters</h2>
-
-<p>
- If you have a problem or suggestion <em>in connection with the PHP.net
- website</em>, <a href="/contact.php">please contact the webmasters</a>.
-</p>
-<p>
- If you have problems setting up PHP or using some functionality,
- please ask your question on a support channel detailed above,
- the webmasters will not answer any such questions.
-</p>
+<ul>
+ <li>
+  <strong>Stack Overflow:</strong> browse or ask questions using the <a href="https://stackoverflow.com/questions/tagged/php">php tag</a>.
+ </li>
+</ul>
+<ul>
+ <li>
+  <strong>Mailing Lists:</strong> less active outside the Internals list (viewable at <a href="https://externals.io">externals.io</a>).
+  See descriptions and archives of all mailing lists at <a href="https://news-web.php.net/">news-web.php.net</a>.
+ </li>
+</ul>
+<ul>
+ <li>
+  <strong><a href="https://phpc.tv">phpc.tv</a>:</strong> streaming and recorded videos from the community,
+  with no ads baked into the platform.
+ </li>
+</ul>
 
 <?php site_footer(['sidebar' => $SIDEBAR_DATA]); ?>

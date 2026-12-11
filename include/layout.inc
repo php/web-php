@@ -540,12 +540,12 @@ function get_nav_items(): array {
       id: 'docs',
     ),
     new NavItem(
-      name: 'Get Involved',
+      name: 'Contributing',
       href: '/get-involved.php',
       id: 'community',
     ),
     new NavItem(
-      name: 'Help',
+      name: 'Community',
       href: '/support.php',
       id: 'help',
     ),
