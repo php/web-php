@@ -403,7 +403,7 @@ body::after {
     color: var(--code-function);
 }
 
-/* /js/copy-code.js sets data-copied for a moment after a successful copy. */
+/* /js/copy.js sets data-copied for a moment after a successful copy. */
 .copy-button__icon--done,
 [data-copied] .copy-button__icon--copy {
     display: none;

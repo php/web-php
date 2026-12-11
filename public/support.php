@@ -3,7 +3,7 @@ $_SERVER['BASE_PAGE'] = 'support.php';
 require_once __DIR__ . '/../include/prepend.inc';
 
 $SIDEBAR_DATA = '
-<div class="panel" style="position:fixed">
+<div class="panel">
   <div class="headline">Table of Contents</div>
   <div class="body">
     <ul>
@@ -21,6 +21,9 @@ site_header(
     'Getting Help',
     [
         'current' => 'help',
+        'layout' => 'content',
+        'sidebar' => $SIDEBAR_DATA,
+        'sidebar_type' => 'nav',
     ],
 );
 ?>
@@ -101,4 +104,4 @@ site_header(
  the webmasters will not answer any such questions.
 </p>
 
-<?php site_footer(['sidebar' => $SIDEBAR_DATA]); ?>
+<?php site_footer(); ?>
