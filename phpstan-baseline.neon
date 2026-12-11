@@ -349,6 +349,12 @@ parameters:
 			path: include/header.inc
 
 		-
+			message: '#^Variable \$pageTitle might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: include/header.inc
+
+		-
 			message: '#^Variable \$shorturl might not be defined\.$#'
 			identifier: variable.undefined
 			count: 3
