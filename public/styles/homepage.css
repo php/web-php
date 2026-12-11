@@ -309,7 +309,7 @@
 }
 
 .dark .hero__accent {
-    color: #6b4cda;
+    color: #7e63f2; /* Same hue as --brand, lifted just enough for 3:1 on the dark hero. */
 }
 
 .hero__lead {
