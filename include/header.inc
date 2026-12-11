@@ -167,7 +167,7 @@ if (!isset($config["languages"])) {
 if ($is2026Design) {
     require __DIR__ . '/site-header.inc';
     if (site_layout() === 'content') {
-        content_layout_open($pageTitle);
+        content_layout_open($pageTitle, $config['sidebar'], $config['sidebar_type']);
     }
     return;
 }

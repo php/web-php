@@ -2,7 +2,26 @@
 $_SERVER['BASE_PAGE'] = 'get-involved.php';
 require_once __DIR__ . '/../include/prepend.inc';
 
-site_header("Get Involved", ["current" => "community", "layout" => "content"]);
+$SIDEBAR_DATA = '
+<div class="panel">
+  <div class="headline">Table of Contents</div>
+  <div class="body">
+    <ul>
+      <li><a href="#contributing-to-php">Contributing to PHP</a></li>
+      <li><a href="#ways-to-contribute">Four Best Ways to Contribute</a></li>
+      <li><a href="#php-src">Development of the PHP source</a></li>
+      <li><a href="#references">Useful links for developers</a></li>
+    </ul>
+  </div>
+</div>
+';
+
+site_header("Get Involved", [
+    "current" => "community",
+    "layout" => "content",
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+]);
 ?>
 
 <h2 class="content-title" id="contributing-to-php">Contributing to PHP</h2>
@@ -62,20 +81,4 @@ site_header("Get Involved", ["current" => "community", "layout" => "content"]);
         used by PHP</li>
 </ul>
 
-<?php
-
-$SIDEBAR_DATA = '
-<div class="panel">
-  <div class="headline">Table of Contents</div>
-  <div class="body">
-    <ul>
-      <li><a href="#contributing-to-php">Contributing to PHP</a></li>
-      <li><a href="#ways-to-contribute">Four Best Ways to Contribute</a></li>
-      <li><a href="#php-src">Development of the PHP source</a></li>
-      <li><a href="#references">Useful links for developers</a></li>
-    </ul>
-  </div>
-</div>
-';
-
-site_footer(['sidebar' => $SIDEBAR_DATA]);
+<?php site_footer(); ?>

@@ -66,11 +66,35 @@
 }
 
 .page-layout {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: 3rem 4rem;
     padding-block: 2.5rem 4rem;
+}
+
+/* On smaller devices, a sidebar follows the body, unless it's navigation. */
+.page-layout > .page-sidebar:not(.page-sidebar-nav) {
+    order: 1;
+}
+
+/* On larger devices, it sits beside the body. */
+@media (min-width: 64rem) {
+    .page-layout:has(> .page-sidebar) {
+        grid-template-columns: minmax(0, 1fr) 16.25rem;
+    }
+
+    .page-layout > .content {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .page-layout > .page-sidebar {
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: 2rem;
+    }
 }
 
 @media (min-width: 40rem) {
@@ -90,7 +114,6 @@
 /* --- Body: Expecting plain HTML, style for 2026 style ---------------------------------- */
 
 .content {
-    flex: 999 1 560px;
     min-width: 0;
     font-size: 1rem;
     line-height: 1.75rem;
@@ -492,7 +515,6 @@
 /* --- Sidebar: the classic .panel / .headline / .body markup --------------- */
 
 .page-sidebar {
-    flex: 1 1 260px;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -593,10 +615,87 @@
     border-top: 1px solid var(--line);
 }
 
-@media (min-width: 64rem) {
-    .page-sidebar {
-        position: sticky;
-        top: 2rem;
+/* --- Navigation sidebar: collapsible above the body on smaller devices ---- */
+
+.page-sidebar-body {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.page-sidebar-toggle > summary {
+    display: none;
+}
+
+@media (max-width: 63.9375rem) {
+    .page-sidebar-toggle {
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--surface);
+        overflow: hidden;
+    }
+
+    .page-sidebar-toggle > summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 2.75rem;
+        padding: .625rem 1.5rem;
+        color: var(--ink);
+        font-size: .9375rem;
+        line-height: 1.5rem;
+        font-weight: 500;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .page-sidebar-toggle > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .page-sidebar-toggle > summary::after {
+        content: "";
+        width: .5rem;
+        height: .5rem;
+        margin-top: -.25rem;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg);
+        transition: transform .15s;
+    }
+
+    .page-sidebar-toggle[open] > summary::after {
+        margin-top: .25rem;
+        transform: rotate(-135deg);
+    }
+
+    .page-sidebar-toggle > summary:hover {
+        background: var(--tint);
+    }
+
+    .page-sidebar-toggle[open] > summary {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .page-sidebar-toggle .page-sidebar-body {
+        padding: .5rem 1.5rem 1rem;
+    }
+
+    /* The toggle is the panel here, so flatten the panels inside it. */
+    .page-sidebar-toggle .panel {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .page-sidebar-toggle .panel > .headline {
+        display: none;
+    }
+
+    .page-sidebar-toggle .panel > .headline + .body {
+        margin-top: 0;
     }
 }
 

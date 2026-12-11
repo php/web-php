@@ -89,6 +89,7 @@ site_header("Downloads &amp; Installation Instructions",
         ],
         "current" => "downloads",
         "layout" => "content",
+        "sidebar" => $SIDEBAR_DATA,
         "css" => [
             "prism.css",
         ],
@@ -280,4 +281,4 @@ to verify the tags:
     </script>
 
 <?php
-site_footer(['sidebar' => $SIDEBAR_DATA]);
+site_footer();

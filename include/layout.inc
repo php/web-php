@@ -467,6 +467,11 @@ function site_header(?string $title = NULL, array $config = []): void
         'design' => 'classic',
         // 'content' implies 'design' => 2026 and sets up layout for that style.
         'layout' => null,
+        // For the 'content' layout: a sidebar, placed below the body on
+        // smaller devices. With 'sidebar_type' => 'nav' (e.g. for a table of
+        // contents), it is placed above the body on mobile, collapsed.
+        'sidebar' => '',
+        'sidebar_type' => '',
         "cache" => false,
         'cache_control' => false,
         "headsup" => "",
@@ -543,6 +548,10 @@ function site_layout(?string $layout = null): string
     return $current;
 }
 
+/**
+ * For the 'content' layout, passing 'sidebar' here is deprecated: pass it to
+ * site_header() instead. It still works, rendered below the body.
+ */
 function site_footer(array $config = []): void
 {
     require __DIR__ . "/footer.inc";
