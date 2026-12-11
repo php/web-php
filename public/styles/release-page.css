@@ -247,7 +247,7 @@ main a:not(.button) {
 
 /* Shifts the purple wash toward the header's blue in dark mode. */
 .hero .hero-bg:where(.dark,.dark *) {
-    opacity: .25;
+    opacity: .12;
     filter: hue-rotate(-15deg)
 }
 
@@ -432,7 +432,7 @@ main a:not(.button) {
 }
 
 .features:where(.dark,.dark *) {
-    background-color: color-mix(in oklab, var(--wash) 40%, transparent)
+    background-color: color-mix(in oklab, var(--brand) 40%, transparent)
 }
 
 .features-pattern {
@@ -661,7 +661,7 @@ main a:not(.button) {
     margin-bottom: calc(var(--spacing) * 4);
     width: calc(var(--spacing) * 7);
     height: calc(var(--spacing) * 7);
-    color: var(--brand)
+    color: var(--accent-fg)
 }
 
 .features-col a {
@@ -711,7 +711,7 @@ main a:not(.button) {
 }
 
 .before-and-after-container:where(.dark,.dark *) {
-    background-color: color-mix(in oklab, var(--wash) 30%, transparent)
+    background-color: color-mix(in oklab, var(--brand) 30%, transparent)
 }
 
 .before-and-after-container.last {
@@ -1043,7 +1043,7 @@ main a:not(.button) {
 }
 
 .release-notes:where(.dark,.dark *) {
-    background-color: color-mix(in oklab, var(--wash) 10%, transparent)
+    background-color: color-mix(in oklab, var(--brand) 10%, transparent)
 }
 
 .release-notes h2 {
@@ -1297,7 +1297,7 @@ main a:not(.button) {
 }
 
 .cta-footer:where(.dark,.dark *) {
-    background-color: color-mix(in oklab, var(--wash) 20%, transparent)
+    background-color: color-mix(in oklab, var(--brand) 20%, transparent)
 }
 
 .cta-footer > svg {
