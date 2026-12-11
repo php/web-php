@@ -16,17 +16,29 @@
         color-scheme: light;
         --font-sans: "InterVariable", "Inter", ui-sans-serif, system-ui, sans-serif;
         --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-        --paper: #fbfaf7;
+        --paper: #fbfaf8;
         --surface: #ffffff;
+        --footer: #ffffff;
         --ink: #292631;
         --muted: #6a6573;
-        --brand: #6b4cda;
-        --brand-strong: #573bb6;
-        --lavender: #eee9fa;
+        /* The classic php.net blue, used by the header bar. */
+        --brand: #4f5b93;
+        /*
+         * The primary purple accent, the same in dark and light themes;
+         * every other purple below is mixed from it.
+         */
+        --accent: #6b4cda;
+        --accent-hover: color-mix(in oklab, var(--accent), black 15%);
+        /* Purple for text, icons, and strokes; lightened in dark mode for contrast. */
+        --accent-fg: var(--accent);
+        /* Hover state for --accent-fg text: further from the page background. */
+        --accent-strong: color-mix(in oklab, var(--accent), black 20%);
+        /* Soft background fill: purple from --accent in light mode, blue from --brand in dark. */
+        --tint: color-mix(in oklab, var(--accent) 10%, var(--paper));
         --soft: #f2f0ed;
         --line: rgb(54 42 76 / 14%);
-        --grid: rgb(100 79 140 / 6%);
-        --draft: #b4a5d3;
+        --grid: color-mix(in oklab, var(--accent) 7%, transparent);
+        --draft: color-mix(in oklab, var(--accent) 45%, var(--paper));
         --peach: #f9e8df;
         --mint: #ecf1e9;
         --editor-canvas: #fdfcfe;
@@ -41,21 +53,24 @@
 
     :root.dark {
         color-scheme: dark;
-        --paper: #1b1b1e;
-        --surface: #222226;
+        --paper: #1d2536;
+        --surface: #21293a;
+        --footer: color-mix(in oklab, var(--brand) 20%, var(--paper));
         --ink: #ededf0;
-        --muted: #aeadb5;
-        --brand: #b8a0f1;
-        --brand-strong: #cbb9fa;
-        --lavender: #282332;
-        --soft: #252528;
+        --muted: #b6bac6;
+        /* Light enough for small text on the dark cards to meet 4.5:1 contrast. */
+        --accent-fg: color-mix(in oklab, var(--accent), white 40%);
+        --accent-strong: color-mix(in oklab, var(--accent), white 65%);
+        /* Blue from --brand rather than purple; purple is kept for accents. */
+        --tint: color-mix(in oklab, var(--brand) 20%, var(--paper));
+        --soft: #272f40;
         --line: rgb(230 230 240 / 14%);
         --grid: rgb(220 220 235 / 5%);
-        --draft: #6c5a8e;
+        --draft: color-mix(in oklab, var(--accent) 80%, var(--paper));
         --peach: #29232a;
         --mint: #202723;
-        --editor-canvas: #242428;
-        --editor-sidebar: #1c1c20;
+        --editor-canvas: #262e3f;
+        --editor-sidebar: #1e2638;
         --code-text: #e0e0e5;
         --code-comment: #a3a2a9;
         --code-string: #b9d7b3;
@@ -209,7 +224,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--brand);
+        outline: 2px solid var(--accent-fg);
         outline-offset: 5px;
     }
 }

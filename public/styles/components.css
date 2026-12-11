@@ -121,29 +121,36 @@ body::after {
 }
 
 .button--primary {
-    background: var(--brand);
+    background: var(--accent);
     color: #fff;
     box-shadow: inset 0 1px 0 #ffffff30;
 }
 
 .button--primary:hover {
-    background: var(--brand-strong);
-}
-
-.dark .button--primary {
-    color: var(--paper);
-    box-shadow: none;
+    background: var(--accent-hover);
 }
 
 .button--soft {
-    border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
-    background: var(--lavender);
-    color: var(--brand);
+    border: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
+    background: var(--surface);
+    color: var(--accent-fg);
 }
 
 .button--soft:hover {
-    background: color-mix(in srgb, var(--brand) 15%, transparent);
-    color: var(--brand-strong);
+    background: color-mix(in srgb, var(--accent-fg) 15%, transparent);
+    color: var(--accent-strong);
+}
+
+/* On the dark navy, a neutral glass button instead of a second purple. */
+.dark .button--soft {
+    border-color: rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 8%);
+    color: var(--ink);
+}
+
+.dark .button--soft:hover {
+    background: rgb(255 255 255 / 14%);
+    color: #fff;
 }
 
 /* A link styled as a button but not usable yet (e.g. before a release is out). */
@@ -160,30 +167,39 @@ body::after {
 }
 
 .text-link:hover {
-    color: var(--brand);
+    color: var(--accent-fg);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
 
-.text-link--brand {
-    color: var(--brand);
+.text-link--accent {
+    color: var(--accent-fg);
 }
 
 /* --- Header (include/site-header.inc) ----------------------------------- */
 
+/*
+ * The classic php.net blue bar, in both themes. The color tokens are
+ * redefined inside it so the links, buttons and release logo follow along.
+ */
 .site-header {
+    --ink: #ffffff;
+    --line: #6a78be;
+    --surface: #404f82;
+    --tint: color-mix(in oklab, var(--brand), white 8%);
+    --accent-fg: #ffffff;
     position: relative;
     z-index: 20;
-    max-width: var(--page-width);
-    margin-inline: auto;
-    border: 1px solid var(--line);
-    border-top: 0;
-    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    background: var(--brand);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+    color: var(--ink);
 }
 
 .site-header__bar {
     display: flex;
+    max-width: var(--page-width);
     height: 5.5rem;
+    margin-inline: auto;
     align-items: center;
     justify-content: space-between;
     padding-inline: var(--page-gutter);
@@ -209,11 +225,11 @@ body::after {
 }
 
 .release-logo__accent {
-    fill: var(--brand);
+    fill: var(--accent-fg);
 }
 
 .release-logo__accent-light {
-    fill: color-mix(in srgb, var(--brand) 45%, transparent);
+    fill: color-mix(in srgb, var(--accent-fg) 45%, transparent);
 }
 
 .site-header__nav {
@@ -225,8 +241,12 @@ body::after {
     font-weight: 500;
 }
 
+.site-header__nav a {
+    color: hsl(231 100% 93%);
+}
+
 .site-header__nav a:hover:not(:has(.release-logo)) {
-    color: var(--brand);
+    color: var(--accent-fg);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -250,7 +270,7 @@ body::after {
 }
 
 .icon-button:hover {
-    background: var(--lavender);
+    background: var(--tint);
 }
 
 .icon-button__icon {
@@ -295,13 +315,19 @@ body::after {
     border: 1px solid var(--line);
     border-radius: .5rem;
     background: var(--surface);
+    color: var(--ink);
     font-size: .875rem;
     line-height: 1.25rem;
     font-weight: 500;
 }
 
+/* The open list is drawn by the browser on a light background. */
+.language-select__control option {
+    color: #292631;
+}
+
 .language-select__control:hover {
-    background-color: var(--lavender);
+    background-color: var(--tint);
 }
 
 .language-select__chevron {
@@ -313,6 +339,8 @@ body::after {
 }
 
 .mobile-menu {
+    max-width: var(--page-width);
+    margin-inline: auto;
     padding: .75rem var(--page-gutter);
     border-top: 1px solid var(--line);
     font-size: .875rem;
@@ -327,8 +355,8 @@ body::after {
 }
 
 .mobile-menu a:hover {
-    background: var(--lavender);
-    color: var(--brand);
+    background: var(--tint);
+    color: var(--accent-fg);
 }
 
 @media (min-width: 64rem) {

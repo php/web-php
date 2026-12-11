@@ -300,23 +300,21 @@
 .design-2026 .php-footer {
     --footer-fg: var(--muted);
     --footer-fg-strong: var(--ink);
-    --footer-accent: var(--brand);
-    --footer-accent-hover: var(--brand-strong);
+    --footer-accent: var(--accent-fg);
+    --footer-accent-hover: var(--accent-strong);
     --footer-border: var(--line);
-    background-color: var(--surface);
+    background-color: var(--footer);
 }
 
-.dark .design-2026 .php-footer {
-    background-color: color-mix(in oklab, var(--draft) 30%, var(--paper));
-}
-
+/* Matches the site's primary buttons in both themes. */
 .design-2026 .php-footer .button-primary {
     border-radius: .75rem;
+    background-color: var(--accent);
     color: #fff;
 }
 
-.dark .design-2026 .php-footer .button-primary {
-    color: var(--paper);
+.design-2026 .php-footer .button-primary:hover {
+    background-color: var(--accent-hover);
 }
 
 .design-2026 .php-footer .footer-container {
