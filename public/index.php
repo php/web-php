@@ -170,8 +170,8 @@ site_header(null, [
       <section id="language" class="section" aria-labelledby="language-heading">
         <div class="container">
           <div class="section-intro section-intro--center">
-            <h2 id="language-heading" class="section-title section-title--large">Everything you need.</h2>
-            <p class="lead">Ship APIs, talk to any database, run AI agents, and serve millions of requests, all from PHP's standard library and a few battle-tested packages.</p>
+            <h2 id="language-heading" class="section-title section-title--large">Why PHP?</h2>
+            <p class="lead">It’s a mature, stable language that provides everything you need to build for the web, from APIs and databases to chatbots and AI agents, built in or just a package away.</p>
           </div>
           <div class="panel language-panel">
             <div class="split">
@@ -185,6 +185,24 @@ site_header(null, [
                 <?= site_svg('web-capabilities') ?>
               </div>
             </div>
+          </div>
+
+          <div class="build-range">
+            <div class="build-range__body">
+              <h3 class="card-title">A robust ecosystem.</h3>
+              <p>While PHP itself is a flexible and powerful language, a big part of the answer to the question “Why PHP?” is the ecosystem surrounding the language. PHP doesn’t have a single way to build things; it has hundreds, from full-stack frameworks to lean micro-frameworks, from content platforms and storefronts to async runtimes, each shaped by a rich community with its own ideas about how software should be made. Pick the one that fits your project, or mix and match. It’s all PHP underneath, and it all installs the same way.</p>
+            </div>
+            <ul role="list" class="build-range__kinds" aria-label="Kinds of PHP projects">
+              <li>Full-stack frameworks</li>
+              <li>Content management</li>
+              <li>E-commerce</li>
+              <li>CRMs</li>
+              <li>Wikis &amp; forums</li>
+              <li>Async runtimes</li>
+              <li>Desktop &amp; mobile</li>
+              <li>AI &amp; agents</li>
+              <li class="build-range__more" aria-hidden="true">+ whatever’s next</li>
+            </ul>
           </div>
 
           <p class="tagline tagline--center">We’ve come a long way from a <?= homepage_scribble('personal home page.') ?></p>
