@@ -245,14 +245,14 @@
     padding-top: 4rem;
 }
 
-/* Purple wash, easing the blue header into the purple accents. */
+/* Flat tint behind the hero. Kept translucent (matching --tint over the page)
+   so the page guides show through. */
 .hero__bg {
     position: absolute;
     inset: 0;
     z-index: -3;
     pointer-events: none;
-    opacity: .35;
-    background: url("/images/php8/hero-bg.svg") center / cover no-repeat;
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
 }
 
 .hero__grid {
@@ -274,24 +274,8 @@
     position: relative;
 }
 
-/* A soft glow behind the text to offset from the purple background. */
-.hero__inner::before {
-    content: "";
-    position: absolute;
-    top: -6rem;
-    bottom: -5rem;
-    left: -20%;
-    width: 100%;
-    pointer-events: none;
-    background-image: radial-gradient(at 50% 50%, rgb(255 255 255 / 75%), transparent 72%);
-}
-
-.dark .hero__inner::before {
-    background-image: radial-gradient(at 50% 50%, color-mix(in srgb, var(--tint) 40%, transparent), transparent 72%);
-}
-
 .dark .hero__bg {
-    opacity: .14;
+    background: color-mix(in oklab, var(--brand) 20%, transparent);
 }
 
 .hero__title {
