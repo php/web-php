@@ -33,14 +33,14 @@
 }
 
 .section--tinted {
-    background: color-mix(in srgb, var(--lavender) 35%, transparent);
+    background: color-mix(in srgb, var(--tint) 35%, transparent);
 }
 
-.section--lavender {
-    background: color-mix(in srgb, var(--lavender) 70%, transparent);
+.section--tint {
+    background: color-mix(in srgb, var(--tint) 70%, transparent);
 }
 
-.section--tinted, .section--lavender {
+.section--tinted, .section--tint {
     border-block: 1px solid var(--line);
 }
 
@@ -138,7 +138,7 @@
     height: .75rem;
     pointer-events: none;
     fill: none;
-    stroke: color-mix(in srgb, var(--brand) 55%, transparent);
+    stroke: color-mix(in srgb, var(--accent-fg) 55%, transparent);
     stroke-width: 1.5;
     stroke-linecap: round;
 }
@@ -216,7 +216,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-color: var(--brand);
+    background-color: var(--accent-fg);
     opacity: .04;
     mask-image: url("/images/homepage/circuit-board.svg");
     mask-size: 304px 304px;
@@ -287,11 +287,11 @@
 }
 
 .dark .hero__inner::before {
-    background-image: radial-gradient(at 50% 50%, color-mix(in srgb, var(--lavender) 50%, transparent), transparent 72%);
+    background-image: radial-gradient(at 50% 50%, color-mix(in srgb, var(--tint) 40%, transparent), transparent 72%);
 }
 
 .dark .hero__bg {
-    opacity: .175;
+    opacity: .14;
 }
 
 .hero__title {
@@ -305,11 +305,12 @@
 }
 
 .hero__accent {
-    color: var(--brand);
+    color: var(--accent);
 }
 
+/* Same hue as --accent, lifted just enough for 3:1 on the dark hero. */
 .dark .hero__accent {
-    color: #7e63f2; /* Same hue as --brand, lifted just enough for 3:1 on the dark hero. */
+    color: #7e63f2;
 }
 
 .hero__lead {
@@ -355,7 +356,7 @@
 .hero__art svg {
     width: 100%;
     height: 100%;
-    color: var(--brand);
+    color: var(--accent-fg);
     opacity: .2;
 }
 
@@ -416,7 +417,7 @@
 }
 
 .latest__all:hover {
-    color: var(--brand-strong);
+    color: var(--accent-strong);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -455,7 +456,7 @@
 }
 
 .latest-news__title:hover {
-    color: var(--brand-text);
+    color: var(--accent-fg);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -489,7 +490,7 @@
 }
 
 .latest-releases__item a:hover {
-    color: var(--brand-text);
+    color: var(--accent-fg);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -649,7 +650,7 @@
     justify-content: center;
     overflow: hidden;
     border-top: 1px solid var(--line);
-    background: color-mix(in srgb, var(--lavender) 65%, transparent);
+    background: color-mix(in srgb, var(--tint) 65%, transparent);
 }
 
 .language-panel__art .draft-grid {
@@ -726,16 +727,16 @@
     inset-block: 0;
     left: 0;
     width: 2px;
-    background: var(--brand);
+    background: var(--accent-fg);
     opacity: 0;
 }
 
 .code-showcase__tab:hover {
-    background: color-mix(in srgb, var(--brand) 5%, transparent);
+    background: color-mix(in srgb, var(--accent-fg) 5%, transparent);
 }
 
 .code-showcase__tab[aria-selected="true"] {
-    background: color-mix(in srgb, var(--brand) 10%, transparent);
+    background: color-mix(in srgb, var(--accent-fg) 10%, transparent);
     color: var(--ink);
 }
 
@@ -769,7 +770,7 @@
     height: 100%;
     align-items: center;
     padding-inline: 1.5rem;
-    border-top: 2px solid var(--brand);
+    border-top: 2px solid var(--accent-fg);
     border-right: 1px solid var(--line);
     background: var(--editor-canvas);
     font-family: var(--font-mono);
@@ -789,7 +790,7 @@
 }
 
 .copy-button:hover {
-    background: color-mix(in srgb, var(--brand) 10%, transparent);
+    background: color-mix(in srgb, var(--accent-fg) 10%, transparent);
     color: var(--ink);
 }
 
@@ -830,7 +831,7 @@
     gap: .75rem;
     padding: .5rem 1.25rem .5rem 1rem;
     border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--brand) 5%, var(--editor-canvas));
+    background: color-mix(in srgb, var(--accent-fg) 5%, var(--editor-canvas));
     font-family: var(--font-mono);
     font-size: .7rem;
     line-height: 1rem;
@@ -843,7 +844,7 @@
     gap: .375rem;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--brand-text);
+    color: var(--accent-fg);
 }
 
 .code-showcase__requires-label .icon {
@@ -926,7 +927,7 @@
     display: flex;
     height: 100%;
     align-items: center;
-    border-bottom: 1px solid var(--brand);
+    border-bottom: 1px solid var(--accent-fg);
     color: var(--code-text);
 }
 
@@ -940,7 +941,7 @@
 }
 
 .terminal__prompt {
-    color: var(--brand-text);
+    color: var(--accent-fg);
     user-select: none;
 }
 
@@ -972,7 +973,7 @@
     line-height: 1;
     font-weight: 600;
     letter-spacing: -.07em;
-    color: var(--brand);
+    color: var(--accent-fg);
 }
 
 .ecosystem__headline-label {
@@ -1133,7 +1134,7 @@
 
 .command-line__prompt {
     margin-right: .75rem;
-    color: var(--brand-text);
+    color: var(--accent-fg);
 }
 
 .ecosystem__pie {
@@ -1200,12 +1201,12 @@
     overflow: hidden;
     padding: 2rem;
     border-bottom: 1px solid var(--line);
-    background: var(--lavender);
+    background: var(--tint);
 }
 
 .release-card__ring {
     position: absolute;
-    border: 1px solid color-mix(in srgb, var(--brand) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-fg) 15%, transparent);
     border-radius: 9999px;
     pointer-events: none;
 }
@@ -1228,7 +1229,7 @@
     position: relative;
     width: 3.5rem;
     height: 1.75rem;
-    fill: var(--brand);
+    fill: var(--accent-fg);
 }
 
 .release-card__numeral {
@@ -1239,7 +1240,7 @@
     font-weight: 700;
     letter-spacing: -.1em;
     font-variant-numeric: tabular-nums;
-    color: var(--brand);
+    color: var(--accent-fg);
 }
 
 .release-card__numeral p {
@@ -1252,7 +1253,7 @@
     left: 1rem;
     pointer-events: none;
     color: transparent;
-    -webkit-text-stroke: 1px var(--brand);
+    -webkit-text-stroke: 1px var(--accent-fg);
     opacity: .35;
 }
 
@@ -1286,7 +1287,7 @@
 }
 
 .release-card__dates a {
-    color: var(--brand-text);
+    color: var(--accent-fg);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -1331,11 +1332,11 @@
     height: 1.5rem;
     flex-shrink: 0;
     fill: none;
-    stroke: var(--brand);
+    stroke: var(--accent-fg);
 }
 
 .feature-list dt a:hover {
-    color: var(--brand-text);
+    color: var(--accent-fg);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -1428,9 +1429,9 @@
     align-items: center;
     gap: 1.5rem;
     padding: 1.75rem 2rem;
-    border-top: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
     border-radius: 0 0 1.5rem 1.5rem;
-    background: #e2d8f7;
+    background: color-mix(in oklab, var(--accent) 18%, white);
     font-size: .875rem;
     line-height: 1.25rem;
     font-weight: 500;
@@ -1438,12 +1439,12 @@
 
 /* A slightly bluer step down from the card, in the header's family. */
 .dark .foundation-card__footer {
-    background: color-mix(in oklab, var(--wash) 25%, var(--surface));
+    background: color-mix(in oklab, var(--brand) 25%, var(--surface));
 }
 
-/* The footer's light-mode tint is too dark for --brand text to meet 4.5:1 contrast */
-:root:not(.dark) .foundation-card__footer .text-link--brand {
-    color: var(--brand-strong);
+/* The footer's light-mode tint is too dark for --accent-fg text to meet 4.5:1 contrast */
+:root:not(.dark) .foundation-card__footer .text-link--accent {
+    color: var(--accent-strong);
 }
 
 /* --- Get started ----------------------------------------------------------------- */
@@ -1489,7 +1490,7 @@
     margin-top: auto;
     padding-top: 1.75rem;
     gap: .75rem 1.25rem;
-    color: var(--brand-text);
+    color: var(--accent-fg);
 }
 
 /* --- Release history -------------------------------------------------------------- */
@@ -1518,7 +1519,7 @@
     width: 1.25rem;
     height: 1.25rem;
     flex-shrink: 0;
-    color: var(--brand);
+    color: var(--accent-fg);
 }
 
 .history__hint a {
@@ -1580,7 +1581,7 @@
 
 .history__mark:hover,
 .history__mark:focus-visible {
-    color: var(--brand);
+    color: var(--accent-fg);
 }
 
 .history__mark:focus-visible {
@@ -1607,20 +1608,20 @@
     left: 50%;
     width: 2px;
     border-radius: 9999px 9999px 0 0;
-    background: color-mix(in srgb, var(--brand) 30%, transparent);
+    background: color-mix(in srgb, var(--accent-fg) 30%, transparent);
     transform: translateX(-50%);
     transition: width .15s, background-color .15s;
 }
 
 .history__mark:hover::before,
 .history__mark:focus-visible::before {
-    background: color-mix(in srgb, var(--brand) 5%, transparent);
+    background: color-mix(in srgb, var(--accent-fg) 5%, transparent);
 }
 
 .history__mark:hover::after,
 .history__mark:focus-visible::after {
     width: 4px;
-    background: var(--brand);
+    background: var(--accent-fg);
 }
 
 .history__label {

@@ -88,7 +88,7 @@ site_header(null, [
           <div class="hero__cta">
             <div class="hero__actions">
               <a href="#start" class="button button--primary">Start building with PHP<?= site_icon('arrow-down-right') ?></a>
-              <a href="#proof" class="text-link text-link--brand">Learn more<?= site_icon('arrow-down-right') ?></a>
+              <a href="#proof" class="text-link text-link--accent">Learn more<?= site_icon('arrow-down-right') ?></a>
             </div>
           </div>
           <div class="hero__art draft-enter" aria-hidden="true">
@@ -107,7 +107,7 @@ site_header(null, [
                 </p>
 <?php endif; ?>
               </div>
-              <a href="/archive/" class="text-link text-link--brand latest__all">All news<?= site_icon('arrow-right') ?></a>
+              <a href="/archive/" class="text-link text-link--accent latest__all">All news<?= site_icon('arrow-right') ?></a>
             </div>
           </section>
           <section class="latest__row" aria-labelledby="latest-releases-heading">
@@ -126,7 +126,7 @@ site_header(null, [
 <?php endforeach; ?>
                 </ul>
               </div>
-              <a href="/releases/" class="text-link text-link--brand latest__all">All releases<?= site_icon('arrow-right') ?></a>
+              <a href="/releases/" class="text-link text-link--accent latest__all">All releases<?= site_icon('arrow-right') ?></a>
             </div>
           </section>
         </div>
@@ -178,7 +178,7 @@ site_header(null, [
               <div class="split__body">
                 <h3 class="card-title">Built for the web in 1995;<br>still built for it today.</h3>
                 <p class="lead">PHP grew up alongside the web: first dynamic pages and forms, then data pipelines, and now AI agents. Whatever you build next, the language and its ecosystem will grow with it.</p>
-                <div class="link-row"><a href="/manual/introduction.php" class="text-link text-link--brand">Meet the language<?= site_icon('arrow-right') ?></a></div>
+                <div class="link-row"><a href="/manual/introduction.php" class="text-link text-link--accent">Meet the language<?= site_icon('arrow-right') ?></a></div>
               </div>
               <div class="language-panel__art" aria-hidden="true">
                 <div class="draft-grid"></div>
@@ -315,8 +315,8 @@ $first = true; foreach ($examples as $id => $example):
                 <p class="lead">Declare what your project needs, lock exact versions, and install the same dependency graph everywhere. Search Packagist to find packages for databases, APIs, testing, queues, files, and almost everything between.</p>
                 <div class="command-line"><span class="command-line__prompt" aria-hidden="true">$</span>composer require vendor/package</div>
                 <div class="link-row">
-                  <a href="https://getcomposer.org/" class="text-link text-link--brand">Get Composer<?= site_icon('arrow-up-right') ?></a>
-                  <a href="https://packagist.org/" class="text-link text-link--brand">Browse Packagist<?= site_icon('arrow-up-right') ?></a>
+                  <a href="https://getcomposer.org/" class="text-link text-link--accent">Get Composer<?= site_icon('arrow-up-right') ?></a>
+                  <a href="https://packagist.org/" class="text-link text-link--accent">Browse Packagist<?= site_icon('arrow-up-right') ?></a>
                 </div>
               </div>
             </div>
@@ -330,8 +330,8 @@ $first = true; foreach ($examples as $id => $example):
                 </div>
               </div>
               <div class="link-row">
-                <a href="https://github.com/php/pie" class="text-link text-link--brand">Meet PIE<?= site_icon('arrow-up-right') ?></a>
-                <a href="https://packagist.org/extensions" class="text-link text-link--brand">Browse extensions<?= site_icon('arrow-up-right') ?></a>
+                <a href="https://github.com/php/pie" class="text-link text-link--accent">Meet PIE<?= site_icon('arrow-up-right') ?></a>
+                <a href="https://packagist.org/extensions" class="text-link text-link--accent">Browse extensions<?= site_icon('arrow-up-right') ?></a>
               </div>
             </div>
           </div>
@@ -374,14 +374,14 @@ $first = true; foreach ($examples as $id => $example):
                   </div>
 <?php endforeach; ?>
                 </dl>
-                <div class="link-row"><a href="<?= $featured['url'] ?>" class="text-link text-link--brand">Explore all PHP <?= $featured['branch'] ?> features<?= site_icon('arrow-right') ?></a></div>
+                <div class="link-row"><a href="<?= $featured['url'] ?>" class="text-link text-link--accent">Explore all PHP <?= $featured['branch'] ?> features<?= site_icon('arrow-right') ?></a></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="community" class="section section--lavender circuit-texture" aria-labelledby="community-heading">
+      <section id="community" class="section section--tint circuit-texture" aria-labelledby="community-heading">
         <div class="container community">
           <div class="community__intro">
             <h2 id="community-heading" class="section-title">Owned by the community.</h2>
@@ -389,7 +389,7 @@ $first = true; foreach ($examples as $id => $example):
             <p class="lead">Contribute to the language, improve the docs, or help someone get started. There’s a place for you here.</p>
             <div class="community__actions">
               <a href="/get-involved.php" class="button button--primary">Get involved<?= site_icon('arrow-right') ?></a>
-              <a href="https://wiki.php.net/rfc" class="text-link text-link--brand">Explore the RFCs<?= site_icon('arrow-up-right') ?></a>
+              <a href="https://wiki.php.net/rfc" class="text-link text-link--accent">Explore the RFCs<?= site_icon('arrow-up-right') ?></a>
             </div>
           </div>
           <div class="foundation-card">
@@ -400,7 +400,7 @@ $first = true; foreach ($examples as $id => $example):
             </div>
             <div class="foundation-card__footer">
               <a href="https://thephp.foundation/sponsor/" class="button button--soft">Donate to PHP<?= site_icon('arrow-right') ?></a>
-              <a href="https://thephp.foundation/" class="text-link text-link--brand">Meet the Foundation<?= site_icon('arrow-up-right') ?></a>
+              <a href="https://thephp.foundation/" class="text-link text-link--accent">Meet the Foundation<?= site_icon('arrow-up-right') ?></a>
             </div>
           </div>
         </div>
@@ -420,23 +420,23 @@ $first = true; foreach ($examples as $id => $example):
               <h3 class="start-step__title">Get set up</h3>
               <p>Install PHP locally or configure it for your servers. Find the setup that fits your tools and infrastructure.</p>
               <div class="link-row">
-                <a href="/downloads.php" class="text-link text-link--brand">Download PHP<?= site_icon('arrow-right') ?></a>
+                <a href="/downloads.php" class="text-link text-link--accent">Download PHP<?= site_icon('arrow-right') ?></a>
               </div>
             </li>
             <li class="start-step">
               <h3 class="start-step__title">Learn the language</h3>
               <p>Dive into the documentation or follow a guided tutorial. Explore the features, functions, and patterns you’ll use.</p>
               <div class="link-row">
-                <a href="/docs.php" class="text-link text-link--brand">Read the docs<?= site_icon('arrow-right') ?></a>
-                <a href="/manual/tutorial.php" class="text-link text-link--brand">Take the tutorial<?= site_icon('arrow-right') ?></a>
+                <a href="/docs.php" class="text-link text-link--accent">Read the docs<?= site_icon('arrow-right') ?></a>
+                <a href="/manual/tutorial.php" class="text-link text-link--accent">Take the tutorial<?= site_icon('arrow-right') ?></a>
               </div>
             </li>
             <li class="start-step">
               <h3 class="start-step__title">Explore the package ecosystem</h3>
               <p>Find reusable packages and native extensions for the work your application needs to do.</p>
               <div class="link-row">
-                <a href="https://packagist.org/" class="text-link text-link--brand">Browse Packagist<?= site_icon('arrow-up-right') ?></a>
-                <a href="https://packagist.org/extensions" class="text-link text-link--brand">Find extensions<?= site_icon('arrow-up-right') ?></a>
+                <a href="https://packagist.org/" class="text-link text-link--accent">Browse Packagist<?= site_icon('arrow-up-right') ?></a>
+                <a href="https://packagist.org/extensions" class="text-link text-link--accent">Find extensions<?= site_icon('arrow-up-right') ?></a>
               </div>
             </li>
           </ol>
