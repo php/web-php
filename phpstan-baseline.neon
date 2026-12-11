@@ -2341,12 +2341,6 @@ parameters:
 			path: src/UserPreferences.php
 
 		-
-			message: '#^Parameter \#1 \$search of function str_replace expects array\<string\>\|string, string\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: tests/EndToEnd/SmokeTest.php
-
-		-
 			message: '#^Parameter \#2 \$options of function curl_setopt_array expects array\{19913\: bool, 10002\: non\-empty\-string\}, array\{19913\: true, 10002\: string\} given\.$#'
 			identifier: argument.type
 			count: 1
