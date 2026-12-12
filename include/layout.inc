@@ -450,6 +450,8 @@ function site_header(?string $title = NULL, array $config = []): void
 {
     global $MYSITE, $LANG;
 
+    // The content layout shows the title as passed, without the "PHP: " prefix.
+    $pageTitle = (string) $title;
     $title = $title ? "PHP: {$title}" : 'PHP';
     $meta_image_path = $MYSITE . 'images/meta-image.png';
     $meta_description = $config['description'] ?? "PHP is a popular general-purpose scripting language that powers everything from your blog to the most popular websites in the world.";
@@ -460,6 +462,16 @@ function site_header(?string $title = NULL, array $config = []): void
         "meta-navigation" => [],
         'classes' => '',
         'layout_span' => 9,
+        // 'classic', or '2026' for the redesigned pages (the homepage and the
+        // release pages), which use the new header and their own layout.
+        'design' => 'classic',
+        // 'content' implies 'design' => 2026 and sets up layout for that style.
+        'layout' => null,
+        // For the 'content' layout: a sidebar, placed below the body on
+        // smaller devices. With 'sidebar_type' => 'nav' (e.g. for a table of
+        // contents), it is placed above the body on mobile, collapsed.
+        'sidebar' => '',
+        'sidebar_type' => '',
         "cache" => false,
         'cache_control' => false,
         "headsup" => "",
@@ -485,6 +497,11 @@ META
     ];
 
     $config = array_merge($defaults, $config);
+    if ($config['layout'] === 'content') {
+        $config['design'] = '2026';
+    }
+    site_design($config['design']);
+    site_layout($config['layout'] ?? '');
 
     $config["headsup"] = get_news_changes();
 
@@ -501,9 +518,72 @@ META
 
     require __DIR__ . "/header.inc";
 }
+/**
+ * The design the current page uses ('classic' or '2026'). site_header() sets
+ * it, so site_footer() can match.
+ */
+function site_design(?string $design = null): string
+{
+    static $current = 'classic';
+
+    if ($design !== null) {
+        $current = $design;
+    }
+
+    return $current;
+}
+
+/**
+ * The layout the current 2026 design page uses ('content', or '' when the page
+ * renders its own). site_header() sets it, so site_footer() can close it.
+ */
+function site_layout(?string $layout = null): string
+{
+    static $current = '';
+
+    if ($layout !== null) {
+        $current = $layout;
+    }
+
+    return $current;
+}
+
+/**
+ * For the 'content' layout, passing 'sidebar' here is deprecated: pass it to
+ * site_header() instead. It still works, rendered below the body.
+ */
 function site_footer(array $config = []): void
 {
     require __DIR__ . "/footer.inc";
+}
+
+/**
+ * Inline include/svg/{$name}.svg (e.g. 'logos/nike'), so it can use
+ * currentColor and the page's CSS variables. The attributes are added to its
+ * root <svg>; it is hidden from screen readers unless it is given an aria-label.
+ *
+ * @param array<string, string> $attributes
+ */
+function site_svg(string $name, array $attributes = []): string
+{
+    static $files = [];
+    $svg = $files[$name] ??= trim((string) file_get_contents(__DIR__ . "/svg/$name.svg"));
+
+    if (!isset($attributes['aria-label'])) {
+        $attributes['aria-hidden'] = 'true';
+    }
+
+    $html = '';
+    foreach ($attributes as $attribute => $value) {
+        $html .= ' ' . $attribute . '="' . htmlspecialchars($value) . '"';
+    }
+
+    return substr_replace($svg, $html, strlen('<svg'), 0);
+}
+
+function site_icon(string $name, string $class = 'icon'): string
+{
+    return site_svg($name, ['class' => $class]);
 }
 
 // Render the shared footer template to a string
