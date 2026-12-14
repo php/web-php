@@ -219,7 +219,7 @@ site_header(null, [
                 <div class="command-line"><span class="command-line__prompt" aria-hidden="true">$</span>composer require vendor/package</div>
                 <div class="link-row">
                   <a href="https://getcomposer.org/" class="text-link text-link--accent">Get Composer<?= site_icon('arrow-up-right') ?></a>
-                  <a href="https://packagist.org/" class="text-link text-link--accent">Browse Packagist<?= site_icon('arrow-up-right') ?></a>
+                  <a href="https://packagist.org/" class="text-link text-link--accent">Browse packages<?= site_icon('arrow-up-right') ?></a>
                 </div>
               </div>
             </div>
@@ -228,7 +228,7 @@ site_header(null, [
               <div class="ecosystem__pie-body">
                 <div class="ecosystem__pie-icon" aria-hidden="true">🥧</div>
                 <div>
-                  <h3 class="ecosystem__pie-title">Extensions, as easy as PIE.</h3>
+                  <h3 class="ecosystem__pie-title">Extensions, as&nbsp;easy&nbsp;as&nbsp;PIE.</h3>
                   <p>PIE is PHP’s official extension installer. Find, install, and update native extensions with a Composer-like workflow.</p>
                 </div>
               </div>
@@ -448,10 +448,10 @@ $first = true; foreach ($examples as $id => $example):
               </div>
             </li>
             <li class="start-step">
-              <h3 class="start-step__title">Explore the package ecosystem</h3>
+              <h3 class="start-step__title">Explore the ecosystem</h3>
               <p>Find reusable packages and native extensions for the work your application needs to do.</p>
               <div class="link-row">
-                <a href="https://packagist.org/" class="text-link text-link--accent">Browse Packagist<?= site_icon('arrow-up-right') ?></a>
+                <a href="https://packagist.org/" class="text-link text-link--accent">Browse packages<?= site_icon('arrow-up-right') ?></a>
                 <a href="https://packagist.org/extensions" class="text-link text-link--accent">Find extensions<?= site_icon('arrow-up-right') ?></a>
               </div>
             </li>

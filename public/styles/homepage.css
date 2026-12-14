@@ -154,7 +154,7 @@
 .link-row {
     display: flex;
     flex-wrap: wrap;
-    gap: .75rem 1.75rem;
+    gap: .75rem 1.25rem;
     margin-top: 2.25rem;
     font-size: .875rem;
     line-height: 1.25rem;
@@ -1213,7 +1213,6 @@
 .ecosystem__pie .link-row {
     flex-shrink: 0;
     margin-top: 0;
-    gap: 1.5rem;
 }
 
 .ecosystem__pie-body {
@@ -1554,7 +1553,6 @@
 .start-step .link-row {
     margin-top: auto;
     padding-top: 1.75rem;
-    gap: .75rem 1.25rem;
     color: var(--accent-fg);
 }
 
