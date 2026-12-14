@@ -13,6 +13,11 @@
     --native-teal: #00aaa6;
     --security: #b42318;
     --badge-shadow: 0 2px 3px -1px rgb(49 35 74 / 8%), 0 14px 18px -8px rgb(49 35 74 / 20%), 0 28px 28px -16px rgb(49 35 74 / 18%);
+
+    /* Vertical rhythm: padding around sections, and the gap between a
+       section's intro and its content. Both grow at the first breakpoint. */
+    --section-space: 5rem;
+    --stack-space: 2rem;
 }
 
 :root.dark {
@@ -29,7 +34,11 @@
 }
 
 .section {
-    padding-block: 5rem;
+    padding-block: var(--section-space);
+}
+
+#language {
+    padding-top: calc(var(--section-space) * .7);
 }
 
 .section--tinted {
@@ -119,9 +128,8 @@
     padding-bottom: .75rem;
 }
 
-.tagline--center {
-    padding: 6rem 2rem 1.25rem;
-    text-align: center;
+.section:not(.section--tinted, .section--tint) + .section:not(.section--tinted, .section--tint) {
+    padding-top: 0;
 }
 
 .scribble {
@@ -351,6 +359,7 @@
 .latest {
     position: relative;
     margin-top: 4rem;
+    border-bottom: 1px solid var(--line);
 }
 
 /* Keeps the hero's purple wash out from under the rows, with the grid still on top. */
@@ -508,6 +517,10 @@
     background: color-mix(in srgb, var(--surface) 50%, transparent);
 }
 
+.section--tinted + .logo-wall {
+    border-top: 0;
+}
+
 .logo-wall__eyebrow {
     margin-bottom: .25rem;
     text-align: center;
@@ -613,7 +626,7 @@
 
 .language-panel {
     position: relative;
-    margin-top: 4rem;
+    margin-top: var(--stack-space);
     overflow: hidden;
 }
 
@@ -652,9 +665,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
-    margin-top: 4rem;
-    padding-top: 3rem;
-    border-top: 1px solid var(--line);
+    margin-top: var(--stack-space);
 }
 
 .build-range__body p {
@@ -683,14 +694,6 @@
     white-space: nowrap;
 }
 
-.build-range__kinds li:nth-child(3n + 1) {
-    transform: rotate(-1.5deg);
-}
-
-.build-range__kinds li:nth-child(4n + 2) {
-    transform: rotate(1deg);
-}
-
 .build-range__kinds .build-range__more {
     border-style: dashed;
     border-color: color-mix(in srgb, var(--brand) 45%, transparent);
@@ -701,6 +704,7 @@
 /* --- Code showcase ----------------------------------------------------------- */
 
 .code-showcase {
+    margin-top: var(--stack-space);
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 1.5rem;
@@ -1014,7 +1018,7 @@
 
 .ecosystem__panel {
     position: relative;
-    margin-top: 3rem;
+    margin-top: var(--stack-space);
 }
 
 .ecosystem__stats {
@@ -1250,7 +1254,7 @@
 
 .release-card {
     position: relative;
-    margin-top: 3rem;
+    margin-top: var(--stack-space);
     overflow: hidden;
 }
 
@@ -1519,7 +1523,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
-    margin-top: 4rem;
+    margin-top: var(--stack-space);
 }
 
 .start-step {
@@ -1563,7 +1567,7 @@
 
 .history__intro {
     padding-top: 5rem;
-    padding-bottom: 2.5rem;
+    padding-bottom: calc(var(--stack-space) / 2);
 }
 
 .history__hint {
@@ -1769,8 +1773,9 @@
 /* --- Breakpoints --------------------------------------------------------------------- */
 
 @media (min-width: 40rem) {
-    .section {
-        padding-block: 8rem;
+    :root {
+        --section-space: 8rem;
+        --stack-space: 4rem;
     }
 
     .code-showcase__picker {
@@ -1878,10 +1883,6 @@
         padding: 3rem;
     }
 
-    .code-showcase {
-        margin-inline: 2rem;
-    }
-
     .code-showcase__description {
         padding-inline: 1.5rem;
         font-size: .875rem;
@@ -1932,10 +1933,6 @@
 
     .ecosystem__pie {
         padding-inline: 3rem;
-    }
-
-    .release-card {
-        margin-top: 4rem;
     }
 
     .release-card__version {
