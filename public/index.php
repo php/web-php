@@ -88,7 +88,7 @@ site_header(null, [
           <div class="hero__cta">
             <div class="hero__actions">
               <a href="#start" class="button button--primary">Start building with PHP<?= site_icon('arrow-down-right') ?></a>
-              <a href="#proof" class="text-link text-link--accent">Learn more<?= site_icon('arrow-down-right') ?></a>
+              <a href="#language" class="text-link text-link--accent">Learn more<?= site_icon('arrow-down-right') ?></a>
             </div>
           </div>
           <div class="hero__art draft-enter" aria-hidden="true">
