@@ -1978,7 +1978,7 @@
 
     .latest__inner {
         grid-template-areas: "label body all";
-        grid-template-columns: 11rem minmax(0, 1fr) auto;
+        grid-template-columns: 6rem minmax(0, 1fr) auto;
         align-items: stretch;
         gap: 0 2rem;
         padding-block: 0;
@@ -1993,6 +1993,8 @@
     .latest__label {
         display: flex;
         align-items: center;
+        justify-content: flex-end;
+        padding-right: 2rem;
         border-right: 1px solid var(--line);
     }
 
@@ -2139,7 +2141,7 @@
 
 /*
  * At full page width the releases fit on one line, as equal columns
- * split by dividers.
+ * split by dividers, each with its links stacked under the version.
  */
 @media (min-width: 80rem) {
     .latest-releases {
@@ -2150,6 +2152,8 @@
 
     .latest-releases__item {
         flex: 1 1 0;
+        flex-direction: column;
+        gap: .125rem;
         /* Stretch the dividers without making this row taller than the news row */
         margin-block: -.75rem;
         padding-block: .75rem;
@@ -2162,6 +2166,10 @@
     .latest-releases__item + .latest-releases__item {
         padding-left: 1.5rem;
         border-left: 1px solid var(--line);
+    }
+
+    .latest-releases__version + .latest-releases__separator {
+        display: none;
     }
 }
 

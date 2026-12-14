@@ -14,26 +14,24 @@ require_once __DIR__ . '/branches.inc';
 require_once __DIR__ . '/version.inc';
 
 /**
- * Branches in active support (not security-only), newest first, each with its
- * latest release.
+ * Supported branches (active or security-only), newest first, each with its
+ * latest stable release.
  *
- * @return list<array{branch: string, version: string, major: string, minor: string}>
+ * @return list<array{branch: string, version: string, major: string}>
  */
-function homepage_actively_supported_releases(): array
+function homepage_supported_releases(): array
 {
     $releases = [];
     foreach (get_active_branches(false) as $major => $branches) {
         foreach ($branches as $branch => $release) {
-            if (get_branch_support_state($branch) !== 'stable') {
+            if (!in_array(get_branch_support_state($branch), ['stable', 'security'], true)) {
                 continue;
             }
 
-            [, $minor] = explode('.', $branch);
             $releases[] = [
                 'branch' => $branch,
                 'version' => $release['version'],
                 'major' => (string) $major,
-                'minor' => $minor,
             ];
         }
     }

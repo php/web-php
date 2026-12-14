@@ -57,7 +57,7 @@ $_SERVER['BASE_PAGE'] = 'index.php';
 require_once __DIR__ . '/../include/prepend.inc';
 require_once __DIR__ . '/../include/homepage.inc';
 
-$supportedReleases = homepage_actively_supported_releases();
+$supportedReleases = homepage_supported_releases();
 $latestNews = homepage_latest_news();
 $featured = homepage_featured_release();
 $history = homepage_release_history();
@@ -99,7 +99,7 @@ site_header(null, [
         <div class="latest">
           <section class="latest__row" aria-labelledby="latest-news-heading">
             <div class="container latest__inner">
-              <h2 id="latest-news-heading" class="latest__label">Latest news</h2>
+              <h2 id="latest-news-heading" class="latest__label">News</h2>
               <div class="latest__body">
 <?php if ($latestNews): ?>
                 <p class="latest-news">
@@ -112,7 +112,7 @@ site_header(null, [
           </section>
           <section class="latest__row" aria-labelledby="latest-releases-heading">
             <div class="container latest__inner">
-              <h2 id="latest-releases-heading" class="latest__label">Latest releases</h2>
+              <h2 id="latest-releases-heading" class="latest__label">Releases</h2>
               <div class="latest__body">
                 <ul role="list" class="latest-releases">
 <?php foreach ($supportedReleases as $release): ?>
@@ -120,8 +120,6 @@ site_header(null, [
                     <a href="/downloads.php?version=<?= $release['branch'] ?>" class="latest-releases__version"><?= $release['version'] ?></a>
                     <span aria-hidden="true" class="latest-releases__separator">·</span>
                     <a href="/ChangeLog-<?= $release['major'] ?>.php#<?= $release['version'] ?>" class="latest-releases__link" aria-label="PHP <?= $release['version'] ?> changelog">Changelog</a>
-                    <span aria-hidden="true" class="latest-releases__separator">·</span>
-                    <a href="/migration<?= $release['major'] . $release['minor'] ?>" class="latest-releases__link" aria-label="Upgrading to PHP <?= $release['branch'] ?>">Upgrading</a>
                   </li>
 <?php endforeach; ?>
                 </ul>
