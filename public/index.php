@@ -35,7 +35,6 @@ $timestamps[] = (int) @filemtime(__DIR__ . "/styles/homepage.css");
 $timestamps[] = (int) @filemtime(__DIR__ . "/js/site-header.js");
 $timestamps[] = (int) @filemtime(__DIR__ . "/js/homepage.js");
 $timestamps[] = (int) @filemtime(__DIR__ . "/js/copy.js");
-$timestamps[] = (int) @filemtime(__DIR__ . "/js/keyboard.js");
 
 // The release timeline and the years-open count change with the year
 $timestamps[] = (new DateTimeImmutable(date('Y') . '-01-01'))->getTimestamp();

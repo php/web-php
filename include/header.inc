@@ -50,7 +50,6 @@ foreach($css_files as $filename) {
 $js_files = array_merge($isClassic ? [] : [
     'js/ext/FuzzySearch.min.js',
     'js/search.js',
-    'js/keyboard.js',
     'js/site-header.js',
     'js/copy.js',
 ], $config['js_files'] ?? []);
