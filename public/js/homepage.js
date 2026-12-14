@@ -128,8 +128,16 @@
         }
 
         const exampleTabs = [...showcase.querySelectorAll('[role="tab"]')];
+        const picker = showcase.querySelector('[data-example-picker]');
+        const pickerCopy = showcase.querySelector('[data-example-copy]');
 
         function selectExample(selectedTab) {
+            picker.value = selectedTab.id;
+            pickerCopy.dataset.copyTarget = selectedTab.getAttribute('aria-controls');
+            // copy.js restores originalLabel after its "Copied!" feedback.
+            pickerCopy.dataset.originalLabel = `Copy ${selectedTab.textContent}`;
+            pickerCopy.setAttribute('aria-label', pickerCopy.dataset.originalLabel);
+
             exampleTabs.forEach((tab) => {
                 const isSelected = tab === selectedTab;
                 const panel = document.getElementById(tab.getAttribute('aria-controls'));
@@ -139,6 +147,8 @@
                 panel.hidden = !isSelected;
             });
         }
+
+        picker.addEventListener('change', () => selectExample(document.getElementById(picker.value)));
 
         exampleTabs.forEach((tab, index) => {
             tab.addEventListener('click', () => selectExample(tab));

@@ -5,7 +5,8 @@
  * A <button data-copy-code aria-label="..."> inside an element marked
  * `data-copy-scope` copies the first <pre><code> in that scope, skipping
  * any inside a nested `data-copy-scope`. Elements marked `data-copy-ignore`
- * inside the <code> are left out of the copy.
+ * inside the <code> are left out of the copy. A button outside its scope can
+ * name it instead with `data-copy-target="<scope id>"`.
  *
  * Copy text:
  * A <button data-copy-text="..."> copies that text (e.g. sha256 checksums).
@@ -90,7 +91,9 @@
     });
 
     function scopedCode(button) {
-        const scope = button.closest('[data-copy-scope]');
+        const scope = button.dataset.copyTarget
+            ? document.getElementById(button.dataset.copyTarget)
+            : button.closest('[data-copy-scope]');
 
         return [...(scope?.querySelectorAll('pre code') ?? [])]
             .find((element) => element.closest('[data-copy-scope]') === scope);

@@ -734,9 +734,35 @@
     fill: var(--muted);
 }
 
+/* Narrow screens pick an example from a dropdown instead of the tab grid. */
+.code-showcase__picker {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .75rem;
+}
+
+.code-showcase__picker .language-select {
+    flex: 1;
+    min-width: 0;
+}
+
+.code-showcase__select {
+    width: 100%;
+    max-width: none;
+    height: 2.75rem;
+    border-color: color-mix(in srgb, var(--accent-fg) 40%, var(--line));
+    background: var(--editor-canvas);
+    font-family: var(--font-mono);
+}
+
+.code-showcase__select:hover {
+    background-color: color-mix(in srgb, var(--accent-fg) 10%, var(--editor-canvas));
+}
+
 .code-showcase__tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: .25rem;
     padding: .5rem;
 }
@@ -789,8 +815,9 @@
     color: var(--code-text);
 }
 
+/* Hidden on narrow screens, where the picker already names the open file. */
 .code-showcase__tabbar {
-    display: flex;
+    display: none;
     height: 3rem;
     align-items: center;
     justify-content: space-between;
@@ -1746,8 +1773,16 @@
         padding-block: 8rem;
     }
 
+    .code-showcase__picker {
+        display: none;
+    }
+
+    .code-showcase__tabbar {
+        display: flex;
+    }
+
     .code-showcase__tabs {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        display: grid;
     }
 
     .ecosystem {

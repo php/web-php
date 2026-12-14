@@ -211,6 +211,22 @@ site_header(null, [
             <div class="code-showcase__layout">
               <div class="code-showcase__sidebar">
                 <p class="code-showcase__folder"><?= site_icon('folder-open') ?><span>examples</span></p>
+                <div class="code-showcase__picker">
+                  <label for="example-picker" class="sr-only">PHP code example</label>
+                  <div class="language-select">
+                    <select id="example-picker" class="language-select__control code-showcase__select" data-example-picker>
+<?php $first = true; foreach ($examples as $id => $example): ?>
+                      <option value="example-tab-<?= $id ?>"<?= $first ? ' selected' : '' ?>><?= $example['file'] ?></option>
+<?php $first = false; endforeach; ?>
+                    </select>
+                    <?= site_icon('chevron-down', 'icon language-select__chevron') ?>
+                  </div>
+<?php $firstExample = array_key_first($examples); ?>
+                  <button type="button" data-copy-code data-copy-target="example-<?= $firstExample ?>" data-example-copy class="copy-button" aria-label="Copy <?= $examples[$firstExample]['file'] ?>" title="Copy code">
+                    <?= site_icon('document-duplicate', 'icon copy-button__icon copy-button__icon--copy') ?>
+                    <?= site_icon('check', 'icon copy-button__icon copy-button__icon--done') ?>
+                  </button>
+                </div>
                 <div role="tablist" aria-label="PHP code examples" aria-orientation="vertical" class="code-showcase__tabs">
 <?php $first = true; foreach ($examples as $id => $example): ?>
                   <button type="button" role="tab" id="example-tab-<?= $id ?>" aria-controls="example-<?= $id ?>" aria-selected="<?= $first ? 'true' : 'false' ?>" tabindex="<?= $first ? '0' : '-1' ?>" class="code-showcase__tab"><?= str_replace('_', '_<wbr>', $example['file']) ?></button>
@@ -417,7 +433,7 @@ $first = true; foreach ($examples as $id => $example):
               <p class="lead">Your support funds work on PHP’s core, helping maintain and improve the language that so much of the Internet depends on.</p>
             </div>
             <div class="foundation-card__footer">
-              <a href="https://thephp.foundation/sponsor/" class="button button--soft">Donate to PHP<?= site_icon('arrow-right') ?></a>
+              <a href="https://thephp.foundation/sponsor/" class="button button--soft">Donate to PHP<?= site_icon('arrow-up-right') ?></a>
               <a href="https://thephp.foundation/" class="text-link text-link--accent">Meet the Foundation<?= site_icon('arrow-up-right') ?></a>
             </div>
           </div>
