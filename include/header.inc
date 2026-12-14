@@ -2,19 +2,20 @@
 
 use phpweb\ProjectGlobals;
 
-// The 2026 design (see site_header()) brings its own shared stylesheets and
-// scripts instead of the classic ones; pages add theirs via 'css' and 'js_files'.
-$is2026Design = site_design() === '2026';
+// The shared stylesheets and scripts; pages add theirs via 'css' and
+// 'js_files'. Classic design pages (see site_header()) bring the classic ones
+// instead.
+$isClassic = site_is_classic();
 
-$css_files = $is2026Design ? [
-    '/styles/base.css',
-    '/styles/components.css',
-    '/styles/search-modal.css',
-] : [
+$css_files = $isClassic ? [
     '/fonts/Fira/fira.css',
     '/fonts/Font-Awesome/css/fontello.css',
     '/styles/theme-base.css',
     '/styles/theme-medium.css',
+    '/styles/search-modal.css',
+] : [
+    '/styles/base.css',
+    '/styles/components.css',
     '/styles/search-modal.css',
 ];
 
@@ -23,7 +24,7 @@ if (isset($config['css'])) {
 }
 
 // After the page's own stylesheets, so it can restyle what they bring (e.g. prism.css).
-if ($is2026Design && site_layout() === 'content') {
+if (site_layout() === 'content') {
     $css_files[] = '/styles/content.css';
 }
 
@@ -46,13 +47,13 @@ foreach($css_files as $filename) {
     $CSS[$filename] = @filemtime($path);
 }
 
-$js_files = array_merge($is2026Design ? [
+$js_files = array_merge($isClassic ? [] : [
     'js/ext/FuzzySearch.min.js',
     'js/search.js',
     'js/keyboard.js',
     'js/site-header.js',
     'js/copy.js',
-] : [], $config['js_files'] ?? []);
+], $config['js_files'] ?? []);
 
 $JS = [];
 foreach($js_files as $filename) {
@@ -161,10 +162,10 @@ if (!isset($config["languages"])) {
 <!-- End Matomo Code -->
 <?php } ?>
 </head>
-<body class="<?php echo $curr; ?> <?php echo $classes; ?><?= $is2026Design ? ' design-2026' : '' ?>">
+<body class="<?php echo $curr; ?> <?php echo $classes; ?><?= $isClassic ? ' classic-design' : '' ?>">
 <?php
-// 2026 design pages get the new header and render their own layout.
-if ($is2026Design) {
+// Everything but classic design pages gets the site header and layout here.
+if (!$isClassic) {
     require __DIR__ . '/site-header.inc';
     if (site_layout() === 'content') {
         content_layout_open($pageTitle, $config['sidebar'], $config['sidebar_type']);

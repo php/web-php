@@ -1,5 +1,5 @@
 /*
- * Components shared by the redesigned pages (currently the homepage and the
+ * Components shared by current design pages (currently the homepage and the
  * release pages): the site header, buttons, links, code colors and so on.
  *
  * Loaded after /styles/base.css (tokens, reset, .sr-only) and before the

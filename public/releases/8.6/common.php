@@ -34,7 +34,8 @@ function common_header(string $description): void {
 
     \site_header("PHP 8.6 Release Announcement", [
         'current' => 'release-page',
-        'design' => '2026',
+        'classic' => false,
+        'layout' => 'custom',
         'css' => ['release-page.css'],
         'language_switcher' => $languages,
         'cache_control' => 60 * 60, // 1 hour

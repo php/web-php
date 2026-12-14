@@ -461,12 +461,16 @@ function site_header(?string $title = NULL, array $config = []): void
         "current" => "",
         "meta-navigation" => [],
         'classes' => '',
+        // true for the classic design, which most pages still use; false for
+        // current design pages, which use the new header and layouts.
+        // 'layout_span' is only used by the classic design.
+        'classic' => true,
         'layout_span' => 9,
-        // 'classic', or '2026' for the redesigned pages (the homepage and the
-        // release pages), which use the new header and their own layout.
-        'design' => 'classic',
-        // 'content' implies 'design' => 2026 and sets up layout for that style.
-        'layout' => null,
+        // For the current design: 'content' wraps the page in the content
+        // layout (see content-layout.inc) and implies 'classic' => false;
+        // 'custom' is for pages that render their own (the homepage and the
+        // release pages).
+        'layout' => 'custom',
         // For the 'content' layout: a sidebar, placed below the body on
         // smaller devices. With 'sidebar_type' => 'nav' (e.g. for a table of
         // contents), it is placed above the body on mobile, collapsed.
@@ -498,10 +502,11 @@ META
 
     $config = array_merge($defaults, $config);
     if ($config['layout'] === 'content') {
-        $config['design'] = '2026';
+        $config['classic'] = false;
     }
-    site_design($config['design']);
-    site_layout($config['layout'] ?? '');
+    site_is_classic($config['classic']);
+    // The classic design brings its own layout.
+    site_layout($config['classic'] ? 'custom' : $config['layout']);
 
     $config["headsup"] = get_news_changes();
 
@@ -519,27 +524,27 @@ META
     require __DIR__ . "/header.inc";
 }
 /**
- * The design the current page uses ('classic' or '2026'). site_header() sets
- * it, so site_footer() can match.
+ * Whether the current page uses the classic design (most pages, for now).
+ * site_header() sets it, so site_footer() can match.
  */
-function site_design(?string $design = null): string
+function site_is_classic(?bool $classic = null): bool
 {
-    static $current = 'classic';
+    static $current = true;
 
-    if ($design !== null) {
-        $current = $design;
+    if ($classic !== null) {
+        $current = $classic;
     }
 
     return $current;
 }
 
 /**
- * The layout the current 2026 design page uses ('content', or '' when the page
+ * The layout the current page uses ('content', or 'custom' when the page
  * renders its own). site_header() sets it, so site_footer() can close it.
  */
 function site_layout(?string $layout = null): string
 {
-    static $current = '';
+    static $current = 'custom';
 
     if ($layout !== null) {
         $current = $layout;

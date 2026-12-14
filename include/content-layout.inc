@@ -1,6 +1,6 @@
 <?php
 /**
- * The generic content layout of the 2026 design:
+ * The generic content layout of the current design:
  * - a top title band
  * - a left-side body column (top-side, on smaller devices)
  * - an optional sidebar (right-side; below the body on smaller devices, or

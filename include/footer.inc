@@ -2,9 +2,10 @@
 
 use phpweb\ProjectGlobals;
 
-// 2026 design pages (see site_header()) render their own layout, so they only
-// need the footer, the search modal and the closing tags.
-if (site_design() === '2026') {
+// Current design pages close their layout (if site_header() opened one), then
+// get the footer, the search modal and the closing tags. Classic design pages
+// get the classic layout's below instead.
+if (!site_is_classic()) {
     if (site_layout() === 'content') {
         // Deprecated: content layout pages pass 'sidebar' to site_header().
         content_layout_close($config['sidebar'] ?? '');

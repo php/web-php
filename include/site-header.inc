@@ -1,6 +1,6 @@
 <?php
 /**
- * The header of the redesigned pages, rendered by header.inc.
+ * The header of current design pages, rendered by header.inc.
  * Styled by /styles/components.css; /js/site-header.js wires up the theme
  * switcher, search, mobile menu and language switcher.
  *
