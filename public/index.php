@@ -408,7 +408,7 @@ $first = true; foreach ($examples as $id => $example):
                       <p class="terminal__tab">Terminal</p>
                       <p class="tok-comment">Example session</p>
                     </div>
-                    <pre class="terminal__body"><span class="terminal__prompt" aria-hidden="true">$ </span><?php [$program, $arguments] = explode(' ', $example['command'], 2); ?><span class="tok-function"><?= $program ?></span> <?= htmlspecialchars($arguments) ?>
+                    <pre class="terminal__body"><span class="terminal__prompt" aria-hidden="true"><?= $example['prompt'] ?? '$' ?> </span><?php [$program, $arguments] = explode(' ', $example['command'], 2); ?><span class="tok-function"><?= $program ?></span> <?= htmlspecialchars($arguments) ?>
 
 <span class="tok-comment"><?= htmlspecialchars($example['output']) ?></span></pre>
                   </div>

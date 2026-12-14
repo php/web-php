@@ -10,6 +10,8 @@
  *
  * `requires` is optional: the Composer packages the example needs, shown above
  * the code as a copyable `composer require` command.
+ *
+ * `prompt` is optional: the terminal prompt shown before `command` (default `$`).
  */
 return [
     'account' => [
@@ -133,6 +135,32 @@ PHP,
         'command' => 'php release_date.php',
         'output' => '26 Nov 2020',
     ],
+    'mcp' => [
+        'file' => 'mcp_server.php',
+        'description' => 'Give AI agents a typed tool over the Model Context Protocol: the closure\'s signature becomes the tool\'s input schema.',
+        'requires' => ['mcp/sdk'],
+        'imports' => <<<'PHP'
+use Mcp\Server\Server;
+use Mcp\Server\Transport\StdioTransport;
+PHP,
+        'code' => <<<'PHP'
+<?php
+// Expose a PHP function as a tool AI agents can call.
+
+exit(Server::builder()
+    ->setServerInfo('PHP environment', '1.0.0')
+    ->addTool(
+        handler: fn (string $extension): bool => extension_loaded($extension),
+        name: 'extension_installed',
+        description: 'Check whether a PHP extension is installed',
+    )
+    ->build()
+    ->run(new StdioTransport()));
+PHP,
+        'prompt' => 'mcp>',
+        'command' => 'extension_installed {"extension":"json"}',
+        'output' => 'true',
+    ],
     'controller' => [
         'file' => 'UserController.php',
         'description' => 'Attributes, typed properties, and constructor injection; a whole JSON endpoint in one class.',
@@ -168,39 +196,5 @@ class UserController
 PHP,
         'command' => 'curl localhost:8000/users/42',
         'output' => '{"id":42,"name":"Ada Lovelace"}',
-    ],
-    'cli' => [
-        'file' => 'GreetCommand.php',
-        'description' => 'Attributes describe arguments and options; the method signature <em>is</em> the command.',
-        'requires' => ['symfony/console'],
-        'imports' => <<<'PHP'
-use Symfony\Component\Console\Attribute\Argument;
-use Symfony\Component\Console\Attribute\AsCommand;
-use Symfony\Component\Console\Attribute\Option;
-use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Output\OutputInterface;
-PHP,
-        'code' => <<<'PHP'
-<?php
-// Turn a plain method into a command-line tool.
-
-#[AsCommand('greet', 'Say hello to someone')]
-class GreetCommand
-{
-    public function __invoke(
-        OutputInterface $output,
-        #[Argument] string $name,
-        #[Option] bool $shout = false,
-    ): int {
-        $greeting = "Hello, {$name}!";
-
-        $output->writeln($shout ? strtoupper($greeting) : $greeting);
-
-        return Command::SUCCESS;
-    }
-}
-PHP,
-        'command' => 'php bin/console greet Ada --shout',
-        'output' => 'HELLO, ADA!',
     ],
 ];
