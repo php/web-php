@@ -186,7 +186,7 @@ body::after {
 .site-header__bar {
     display: flex;
     max-width: var(--page-width);
-    height: 5.5rem;
+    height: 4rem;
     margin-inline: auto;
     align-items: center;
     justify-content: space-between;
