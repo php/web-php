@@ -139,7 +139,7 @@ site_header(null, [
           <div class="panel language-panel">
             <div class="split">
               <div class="split__body">
-                <h3 class="card-title">Built for the web in 1995;<br>still built for it today.</h3>
+                <h3 class="card-title">Built to run the modern web.</h3>
                 <p class="lead">PHP grew up alongside the web: first dynamic pages and forms, then data pipelines, and now AI agents. Whatever you build next, the language and its ecosystem will grow with it.</p>
                 <div class="link-row"><a href="/manual/introduction.php" class="text-link text-link--accent">Meet the language<?= site_icon('arrow-right') ?></a></div>
               </div>
