@@ -471,7 +471,7 @@ $first = true; foreach ($examples as $id => $example):
           <div class="foundation-card">
             <div class="foundation-card__body">
               <?= site_svg('logos/php-foundation', ['class' => 'foundation-card__logo', 'role' => 'img', 'aria-label' => 'The PHP Foundation']) ?>
-              <h3 class="card-title">Funding the people behind PHP.</h3>
+              <h3 class="card-title">Invest in PHP’s future.</h3>
               <p class="lead">Your support funds work on PHP’s core, helping maintain and improve the language that so much of the Internet depends on.</p>
             </div>
             <div class="foundation-card__footer">
