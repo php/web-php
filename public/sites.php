@@ -134,7 +134,6 @@ $SIDEBAR = <<<SIDEBAR_DATA
 <p class='panel'><a href="#talks">Conference Materials</a></p>
 <p class='panel'><a href="#news">Mailing Lists Web and NNTP Interface</a></p>
 <p class='panel'><a href="#packagist">PHP Package Repository</a></p>
-<p class='panel'><a href="#bugs">Bug Database</a></p>
 <p class='panel'><a href="#doc">Documentation collaboration</a></p>
 <p class='panel'><a href="#git">Git Repository</a></p>
 <p class='panel'><a href="#wiki">The PHP Wiki</a></h2>
