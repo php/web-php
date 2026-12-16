@@ -63,6 +63,7 @@ site_header(
     'Community',
     [
         'current' => 'help',
+        'cache_control' => 15 * 60, // 15 minutes
     ],
 );
 ?>
