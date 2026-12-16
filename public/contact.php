@@ -42,7 +42,7 @@ site_header("Contact", ["current" => "community"]);
       All of the php.net websites are available publicly on github.
       For example, you can find this site at <a href="https://github.com/php/web-php">github.com/php/web-php</a>.</li>
   <li><b>Requests for bug bounty payments.</b>
-      PHP is run by volunteers with literally zero budget.
+      PHP is run by volunteers and a few contractors with a limited budget.
       The servers are donated hardware and bandwidth.
       Your bug reports and patches are appreciated, but we can not pay you for them.</li>
  </ul>

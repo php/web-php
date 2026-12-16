@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace phpweb\Test\EndToEnd;
 
 use PHPUnit\Framework;
+use phpweb\ProjectGlobals;
 
 #[Framework\Attributes\CoversNothing]
 final class SmokeTest extends Framework\TestCase
@@ -45,7 +46,7 @@ final class SmokeTest extends Framework\TestCase
             throw new \RuntimeException('Environment variable "HTTP_HOST" is not set.');
         }
 
-        $pathToRoot = realpath(__DIR__ . '/../..');
+        $pathToRoot = ProjectGlobals::getPublicRoot();
 
         $patterns = [
             $pathToRoot . '/*.php',

@@ -1,6 +1,6 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'releases/8_4_23.php';
-include_once __DIR__ . '/../include/prepend.inc';
+include_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 8.4.23 Release Announcement');
 ?>
 <h1>PHP 8.4.23 Release Announcement</h1>

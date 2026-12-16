@@ -44,8 +44,8 @@ a:link,
 a:visited {
   color: var(--background-text-color);
 }
-#layout-content a:link,
-#layout-content a:visited {
+:where(#layout-content) a:link,
+:where(#layout-content) a:visited {
   color: #369;
 }
 a:hover,
@@ -75,7 +75,6 @@ h1.refname {
 }
 
 
-.interfacename a,
 .fieldsynopsis .type,
 .methodsynopsis .type,
 .constructorsynopsis .type,
@@ -99,7 +98,6 @@ h1.refname {
   color:#f80;
 }
 
-.title a,
 .title {
   color: var(--dark-magenta-color);
 }
@@ -167,17 +165,13 @@ div.warning {
   border-radius:0 0 2px 2px;
 }
 #flash-message .error a,
-div.warning a:link,
-div.warning a:visited,
 div.warning h2,
 div.warning h3 {
   color:#936;
 }
 #flash-message .success a,
 #flash-message a:hover,
-#flash-message a:focus,
-div.warning a:hover,
-div.warning a:focus {
+#flash-message a:focus {
   color:#693;
   border-color:#693;
 }
