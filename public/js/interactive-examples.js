@@ -46,6 +46,11 @@ class PHP {
         }
         PHP.buffer.push(data + "\n");
       },
+      printErr(data) {
+        if (data !== "") {
+          console.warn(data);
+        }
+      },
     });
 
     PHP.version = ccall("phpw_exec", "string", ["string"], ["phpversion();"]),
