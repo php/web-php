@@ -450,6 +450,8 @@ function site_header(?string $title = NULL, array $config = []): void
 {
     global $MYSITE, $LANG;
 
+    // The content layout shows the title as passed, without the "PHP: " prefix.
+    $pageTitle = (string) $title;
     $title = $title ? "PHP: {$title}" : 'PHP';
     $meta_image_path = $MYSITE . 'images/meta-image.png';
     $meta_description = $config['description'] ?? "PHP is a popular general-purpose scripting language that powers everything from your blog to the most popular websites in the world.";
@@ -459,7 +461,21 @@ function site_header(?string $title = NULL, array $config = []): void
         "current" => "",
         "meta-navigation" => [],
         'classes' => '',
+        // true for the classic design, which most pages still use; false for
+        // current design pages, which use the new header and layouts.
+        // 'layout_span' is only used by the classic design.
+        'classic' => true,
         'layout_span' => 9,
+        // For the current design: 'content' wraps the page in the content
+        // layout (see content-layout.inc) and implies 'classic' => false;
+        // 'custom' is for pages that render their own (the homepage and the
+        // release pages).
+        'layout' => 'custom',
+        // For the 'content' layout: a sidebar, placed below the body on
+        // smaller devices. With 'sidebar_type' => 'nav' (e.g. for a table of
+        // contents), it is placed above the body on mobile, collapsed.
+        'sidebar' => '',
+        'sidebar_type' => '',
         "cache" => false,
         'cache_control' => false,
         "headsup" => "",
@@ -485,6 +501,12 @@ META
     ];
 
     $config = array_merge($defaults, $config);
+    if ($config['layout'] === 'content') {
+        $config['classic'] = false;
+    }
+    site_is_classic($config['classic']);
+    // The classic design brings its own layout.
+    site_layout($config['classic'] ? 'custom' : $config['layout']);
 
     $config["headsup"] = get_news_changes();
 
@@ -501,9 +523,72 @@ META
 
     require __DIR__ . "/header.inc";
 }
+/**
+ * Whether the current page uses the classic design (most pages, for now).
+ * site_header() sets it, so site_footer() can match.
+ */
+function site_is_classic(?bool $classic = null): bool
+{
+    static $current = true;
+
+    if ($classic !== null) {
+        $current = $classic;
+    }
+
+    return $current;
+}
+
+/**
+ * The layout the current page uses ('content', or 'custom' when the page
+ * renders its own). site_header() sets it, so site_footer() can close it.
+ */
+function site_layout(?string $layout = null): string
+{
+    static $current = 'custom';
+
+    if ($layout !== null) {
+        $current = $layout;
+    }
+
+    return $current;
+}
+
+/**
+ * For the 'content' layout, passing 'sidebar' here is deprecated: pass it to
+ * site_header() instead. It still works, rendered below the body.
+ */
 function site_footer(array $config = []): void
 {
     require __DIR__ . "/footer.inc";
+}
+
+/**
+ * Inline include/svg/{$name}.svg (e.g. 'logos/nike'), so it can use
+ * currentColor and the page's CSS variables. The attributes are added to its
+ * root <svg>; it is hidden from screen readers unless it is given an aria-label.
+ *
+ * @param array<string, string> $attributes
+ */
+function site_svg(string $name, array $attributes = []): string
+{
+    static $files = [];
+    $svg = $files[$name] ??= trim((string) file_get_contents(__DIR__ . "/svg/$name.svg"));
+
+    if (!isset($attributes['aria-label'])) {
+        $attributes['aria-hidden'] = 'true';
+    }
+
+    $html = '';
+    foreach ($attributes as $attribute => $value) {
+        $html .= ' ' . $attribute . '="' . htmlspecialchars($value) . '"';
+    }
+
+    return substr_replace($svg, $html, strlen('<svg'), 0);
+}
+
+function site_icon(string $name, string $class = 'icon'): string
+{
+    return site_svg($name, ['class' => $class]);
 }
 
 // Render the shared footer template to a string

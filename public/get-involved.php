@@ -2,7 +2,26 @@
 $_SERVER['BASE_PAGE'] = 'get-involved.php';
 require_once __DIR__ . '/../include/prepend.inc';
 
-site_header("Get Involved", ["current" => "community"]);
+$SIDEBAR_DATA = '
+<div class="panel">
+  <div class="headline">Table of Contents</div>
+  <div class="body">
+    <ul>
+      <li><a href="#contributing-to-php">Contributing to PHP</a></li>
+      <li><a href="#ways-to-contribute">Four Best Ways to Contribute</a></li>
+      <li><a href="#php-src">Development of the PHP source</a></li>
+      <li><a href="#references">Useful links for developers</a></li>
+    </ul>
+  </div>
+</div>
+';
+
+site_header("Get Involved", [
+    "current" => "community",
+    "layout" => "content",
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+]);
 ?>
 
 <h2 class="content-title" id="contributing-to-php">Contributing to PHP</h2>
@@ -23,7 +42,7 @@ site_header("Get Involved", ["current" => "community"]);
 </p>
 </div>
 
-<h3 class="content-title" id="ways-to-contribute">Four Best Ways to Contribute</h3>
+<h2 class="content-title" id="ways-to-contribute">Four Best Ways to Contribute</h2>
 
  <ol class="content-box listed">
   <li>Running test suites in <a href="/pre-release-builds.php">RC</a>
@@ -37,7 +56,7 @@ site_header("Get Involved", ["current" => "community"]);
       <a href="https://doc.php.net/guide/">guide for contributors</a>.</li>
  </ol>
 
-<h3 class="content-header" id="php-src">Development of the PHP source</h3>
+<h2 class="content-header" id="php-src">Development of the PHP source</h2>
 
 <div class="content-box">
 <p>
@@ -52,7 +71,7 @@ site_header("Get Involved", ["current" => "community"]);
 </p>
 </div>
 
-<h3 class="content-title" id="references">Useful links for developers</h3>
+<h2 class="content-title" id="references">Useful links for developers</h2>
 <ul class="content-box listed">
     <li><a href="https://wiki.php.net/rfc/howto">The RFC process</a> - the process
         by which developers can suggest and discuss new ideas with the community</li>
@@ -62,20 +81,4 @@ site_header("Get Involved", ["current" => "community"]);
         used by PHP</li>
 </ul>
 
-<?php
-
-$SIDEBAR_DATA = '
-<div class="panel">
-  <div class="headline">Table of Contents</div>
-  <div class="body">
-    <ul>
-      <li><a href="#contributing-to-php">Contributing to PHP</a></li>
-      <li><a href="#ways-to-contribute">Four Best Ways to Contribute</a></li>
-      <li><a href="#php-src">Development of the PHP source</a></li>
-      <li><a href="#references">Useful links for developers</a></li>
-    </ul>
-  </div>
-</div>
-';
-
-site_footer(['sidebar' => $SIDEBAR_DATA]);
+<?php site_footer(); ?>

@@ -63,6 +63,9 @@ site_header(
     'Community',
     [
         'current' => 'help',
+        'layout' => 'content',
+        'sidebar' => $SIDEBAR_DATA,
+        'sidebar_type' => 'nav',
     ],
 );
 ?>
@@ -122,4 +125,4 @@ site_header(
  </li>
 </ul>
 
-<?php site_footer(['sidebar' => $SIDEBAR_DATA]); ?>
+<?php site_footer(); ?>
