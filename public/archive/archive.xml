@@ -9,10 +9,6 @@
     <uri>http://php.net/contact</uri>
     <email>php-webmaster@lists.php.net</email>
   </author>
-  <xi:include href="entries/2026-12-17-5.xml"/>
-  <xi:include href="entries/2026-12-17-4.xml"/>
-  <xi:include href="entries/2026-12-17-3.xml"/>
-  <xi:include href="entries/2026-12-17-2.xml"/>
   <xi:include href="entries/2026-12-17-1.xml"/>
   <xi:include href="entries/2026-12-16-1.xml"/>
   <xi:include href="entries/2026-12-08-1.xml"/>
