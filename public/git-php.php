@@ -29,7 +29,6 @@ site_header("Using Git for PHP Development", ["current" => "community"]);
 $groups = [
     "none" => "Choose One",
     "php" => "PHP Group",
-    "pear" => "PEAR Group",
     "pecl" => "PECL Group",
     "doc" => "Doc Group",
 ];
@@ -109,7 +108,6 @@ if (count($_POST) && (!isset($_POST['purpose']) || !is_array($_POST['purpose']) 
  <li>Internals:     <a href="mailto:internals@lists.php.net">internals@lists.php.net</a></li>
  <li>Documentation: <a href="mailto:phpdoc@lists.php.net">phpdoc@lists.php.net</a></li>
  <li>PECL:          <a href="mailto:pecl-dev@lists.php.net">pecl-dev@lists.php.net</a></li>
- <li>PEAR:          <a href="mailto:pear-dev@lists.php.net">pear-dev@lists.php.net</a></li>
  <li>Other:         <a href="mailto:group@php.net">group@php.net</a></li>
 </ul>
 <p>
@@ -272,20 +270,14 @@ EOT;
 </p>
 
 <p>
- If you have a new PEAR package you wish to contribute, propose it
- through the <a href="https://pear.php.net/pepr/">PEPR system</a> on
- <a href="https://pear.php.net/">the PEAR website</a>. If you have a new PECL
- extension you wish to contribute, bring it up on the appropriate
- <a href="https://pecl.php.net/support.php">PECL mailing list</a> first.
+ If you have a new PECL extension you wish to contribute, bring it up on the
+ appropriate <a href="https://pecl.php.net/support.php">PECL mailing list</a> first.
 </p>
 
 <p>
- Once your PEAR package has been approved, or you get the sense that
- people generally agree that your PECL contribution is worthwhile, you
- may apply for a Git account here. Specify the name of your PEAR package
- or PECL contribution (single word Git module name) and also reference an
- existing account holder who can vouch for your contribution, or provide
- a link to your PEAR proposal.
+ Once there is agreement on your PECL contribution, you may apply for a Git
+ account here. Specify the name of your PECL contribution (a single-word Git
+ module name) and an existing account holder who can vouch for it.
 </p>
 
 <p>
