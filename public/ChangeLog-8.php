@@ -11,7 +11,7 @@ changelog_header(8, $MINOR_VERSIONS);
 
 <section class="version" id="8.6.1"><!-- {{{ 8.6.1 -->
 <h3>Version 8.6.1</h3>
-<b><?php release_date('03-Dec-2026'); ?></b>
+<b><?php release_date('17-Dec-2026'); ?></b>
 <ul><li>Apache:
 <ul>
   <li>Fixed <?php githubsecurityl('php/php-src', '6mvj-rw88-vq2q'); ?> (PHP Apache module use-after-free during internal redirects). (CVE-2026-151113)</li>
