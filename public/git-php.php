@@ -10,20 +10,6 @@ if (!is_primary_site()) {
     exit;
 }
 
-$SIDEBAR_DATA = '
-<h3>More about Git</h3>
-<p>
- You can find more information about Git and download clients for most major
- platforms at <a href="http://git-scm.com/">the official Git site</a>.
-</p>
-
-<h3>Git access</h3>
-<p>
- If you would like to grab PHP sources or other PHP.net
- hosted project data from PHP.net, you can also use
- <a href="/git.php">Git</a>. No Git account is required.
-</p>
-';
 site_header("Using Git for PHP Development", ["current" => "community"]);
 
 $groups = [
