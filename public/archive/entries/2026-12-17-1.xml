@@ -14,7 +14,7 @@
 <p>The PHP development team announces the immediate availability of PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1.
 These are security releases.</p>
 
-<p>All PHP 8.2, PHP 8.3, PHP 8.4, PHP 8.5, and PHP 8.6 users are encouraged to upgrade to these version.</p>
+<p>All PHP 8.2, PHP 8.3, PHP 8.4, PHP 8.5, and PHP 8.6 users are encouraged to upgrade to these versions.</p>
 
 <p>For source downloads of the new versions please visit our <a href="https://www.php.net/downloads.php?source=Y">downloads page</a>,
 Windows source and binaries can also be found <a href="https://www.php.net/downloads.php?os=windows">there</a>.
