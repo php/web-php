@@ -1,14 +1,6 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'mirroring.php';
 require_once __DIR__ . '/../include/prepend.inc';
-$SIDEBAR_DATA = '
-<h3>Existing mirror sites</h3>
-<p>
- Properly working mirror sites are listed on <a href="/mirrors.php">our
- mirrors page</a>.
-</p>
-';
-
 site_header(
     'Mirroring The PHP Website',
     [
