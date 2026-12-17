@@ -20,15 +20,15 @@ $RELEASES = (function () {
 
     /* PHP 8.6 Release */
     $data['8.6'] = [
-        'version' => '8.6.0',
-        'date' => '19 Nov 2026',
-        'tags' => [], // Set to ['security'] for security releases.
+        'version' => '8.6.1',
+        'date' => '17 Dec 2026',
+        'tags' => ['security'], // Set to ['security'] for security releases.
         'sha256' => [
             // WARNING: Order of SHA256 entries here is DIFFERENT from the
             // order in the manifest
-            'tar.gz' => '62337dccde3d9fcc39797d4529f42637613036eaf3875353c206874e5813a3c1',
-            'tar.bz2' => '9e233e38999a89f351a33ae6a7276d1caf5addcba11e09e3bbe3a8d25f411ff1',
-            'tar.xz' => '5f84beaa3d763aee1e4feed99bf54ec692c383b322e25626807b589238c3a087',
+            'tar.gz' => '32684d9c10e9a412d7eec42697010f08eeef7fa225f28fef20fda95740c24018',
+            'tar.bz2' => '852d0ef985a1aec95c89c68be9c1a09f7c0d1f87f1305984c0441d3a098b2808',
+            'tar.xz' => '0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd',
         ]
     ];
 
