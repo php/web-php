@@ -72,13 +72,13 @@ $RELEASES = (function () {
 
     /* PHP 8.2 Release */
     $data['8.2'] = [
-        'version' => '8.2.36',
-        'date' => '19 Nov 2026',
+        'version' => '8.2.37',
+        'date' => '17 Dec 2026',
         'tags' => ['security'], // Set to ['security'] for security releases.
         'sha256' => [
-            'tar.gz' => 'c871dbdc1cd3d898e48632c8b5fcc73f1b0e1cbb15ef816579ced7f2ae1696a8',
-            'tar.bz2' => 'f4306b4ada602637ef35df2e0f4aa059d559952bc87926ed746fad2b0a777b72',
-            'tar.xz' => 'df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa',
+            'tar.gz' => '39f30a037ac1370d4bc4a656d40f73c4997b83bcabebb458c4f64a23e97f2ee1',
+            'tar.bz2' => '2dd641c14a70a215fd76dcbeb3378deddcb84fcdb89f862e2ddd23a5a5de7186',
+            'tar.xz' => 'aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263',
         ]
     ];
 
