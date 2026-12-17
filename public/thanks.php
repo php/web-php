@@ -51,18 +51,6 @@ site_header("Thanks", ["current" => "community"]);
             </p>
         </section>
     </li>
-
-    <li class="thanks">
-        <a href="https://eukhost.com/" class="thanks__logo">
-            <img src="images/sponsors/eukhost.svg" alt="EUKhost">
-        </a>
-        <section>
-            <strong class="thanks__heading"><a href="https://eukhost.com/">EUKhost</a></strong>
-            <p class="thanks__description">
-                Provides a server and bandwidth for various PEAR services.
-            </p>
-        </section>
-    </li>
 </ul>
 
 <h1>Thanks Emeritus</h1>
@@ -107,6 +95,11 @@ site_header("Thanks", ["current" => "community"]);
     <li>
         <a href="https://www.nexcess.net/">NEXCESS.NET</a> provided servers and
         resources for various php.net services.
+    </li>
+
+    <li>
+        <a href="https://eukhost.com/">EUKhost</a>
+        provided a server and bandwidth for various PEAR services.
     </li>
 
     <li>
