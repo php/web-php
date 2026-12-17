@@ -270,17 +270,6 @@ EOT;
 </p>
 
 <p>
- If you have a new PECL extension you wish to contribute, bring it up on the
- appropriate <a href="https://pecl.php.net/support.php">PECL mailing list</a> first.
-</p>
-
-<p>
- Once there is agreement on your PECL contribution, you may apply for a Git
- account here. Specify the name of your PECL contribution (a single-word Git
- module name) and an existing account holder who can vouch for it.
-</p>
-
-<p>
  Okay, if you are still reading, then you may actually need a Git account.
  This is <strong>not</strong> an automatic process. Fill in the form below to
  request an account. In the box next to "Purpose", describe what it is that
