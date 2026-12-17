@@ -4,21 +4,6 @@ use phpweb\I18n\Languages;
 
 $_SERVER['BASE_PAGE'] = 'mirror.php';
 require_once __DIR__ . '/../include/prepend.inc';
-$SIDEBAR_DATA = '
-<h3>More mirror sites</h3>
-<p>
- Find more available mirrors on our <a href="/mirrors.php">mirror
- sites page</a>.
-</p>
-
-<h3>Mirroring PHP.net</h3>
-<p>
- If you are interested in mirroring our website, you can
- find more information and setup details on <a href="/mirroring.php">our
- mirroring page</a>.
-</p>
-';
-
 $MIRROR_IMAGE = '';
 
 // Try to find a sponsor image in case this is an official mirror
