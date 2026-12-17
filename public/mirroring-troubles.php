@@ -2,13 +2,6 @@
 $_SERVER['BASE_PAGE'] = 'mirroring-troubles.php';
 require_once __DIR__ . '/../include/prepend.inc';
 
-$SIDEBAR_DATA = '
-<h3>Other mirror information</h3>
-<p>
- See also the instructions for <a href="/mirroring.php">setting up a mirror</a>.
-</p>
-';
-
 site_header("The PHP mirrors problem and troubleshooting guide", ["current" => "help"]);
 ?>
 
