@@ -269,7 +269,6 @@ For related projects, please refer to licensing information on the Project websi
 </p>
 <ul>
   <li><a href="https://pecl.php.net/copyright.php">PECL</a></li>
-  <li><a href="https://pear.php.net/copyright.php">PEAR</a></li>
 </ul>
 
 <?php site_footer(['sidebar' => $SIDEBAR_DATA]);

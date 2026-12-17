@@ -36,7 +36,6 @@ site_header("Contributor Guidelines", ["current" => "help"]);
 </p>
 <ul>
   <li><a href="https://pecl.php.net/copyright.php">PECL</a></li>
-  <li><a href="https://pear.php.net/copyright.php">PEAR</a></li>
 </ul>
 
 <?php site_footer();
