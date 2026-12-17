@@ -5,7 +5,7 @@ require_once __DIR__ . '/../include/prepend.inc';
 site_header(
     "Get Involved",
     [
-        "current" => "community"
+        "current" => "community",
         'cache_control' => 15 * 60, // 15 minutes
     ]
 );
