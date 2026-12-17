@@ -16,7 +16,7 @@
 include_once __DIR__ . '/prepend.inc';
 
 // Set variable defaults
-$PGI = []; $SIDEBAR_DATA = '';
+$PGI = [];
 
 // =============================================================================
 // User note display functions
