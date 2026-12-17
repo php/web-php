@@ -1,15 +1,6 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'unsub.php';
 require_once __DIR__ . '/../include/prepend.inc';
-$SIDEBAR_DATA = '
-<h3>Other PHP related mailing lists</h3>
-
-<p>
- Unsubscribe from the <a href="https://pear.php.net/support/lists.php">PEAR
- lists</a> and the <a href="https://pecl.php.net/support.php">PECL
- lists</a> on their own pages.
-</p>
-';
 site_header("Unsubscribing", ["current" => "community"]);
 ?>
 
