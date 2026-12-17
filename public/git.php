@@ -1,26 +1,6 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'git.php';
 require_once __DIR__ . '/../include/prepend.inc';
-$SIDEBAR_DATA = '
-<h3>What is Git?</h3>
-<p>
- You can find more information about Git and download clients for most major
- platforms at <a href="http://git-scm.com/">the official Git site</a>.
-</p>
-
-<p>
- The <a href="http://progit.org/">Pro Git book</a> may also be useful.
-</p>
-
-
-<h3>Contribute</h3>
-<p>
- If you would like to join PHP development or would like to
- contribute to the PHP documentation, contact the relevant
- group. You may want <a href="/git-php.php">your own Git account</a>
- to contribute.
-</p>
-';
 site_header("Git Access", ["current" => "community"]);
 ?>
 
