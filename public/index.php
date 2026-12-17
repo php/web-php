@@ -60,8 +60,8 @@ require_once __DIR__ . '/../include/version.inc';
 
 $content = "<div class='home-content'>";
 foreach ((new NewsHandler())->getFrontPageNews() as $entry) {
-    $link = preg_replace('~^(http://php.net/|https://www.php.net/)~', '', $entry["id"]);
-    $id = parse_url($entry["id"], PHP_URL_FRAGMENT);
+    $link = NewsHandler::permalink($entry);
+    $id = NewsHandler::idOf($entry);
     $date = date_create($entry['updated']);
     $date_human = date_format($date, 'd M Y');
     $date_w3c = date_format($date, DATE_W3C);
@@ -76,7 +76,7 @@ foreach ((new NewsHandler())->getFrontPageNews() as $entry) {
   <header class="title">
     <time datetime="$date_w3c">$date_human</time>
     <h2 class="newstitle">
-      {$badge}<a href="{$MYSITE}{$link}" id="{$id}">{$entry["title"]}</a>
+      {$badge}<a href="{$link}" id="{$id}">{$entry["title"]}</a>
     </h2>
   </header>
   <div class="newscontent">

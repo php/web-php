@@ -208,6 +208,11 @@ function get_manual_search_sections() {
 }
 
 function get_shortname($page) {
+    // A news entry's permalink can do without its title
+    if (preg_match('!^archive/(\d{4}-\d{2}-\d{2}-\d+)/!', $page, $matches)) {
+        return 'archive/' . $matches[1];
+    }
+
     // We can at the very least kill the .php
     $shorturl = substr($page, 0, -4);
 

@@ -55,6 +55,16 @@ if (preg_match("!^security/advisories/PHPSA-(\\d+)\\.php$!", $URI, $array)) {
 }
 
 // ============================================================================
+// A news entry on a page of its own, such as /archive/2026-12-16-1/its-title:
+// the id says which entry it is, the title after it is only there to read
+if (preg_match("!^archive/(\\d{4}-\\d{2}-\\d{2}-\\d+)(/[^/]*)?$!", $URI, $array)) {
+    status_header(200);
+    $_GET["id"] = $array[1];
+    require_once __DIR__ . '/archive/entry.php';
+    exit;
+}
+
+// ============================================================================
 // Omit query string from URL and urldecode special chars
 $URI = urldecode(preg_replace("!(\\?.*$)!", "", $URI));
 

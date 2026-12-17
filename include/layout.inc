@@ -393,19 +393,11 @@ function print_news($news, $dog, $max = 5, $return = false) {
             $image = news_image($item["newsImage"]["link"], $item["newsImage"]["content"], $item["newsImage"]["title"], false, '');
         }
 
-        $id = parse_url($item["id"]);
-        $id = $id["fragment"];
-
-        // Find the permlink
-        foreach ($item["link"] as $link) {
-            if ($link["rel"] === "via") {
-                $permlink = $link["href"];
-                break;
-            }
-        }
-        if (!isset($permlink)) {
-            $permlink = "#" . $id;
-        }
+        $id = NewsHandler::idOf($item);
+        // A conference's title links to its own site
+        $externalLink = NewsHandler::externalLink($item);
+        $permlink = $externalLink ?? NewsHandler::permalink($item);
+        $rel = $externalLink === null ? ' rel="bookmark"' : '';
 
         $published = substr($item["published"], 0, 10);
         $nixtimestamp = strtotime($published);
@@ -432,7 +424,7 @@ function print_news($news, $dog, $max = 5, $return = false) {
 <article class="{$classes}">
   <header class="title">
     <time class="newsdate" datetime="{$item["published"]}">{$newsdate}</time>
-    <h2 class="newstitle">{$badge}<a id="{$id}" href="{$permlink}" rel="bookmark" class="bookmark">{$item["title"]}</a></h2>
+    <h2 class="newstitle">{$badge}<a id="{$id}" href="{$permlink}"{$rel} class="bookmark">{$item["title"]}</a></h2>
   </header>
   <div class="newscontent">
     <div class="newsImage">{$image}</div>
@@ -463,6 +455,7 @@ function site_header(?string $title = NULL, array $config = []): void
         "cache" => false,
         'cache_control' => false,
         "headsup" => "",
+        'og' => [],
         'meta_tags' => <<<META
 <meta name="Description" content="{$meta_description}" />
 
@@ -485,6 +478,11 @@ META
     ];
 
     $config = array_merge($defaults, $config);
+
+    // Open Graph properties of the page itself, such as og:title and og:url
+    foreach ($config['og'] as $property => $content) {
+        $config['meta_tags'] .= "\n<meta property=\"{$property}\" content=\"" . htmlspecialchars($content, ENT_QUOTES, 'UTF-8') . "\" />";
+    }
 
     $config["headsup"] = get_news_changes();
 
@@ -580,7 +578,7 @@ function get_news_changes()
 
     $date->modify("+1 week");
     if ($date->getTimestamp() > $_SERVER["REQUEST_TIME"]) {
-        $link = preg_replace('~^(http://php.net/|https://www.php.net/)~', '/', $lastNews["link"][0]["href"]);
+        $link = NewsHandler::permalink($lastNews);
         $title = $lastNews["title"];
         return "<a href='{$link}'>{$title}</a>";
     }

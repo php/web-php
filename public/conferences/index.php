@@ -43,12 +43,12 @@ foreach ($viewLinks as $key => $viewLink) {
 }
 $viewSwitcher .= '</nav>';
 
-$renderEntry = static function (array $entry) use ($MYSITE, $today): string {
-    $link = preg_replace('~^(http://php.net/|https://www.php.net/)~', '', $entry["id"]);
-    $id = parse_url($entry["id"], PHP_URL_FRAGMENT);
+$renderEntry = static function (array $entry) use ($today): string {
+    $link = NewsHandler::permalink($entry);
+    $id = NewsHandler::idOf($entry);
 
     $html = '<div class="newsentry">';
-    $html .= '<h3 class="newstitle title"><a href="' . $MYSITE . $link . '" id="' . $id . '">' . $entry["title"] . '</a></h3>';
+    $html .= '<h3 class="newstitle title"><a href="' . $link . '" id="' . $id . '">' . $entry["title"] . '</a></h3>';
 
     if (isset($entry["finalTeaserDate"])) {
         $isPast = $entry["finalTeaserDate"] < $today;
@@ -129,8 +129,7 @@ $panels = sprintf(
 $renderPanels = static function (array $entries): string {
     $html = '';
     foreach ($entries as $entry) {
-        $link = preg_replace('~^(http://php.net/|https://www.php.net/)~', '', $entry["id"]);
-        $html .= sprintf('<p class="panel"><a href="%s">%s</a></p>', $entry["newsImage"]["link"] ?? $link, $entry["title"]);
+        $html .= sprintf('<p class="panel"><a href="%s">%s</a></p>', $entry["newsImage"]["link"] ?? NewsHandler::permalink($entry), $entry["title"]);
     }
 
     return $html;

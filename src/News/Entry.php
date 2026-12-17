@@ -112,20 +112,16 @@ class Entry
         $dom->preserveWhiteSpace = false;
         $item = $dom->createElementNs("http://www.w3.org/2005/Atom", "entry");
 
-        // Build the appropriate deep link depending on whether it's news, conference, or CFP
-        $href = self::WEBROOT . match (true) {
-            in_array('conferences', $this->categories, true) => '/conferences/index.php',
-            in_array('cfp', $this->categories, true) => '/conferences/index.php?view=cfps',
-            default => '/index.php',
-        };
         $archive = self::WEBROOT . "/archive/" . date('Y', $_SERVER['REQUEST_TIME']) . ".php#{$this->id}";
+        // The entry's page of its own, which feed readers open
+        $permalink = self::WEBROOT . NewsHandler::permalink(['id' => $archive, 'title' => $this->title]);
         $link = ($this->image['link'] ?? null) ?: $archive;
 
         self::ce($dom, "title", $this->title, [], $item);
         self::ce($dom, "id", $archive, [], $item);
         self::ce($dom, "published", date(DATE_ATOM, $_SERVER['REQUEST_TIME']), [], $item);
         self::ce($dom, "updated", date(DATE_ATOM, $_SERVER['REQUEST_TIME']), [], $item);
-        self::ce($dom, "link", null, ['href' => "{$href}#{$this->id}", "rel" => "alternate", "type" => "text/html"], $item);
+        self::ce($dom, "link", null, ['href' => $permalink, "rel" => "alternate", "type" => "text/html"], $item);
         self::ce($dom, "link", null, ['href' => $link, 'rel' => 'via', 'type' => 'text/html'], $item);
 
         if (!empty($this->conf_time)) {
