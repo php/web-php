@@ -1,15 +1,6 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'download-logos.php';
 require_once __DIR__ . '/../include/prepend.inc';
-$SIDEBAR_DATA = '
-<h3>More PHP artwork</h3>
-<p>
- <a href="http://www.elroubio.net/">Vincent Pontier</a> also made some
- really neat PHP artwork, for the French PHP sites, and for the benefit
- of the whole community. You can download some of his works and use
- under a GPL license.
-</p>
-';
 site_header("Download Logos", ["current" => "downloads"]);
 
 // Print recommended star cell
