@@ -2,28 +2,6 @@
 $_SERVER['BASE_PAGE'] = 'urlhowto.php';
 require_once __DIR__ . '/../include/prepend.inc';
 
-$SIDEBAR_DATA = '
-<h3>URL examples</h3>
-<p>
- We have many kind of URL shortcuts. Here are some
- examples you can try out:
-</p>
-<ul class="simple">
- <li><a href="' . $MYSITE . 'echo">/echo</a></li>
- <li><a href="' . $MYSITE . 'it/echo">/it/echo</a></li>
- <li><a href="' . $MYSITE . 'imap">/imap</a></li>
- <li><a href="' . $MYSITE . 'downloads">/downloads</a></li>
- <li><a href="' . $MYSITE . 'searchterm">/searchterm</a></li>
-</ul>
-
-<h3>My PHP.net</h3>
-<p>
- URL shortcut behaviour is greatly influenced by
- your <a href="/my.php">language preferences</a>
- detected and set.
-</p>
-';
-
 site_header("URL Howto", ["current" => "help"]);
 function a($href): void {
     global $MYSITE;
