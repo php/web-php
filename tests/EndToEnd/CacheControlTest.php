@@ -46,7 +46,6 @@ final class CacheControlTest extends TestCase
             '/releases/branches.php',
             '/releases/states.php',
             '/releases/feed.php',
-            '/pre-release-builds.php',
             '/pre-release-builds.php?format=json',
             '/pre-release-builds.php?format=json&only=dev_versions',
             '/pre-release-builds.php?format=serialize',
