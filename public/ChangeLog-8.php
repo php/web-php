@@ -2569,6 +2569,310 @@ changelog_header(8, $MINOR_VERSIONS);
 
 <a id="PHP_8_4"></a>
 
+<section class="version" id="8.4.29"><!-- {{{ 8.4.29 -->
+<h3>Version 8.4.29</h3>
+<b><?php release_date('17-Dec-2026'); ?></b>
+<ul><li>Apache:
+<ul>
+  <li>Fixed <?php githubsecurityl('php/php-src', '6mvj-rw88-vq2q'); ?> (PHP Apache module use-after-free during internal redirects). (CVE-2026-151113)</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', 'q3c8-9r63-7m6r'); ?> (PHP Apache module memory corruption after an included script is aborted). (CVE-2026-150630)</li>
+</ul></li>
+<li>BZ2:
+<ul>
+  <li>Fixed a crash when opening a compress.bzip2:// stream for writing fails.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25903); ?> (bzip2.decompress write filter writes past its input buffer after a data error).</li>
+</ul></li>
+<li>CLI:
+<ul>
+  <li>Fixed built-in server rejecting long request paths, or paths received in several pieces, as malformed.</li>
+</ul></li>
+<li>Core:
+<ul>
+  <li>Fixed AST printing of interface extends list as implements.</li>
+  <li>Fixed AST printing dropping fully qualified and namespace-relative prefixes of class names in implements, catch, and trait use lists.</li>
+  <li>Fixed AST export dropping the braces of dynamic class constant fetches.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25265); ?> (Misaligned read for virtual internal props in hooked subclass).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25299); ?> (Exception string code is lost after unserialize()).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25302); ?> (Use-after-free in zend_compile_const_decl() with OPcache during concurrent compilation).</li>
+  <li>Fixed use-after-free when the error handler releases a string while an "Illegal string offset" warning is raised for its offset in a read, ?? or nested isset()/empty().</li>
+  <li>Fixed AST printing dropping readonly on promoted constructor parameters.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25311); ?> (Assertion ret == SUCCESS in array_map()/array_filter() after delayed out-of-memory).</li>
+  <li>Fixed AST export of by-reference property hooks.</li>
+  <li>Fixed object_properties_load() adding integer keys to property tables, which made the properties unreadable and clone hit an assertion.</li>
+  <li>Fixed stack limit on OpenBSD threads other than the main one.</li>
+  <li>Fixed stack limit fallback on FreeBSD threads other than the main one.</li>
+  <li>Fixed propagation of public(set) of readonly trait property.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25313); ?> (Assertion !EG(exception) in ZEND_FE_FREE when unpacking a generator into a by-ref parameter throws).</li>
+  <li>Fix OSS-Fuzz #588264417.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 24701); ?> (Use-after-free on typed trait constants during opcache preload).</li>
+  <li>Fixed NULL dereference at startup when the ini file found in the search path has an absolute path exceeding MAXPATHLEN.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25304); ?> (JIT: SEGV in exception handler stub after OOM inside an output-buffer callback).</li>
+  <li>Fixed leak when exception is thrown from a destructor during GC.</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', '626f-5vcj-8h2p'); ?> (Temporary files left behind by aborted requests can fill the disk). (CVE-2024-8928)</li>
+  <li>Fixed zend_mm_alloc_pages() not retrying the allocation after zend_mm_gc() freed pages.</li>
+</ul></li>
+<li>Curl:
+<ul>
+  <li>Fixed curl_reset() retaining CURLOPT_PRIVATE after reset.</li>
+</ul></li>
+<li>Date:
+<ul>
+  <li>Fixed truncated timezone name for UTC offsets of 100 hours or more created by DateTime::createFromFormat().</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', '2cjx-4p9f-p5vq'); ?> (Unbounded loop in DateTimeZone::getTransitions() can lead to denial of service). (CVE-2026-150739)</li>
+</ul></li>
+<li>DBA:
+<ul>
+  <li>Fixed dba_close() not closing a database opened with dba_popen().</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 24640); ?> (tcadb handler allows injecting Tokyo Cabinet parameters via "#" in the path).</li>
+</ul></li>
+<li>DOM:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25268); ?> (NULL php_libxml_ref_obj dereference in dom_objects_store_clone_obj when cloning Dom\Notation).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25306); ?> (Assertion status == LXB_STATUS_OK in dom_parse_selector when lexbor allocation fails).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25434); ?> (C14NFile() on a Dom\XMLDocument leaves the document changed and leaks memory).</li>
+  <li>Fixed crash when registerNodeClass() is given a class with a constant expression that cannot be evaluated; registerNodeClass() now throws the evaluation Error instead.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25501); ?> (querySelector() rejects a selector whose identifier starts with a non-ASCII character).</li>
+  <li>Fixed a crash and a use-after-free in key() of an attribute or DTD named node map iterator that has no current item.</li>
+  <li>Fixed use-after-free in getElementById() after a removed ID attribute is freed.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25752); ?> (Reading Dom\Notation publicId or systemId can crash).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25750); ?> (adoptNode() accepts DTD declaration nodes, which can crash at document teardown).</li>
+  <li>Fixed crash in Dom\Node::lookupPrefix() on a text node inside a DTD entity declaration.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25998); ?> (Dom\Element::setIdAttributeNS() rejects null for $namespace).</li>
+</ul></li>
+<li>FFI:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25558); ?> (struct with an enum field passed by value is described to libffi with a void element).</li>
+  <li>Fixed FFI::string(), FFI::memcpy(), FFI::memcmp() and FFI::memset() reading or writing out of bounds for a negative size.</li>
+</ul></li>
+<li>Filter:
+<ul>
+  <li>Fixed stack overflow in filter_var() and filter_var_array() with deeply nested arrays.</li>
+</ul></li>
+<li>FPM:
+<ul>
+  <li>Fixed stack buffer overflow when logging an error with errno text and log_limit above 2048.</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', 'q8fm-p8fx-h6r6'); ?> (PHP-FPM sample status page XSS via status values inserted as HTML). (CVE-2026-150387)</li>
+</ul></li>
+<li>GD:
+<ul>
+  <li>Fixed use-after-free when drawing with a brush or tile image that was released after imagesetbrush() or imagesettile().</li>
+  <li>Fixed the argument blamed by the imagepolygon(), imageopenpolygon() and imagefilledpolygon() too few points error.</li>
+</ul></li>
+<li>Gettext:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25584); ?> (JIT frees the string returned by gettext(), dgettext() or dcgettext() while it is still in use).</li>
+</ul></li>
+<li>Hash:
+<ul>
+  <li>Fixed hash() and hash_file() hanging on invalid xxh3/xxh128 options.</li>
+</ul></li>
+<li>Iconv:
+<ul>
+  <li>Fixed iconv_mime_encode() failing with an integer overflow error for a negative line-length.</li>
+</ul></li>
+<li>Intl:
+<ul>
+  <li>Fixed Locale::lookup() ignoring the default locale when the language tag list is empty.</li>
+  <li>Fixed intl_error_name() truncating error codes outside the int range.</li>
+  <li>Fixed IntlCalendar::setTime() accepting non-finite timestamps.</li>
+  <li>Fixed MessageFormatter::setPattern() losing the previous pattern when the new pattern is invalid.</li>
+  <li>Fixed a crash when Intl formatters receive an uninitialized DateTime subclass (<?php githubissuel('php/php-src', 25878); ?>).</li>
+  <li>Fixed NULL pointer dereference in Locale::parseLocale() and Locale::getAllVariants() with delimiter-only private or variant subtags.</li>
+  <li>Fixed use-after-free in MessageFormatter::format() when the __toString() of an argument calls MessageFormatter::setPattern().</li>
+  <li>Fixed use-after-free in UConverter::convert() when toUCallback() or fromUCallback() changes the encodings or calls the constructor again.</li>
+</ul></li>
+<li>JSON:
+<ul>
+  <li>Fixed json_decode() and json_validate() error messages.</li>
+</ul></li>
+<li>MBString:
+<ul>
+  <li>Fixed stack overflow in mb_check_encoding() and mb_convert_encoding() with deeply nested arrays.</li>
+  <li>Fixed the JIT freeing the string returned by mb_encode_mimeheader() or mb_output_handler() while it is still in use.</li>
+  <li>Fixed ISO-2022-JP-2004 output omitting the plane designation when switching between JIS X 0213 plane 1 and plane 2.</li>
+  <li>Fixed ISO-2022-JP-2004 output dropping a trailing combining base character after switching to JIS X 0213 plane 1.</li>
+  <li>Fixed integer overflow in the string count of mb_convert_variables() leading to a heap out-of-bounds write.</li>
+</ul></li>
+<li>MySQLi:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25779); ?> (mysqli_fetch_object() crashes with JIT when the constructor keeps a reference and the result is discarded).</li>
+</ul></li>
+<li>MySQLnd:
+<ul>
+  <li>Fixed <?php githubsecurityl('php/php-src', '2pc2-jj6q-5rph'); ?> (MySQL string escaping bypass with the gb18030 charset can lead to SQL injection). (CVE-2026-151070)</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', '588p-2r25-9crr'); ?> (Mysqlnd over-reads in greeting and column definition packets). (CVE-2026-151083)</li>
+</ul></li>
+<li>Opcache:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 24801); ?> (JIT: SIGFPE in ir_fold MUL_OV constant folding).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25165); ?> (Tracing JIT loops forever once opcache.jit_buffer_size is exhausted while compiling side traces).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25164); ?> (Function JIT loop calling a user function runs once or never terminates).</li>
+  <li>Fixed memory leak in JIT ASSIGN_DIM when the assignment fails.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 16396); ?> (Failed to invoke user error handler during index conversion in JIT).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25037); ?> (Function JIT ENTRY live var assertion).</li>
+  <li>Fixed JIT ignoring leading-numeric string offsets in isset(), empty() and ??.</li>
+  <li>Fixed use-after-free in JIT when the error handler releases a string while an "Undefined variable" warning is raised for its offset in ?? or nested isset()/empty().</li>
+  <li>Fixed tracing JIT reading the int result of ++/-- on a reference as a double.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25359); ?> (Tracing JIT drops reference type of a named by-ref argument).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 8739); ?> (OPcache restart corrupts SHM in threaded SAPIs).</li>
+  <li>Fixed opcache.enable_file_override lookups racing with OPcache restarts (pavimus)</li>
+  <li>Fixed incorrect constant propagation when unpacking into partially known arrays.</li>
+  <li>Fixed function JIT ASSIGN_DIM reporting an undefined value or key out of order, or when the VM does not, on non-array containers.</li>
+  <li>Fix JIT register allocation for ASSIGN to traced reference.</li>
+  <li>Fixed a double free when a destructor throws while freeing a temporary whose result the optimizer discarded.</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', '846w-7xwm-8x7c'); ?> (OPcache shared cache type confusion can crash PHP workers). (CVE-2026-150690)</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', '72xx-jh52-448m'); ?> (JIT memory corruption after a process is terminated during a compilation). (CVE-2026-150691)</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25744); ?> (Optimizer folds $float + 0.0 to a copy, giving wrong result for -0.0).</li>
+</ul></li>
+<li>PDO_DBLIB:
+<ul>
+  <li>Fixed a crash on persistent connections after an error raised through PDO::exec().</li>
+</ul></li>
+<li>PDO_Firebird:
+<ul>
+  <li>Fixed stack buffer overflow with long connection user names, passwords, charsets, or roles.</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', 'jh9v-8282-q3w8'); ?> (PDO Firebird BLOB fetch can return uninitialized memory). (CVE-2026-151112)</li>
+</ul></li>
+<li>PCNTL:
+<ul>
+  <li>Fixed pcntl_signal() raising a fatal error for SIGKILL and SIGSTOP.</li>
+</ul></li>
+<li>PCRE:
+<ul>
+  <li>Fixed \C being allowed in patterns enabling UTF mode with (*UTF) instead of the u modifier.</li>
+</ul></li>
+<li>PDO_MYSQL:
+<ul>
+  <li>Fixed a crash when executing a prepared statement again after a failed execute() with libmysqlclient.</li>
+</ul></li>
+<li>PDO_SQLite:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25588); ?> (Use-after-free of a string parameter omitted on a later execute() or rebound while fetching).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 23756); ?> (Crash when a callback closes the cursor of or re-executes the statement being executed).</li>
+</ul></li>
+<li>PGSQL:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25772); ?> (pg_fetch_object() crashes with JIT when the constructor keeps a reference and the result is discarded).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25802); ?> (pg_get_notify() result is never === false with opcache enabled).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25825); ?> (pg_meta_data() numeric column names are not integer keys with opcache enabled).</li>
+</ul></li>
+<li>Phar:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25528); ?> (Phar::setSignatureAlgorithm(): OpenSSL signing reads a freed private key).</li>
+  <li>Fixed use-after-free when unsetting an entry with an open handle.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25722); ?> (phar_archive_delref() double free on shared archive at shutdown).</li>
+</ul></li>
+<li>POSIX:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25530); ?> (posix_get_last_error() returns an error from a previous request).</li>
+  <li>Fixed posix_access() returning false for an empty filename instead of throwing a ValueError (<?php githubissuel('php/php-src', 25589); ?>).</li>
+</ul></li>
+<li>Readline:
+<ul>
+  <li>Fixed incorrect handling of non-ASCII pending_input bytes in readline_info(), which could cause readline() to return false prematurely.</li>
+</ul></li>
+<li>Reflection:
+<ul>
+  <li>Fix trampoline leak when object construction fails for lazy object.</li>
+  <li>Fixed ReflectionMethod::getClosure() returning a closure for abstract methods, which crashed when called for the ones of internal classes.</li>
+  <li>Don't call destructor when constructor is not public in newInstance(Args)().</li>
+</ul></li>
+<li>SNMP:
+<ul>
+  <li>Fixed use-after-free of the context name set by SNMP::setSecurity().</li>
+</ul></li>
+<li>SOAP:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25267); ?> (NULL dereference in to_xml_any() with integer key).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25094); ?> (NULL dereference in get_doc_function() with missing parts).</li>
+  <li>Fixed SOAP error handler dropping a custom HTTP status line on a non-fatal error.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25628); ?> (SOAP crashes when importing the XMLDSIG schema).</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', 'm3cq-rxj5-32q9'); ?> (SOAP WSDL schema attribute that refers to itself can crash PHP). (CVE-2026-151055)</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', '2j6r-mvv5-p6pf'); ?> (SOAP WSDL schema group references resolved without a depth limit can crash PHP). (CVE-2026-151056)</li>
+</ul></li>
+<li>Sockets:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25530); ?> (socket_last_error() without a socket returns an error from a previous request).</li>
+  <li>Fixed host names being truncated at NUL bytes in socket_addrinfo_lookup(), socket_bind(), socket_connect(), socket_sendto() and socket_sendmsg().</li>
+  <li>Fixed socket_close() leaking the stream resource of a Socket created by socket_import_stream() or socket_export_stream().</li>
+</ul></li>
+<li>Session:
+<ul>
+  <li>Fixed session upload progress to respect session.use_only_cookies.</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', '8mvj-9vcm-2r68'); ?> (Session files handler leaks path existence in strict mode). (CVE-2026-150728)</li>
+</ul></li>
+<li>SimpleXML:
+<ul>
+  <li>Fixed a crash with opcache when simplexml_load_string(), simplexml_load_file() or simplexml_import_dom() is given a class whose property defaults use constants. A class with an undefined constant now throws an Error instead of returning an object with unresolved values.</li>
+  <li>Fixed a memory leak when a SimpleXMLElement forms a reference cycle through a missing element.</li>
+</ul></li>
+<li>Sodium:
+<ul>
+  <li>Fixed sodium_add() and sodium_increment() retaining stale string hashes and UTF-8 validity flags.</li>
+</ul></li>
+<li>SQLite:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25809); ?> (SQLite3::backup() returns true when the backup fails).</li>
+</ul></li>
+<li>Standard:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25474); ?> (version_compare() treats large numeric parts as equal on 64-bit Windows).</li>
+  <li>Fixed dns_get_record() returning partially built records for malformed DNS responses.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25387); ?> (Uploaded files leak in request_parse_body()).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 24743); ?> (var_export() ignores exceptions from lazy object initialization).</li>
+  <li>Fixed memory leak in get_meta_tags() when a tag opens while an attribute value is expected.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25284); ?> (quoted_printable_encode() splits UTF-8 characters).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 24441); ?> (quoted_printable_encode() produces lines longer than 76 characters for bytes 0xF5 to 0xFF).</li>
+  <li>Fixed getimagesize() reporting wrapped dimensions for XBM images with out-of-range width or height.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25281); ?> (Use-after-free when proc_open() pipe is closed from its user filter).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25954); ?> (dns_get_mx() parses MX exchange past the record RDATA).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25989); ?> (Unix socket peer name of an unnamed client is read from uninitialized memory).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25693); ?> (Use-after-free of the last response headers in a stream wrapper closed at shutdown).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25968); ?> (dns_get_record() reads A record bytes past a short RDATA).</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', '8w5p-3fr7-83xp'); ?> (Shell escaping bypass with legacy charsets can lead to command injection). (CVE-2026-128988)</li>
+  <li>Fixed <?php githubsecurityl('php/php-src', 'm3cg-vcm6-v2vc'); ?> (Stale multibyte state in shell escaping can hang requests on ZTS builds). (CVE-2026-150185)</li>
+</ul></li>
+<li>Streams:
+<ul>
+  <li>Fixed bug <?php githubissuel('php/php-src', 22063); ?> (Stream filter chain UAF on self-removal during callback).</li>
+  <li>Fixed leaks and data loss when user filter leaves buckets on input brigade.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 24175); ?> (Use-after-free when pclose() closes a stream from its user filter).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 15701); ?> (Build failure: incompatible funopen() seeker pointer type on 32-bit platforms).</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25464); ?> (Segfault reading from php://memory after stream_filter_remove() on a read filter).</li>
+  <li>Fixed stream_context_create() and stream_context_set_params() rejecting an options array passed by reference in the context parameters.</li>
+  <li>Fixed bug <?php githubissuel('php/php-src', 25862); ?> (Heap buffer overflow in _php_stream_fill_read_buffer() when a read filter increases the stream chunk size).</li>
+</ul></li>
+<li>Sysvmsg:
+<ul>
+  <li>Fixed msg_receive() not unwrapping top-level references from unserialized values.</li>
+</ul></li>
+<li>Sysvshm:
+<ul>
+  <li>Fixed shm_get_var() not unwrapping top-level references from unserialized values.</li>
+</ul></li>
+<li>XML:
+<ul>
+  <li>Fixed xml_error_string() returning the wrong message for libxml error codes 1 to 4.</li>
+  <li>Fixed xml_set_element_handler() blaming the wrong argument for an invalid end handler and emitting a false null deprecation.</li>
+</ul></li>
+<li>XMLWriter:
+<ul>
+  <li>Report the right argument number for an invalid name in method calls.</li>
+</ul></li>
+<li>XSL:
+<ul>
+  <li>Fixed a crash in XSLTProcessor::transformToDoc() when the return class cannot be instantiated.</li>
+</ul></li>
+<li>Zlib:
+<ul>
+  <li>Fixed gzwrite() and fwrite() on a compress.zlib:// stream reporting a failed write as a successful write of 0 bytes.</li>
+  <li>Fixed a file descriptor leak when opening a compress.zlib:// stream fails.</li>
+</ul></li>
+</ul>
+<!-- }}} --></section>
+
+
+
 <section class="version" id="8.4.28"><!-- {{{ 8.4.28 -->
 <h3>Version 8.4.28</h3>
 <b><?php release_date('19-Nov-2026'); ?></b>

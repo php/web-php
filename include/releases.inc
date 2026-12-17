@@ -2,6 +2,43 @@
 $OLDRELEASES = array (
   8 => 
   array (
+    '8.4.28' => 
+    array (
+      'announcement' => 
+      array (
+        'English' => '/releases/8_4_28.php',
+      ),
+      'tags' => 
+      array (
+        0 => 'security',
+      ),
+      'date' => '19 Nov 2026',
+      'source' => 
+      array (
+        0 => 
+        array (
+          'filename' => 'php-8.4.28.tar.gz',
+          'name' => 'PHP 8.4.28 (tar.gz)',
+          'sha256' => 'deffc88c60fcfb99f683a9f6689e9c91cf41b7cba50bd5f01a232a98c27f2cd4',
+          'date' => '19 Nov 2026',
+        ),
+        1 => 
+        array (
+          'filename' => 'php-8.4.28.tar.bz2',
+          'name' => 'PHP 8.4.28 (tar.bz2)',
+          'sha256' => 'b23aa1be5b74629ad624fd01365c0e4df6d8878473983f337349433ef349c1f7',
+          'date' => '19 Nov 2026',
+        ),
+        2 => 
+        array (
+          'filename' => 'php-8.4.28.tar.xz',
+          'name' => 'PHP 8.4.28 (tar.xz)',
+          'sha256' => '0c8ec360e5dd8154f270b2fd50cd44ecc824e6ee39c85f911312b80d4daecd72',
+          'date' => '19 Nov 2026',
+        ),
+      ),
+      'museum' => false,
+    ),
     '8.3.37' => 
     array (
       'announcement' => 
