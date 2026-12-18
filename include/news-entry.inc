@@ -13,11 +13,19 @@ $id = NewsHandler::idOf($newsEntry);
 $year = substr($newsEntry['published'], 0, 4);
 $_SERVER['BASE_PAGE'] = ltrim(NewsHandler::permalink($newsEntry), '/');
 
-$description = trim((string) preg_replace('/\s+/', ' ', strip_tags($newsEntry['content'])));
+$published = (int) strtotime($newsEntry['published']);
+$updated = (int) strtotime($newsEntry['updated']);
+$og = ['og:type' => 'article', 'article:published_time' => date(DATE_ATOM, $published)];
+
+if ($updated > $published) {
+    $og['article:modified_time'] = date(DATE_ATOM, $updated);
+}
+
 news_archive_sidebar();
 site_header(strip_tags($newsEntry['title']), [
-    'description' => htmlspecialchars(mb_strimwidth($description, 0, 200, '…'), ENT_QUOTES, 'UTF-8'),
-    'cache' => max(strtotime($newsEntry['updated']), (int) filemtime(__FILE__)),
+    'description' => htmlspecialchars(NewsHandler::summary($newsEntry), ENT_QUOTES, 'UTF-8'),
+    'og' => $og,
+    'cache' => max($updated, (int) filemtime(__FILE__)),
     'cache_control' => 15 * 60,
 ]);
 ?>

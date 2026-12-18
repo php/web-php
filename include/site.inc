@@ -208,6 +208,10 @@ function get_manual_search_sections() {
 }
 
 function get_shortname($page) {
+    if (preg_match('!^news/(\d{4}-\d{2}-\d{2}-\d+)/!', $page, $matches)) {
+        return 'news/' . $matches[1];
+    }
+
     // We can at the very least kill the .php
     $shorturl = substr($page, 0, -4);
 
