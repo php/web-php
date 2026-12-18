@@ -169,3 +169,15 @@
     padding-left: 0;
     list-style: none;
 }
+
+.page-sidebar .social-media a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.page-sidebar .social-media__icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+}

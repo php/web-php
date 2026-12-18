@@ -9,8 +9,8 @@
 .php-footer {
     --footer-fg: var(--muted);              /* body / link text */
     --footer-fg-strong: var(--ink);         /* headings, logo, hover */
-    --footer-accent: var(--accent-fg);      /* elephpant */
-    --footer-accent-hover: var(--accent-strong);
+    --footer-accent: var(--brand);          /* elephpant, in the navbar blue */
+    --footer-accent-hover: color-mix(in oklab, var(--brand), white 12%);
     --footer-border: var(--line);
 
     isolation: isolate;
