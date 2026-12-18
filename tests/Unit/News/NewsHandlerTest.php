@@ -83,6 +83,8 @@ final class NewsHandlerTest extends TestCase
         yield 'brackets and dashes' => ['php[tek] 2017 — Call for Speakers', 'php-tek-2017-call-for-speakers'];
         yield 'accents' => ['SymfonyLive São Paulo 2019', 'symfonylive-sao-paulo-2019'];
         yield 'dotted capital I' => ['PHPKonf İstanbul PHP Conference 2015', 'phpkonf-istanbul-php-conference-2015'];
+        yield 'polish' => ['PHPCon Poland 2026 – Szczyrk, Łódź', 'phpcon-poland-2026-szczyrk-lodz'];
+        yield 'cyrillic' => ['Pyh.conf’25: конференция', 'pyh-conf-25-konferencia'];
         yield 'curly apostrophe' => ['ConFoo: THE conference you don’t want to miss!', 'confoo-the-conference-you-don-t-want-to-miss'];
     }
 

@@ -12,28 +12,15 @@ use function array_values;
 use function html_entity_decode;
 use function in_array;
 use function is_array;
-use function mb_strtolower;
 use function parse_url;
 use function preg_replace;
 use function strip_tags;
-use function strtr;
+use function transliterator_transliterate;
 use function trim;
 
 final class NewsHandler
 {
     private const MAX_FRONT_PAGE_NEWS = 25;
-
-    /**
-     * Accented letters seen in news titles, mapped to ASCII for slugs.
-     * Done here rather than with intl or iconv for consistency across servers.
-     */
-    private const TRANSLITERATIONS = [
-        'à' => 'a', 'á' => 'a', 'â' => 'a', 'ã' => 'a', 'ä' => 'a', 'å' => 'a', 'ç' => 'c',
-        'è' => 'e', 'é' => 'e', 'ê' => 'e', 'ë' => 'e', 'ì' => 'i', 'í' => 'i', 'î' => 'i',
-        'ï' => 'i', 'ı' => 'i', "i\u{307}" => 'i', 'ğ' => 'g', 'ñ' => 'n', 'ò' => 'o', 'ó' => 'o', 'ô' => 'o',
-        'õ' => 'o', 'ö' => 'o', 'ø' => 'o', 'ş' => 's', 'ß' => 'ss', 'ù' => 'u', 'ú' => 'u',
-        'û' => 'u', 'ü' => 'u', 'ý' => 'y', 'ÿ' => 'y',
-    ];
 
     public function getLastestNews(): array|null
     {
@@ -135,8 +122,8 @@ final class NewsHandler
 
     public static function slug(string $title): string
     {
-        $title = mb_strtolower(html_entity_decode(strip_tags($title), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-        $title = strtr($title, self::TRANSLITERATIONS);
+        $title = html_entity_decode(strip_tags($title), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $title = (string) transliterator_transliterate('Any-Latin; Latin-ASCII; Lower()', $title);
 
         return trim((string) preg_replace('/[^a-z0-9]+/', '-', $title), '-');
     }
