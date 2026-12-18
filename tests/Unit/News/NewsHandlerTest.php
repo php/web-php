@@ -53,12 +53,21 @@ final class NewsHandlerTest extends TestCase
         $entry = $newsHandler->getPregeneratedNews()[1];
 
         self::assertSame($entry, $newsHandler->getById(NewsHandler::idOf($entry)));
+        self::assertNull($newsHandler->getById('id2020-01-17-1'));
+        self::assertSame('id2020-01-17-1', NewsHandler::idOf((array) $newsHandler->getById('2020-01-17-1')));
         self::assertNull($newsHandler->getById('1970-01-01-1'));
     }
 
     public function testIdOf(): void
     {
         self::assertSame('2026-12-16-1', NewsHandler::idOf(['id' => 'https://www.php.net/archive/2026.php#2026-12-16-1']));
+        self::assertSame('id2020-01-17-1', NewsHandler::idOf(['id' => 'http://php.net/archive/2020.php#id2020-01-17-1']));
+    }
+
+    public function testPermalinkIdOf(): void
+    {
+        self::assertSame('2026-12-16-1', NewsHandler::permalinkIdOf(['id' => 'https://www.php.net/archive/2026.php#2026-12-16-1']));
+        self::assertSame('2020-01-17-1', NewsHandler::permalinkIdOf(['id' => 'http://php.net/archive/2020.php#id2020-01-17-1']));
     }
 
     public function testPermalink(): void
@@ -66,6 +75,10 @@ final class NewsHandlerTest extends TestCase
         self::assertSame('/news/2026-12-16-1/upcoming-critical-php-security-release', NewsHandler::permalink([
             'id' => 'https://www.php.net/archive/2026.php#2026-12-16-1',
             'title' => 'Upcoming Critical PHP Security Release',
+        ]));
+        self::assertSame('/news/2020-01-17-1/sunshinephp-2020', NewsHandler::permalink([
+            'id' => 'http://php.net/archive/2020.php#id2020-01-17-1',
+            'title' => 'SunshinePHP 2020',
         ]));
     }
 
@@ -86,6 +99,21 @@ final class NewsHandlerTest extends TestCase
         yield 'polish' => ['PHPCon Poland 2026 – Szczyrk, Łódź', 'phpcon-poland-2026-szczyrk-lodz'];
         yield 'cyrillic' => ['Pyh.conf’25: конференция', 'pyh-conf-25-konferencia'];
         yield 'curly apostrophe' => ['ConFoo: THE conference you don’t want to miss!', 'confoo-the-conference-you-don-t-want-to-miss'];
+    }
+
+    #[DataProvider('provideSummary')]
+    public function testSummary(string $content, string $expected): void
+    {
+        self::assertSame($expected, NewsHandler::summary(['content' => $content]));
+    }
+
+    /** @return iterable<string, array{0: string, 1: string}> */
+    public static function provideSummary(): iterable
+    {
+        yield 'entities' => ['<p>PHP&#8217;s team &amp; friends</p>', 'PHP’s team & friends'];
+        yield 'adjacent elements' => ['<p>First.</p><p>Second.</p>', 'First. Second.'];
+        yield 'whitespace' => ["<div>\n  <p>Spread\n  out</p>\n</div>", 'Spread out'];
+        yield 'long' => ['<p>' . str_repeat('a', 250) . '</p>', str_repeat('a', 199) . '…'];
     }
 
     public function testIsSecurity(): void

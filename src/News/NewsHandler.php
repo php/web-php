@@ -12,8 +12,10 @@ use function array_values;
 use function html_entity_decode;
 use function in_array;
 use function is_array;
+use function mb_strimwidth;
 use function parse_url;
 use function preg_replace;
+use function str_replace;
 use function strip_tags;
 use function transliterator_transliterate;
 use function trim;
@@ -80,7 +82,7 @@ final class NewsHandler
     public function getById(string $id): array|null
     {
         foreach ($this->getPregeneratedNews() as $entry) {
-            if (self::idOf($entry) === $id) {
+            if (self::permalinkIdOf($entry) === $id) {
                 return $entry;
             }
         }
@@ -90,7 +92,8 @@ final class NewsHandler
 
     /**
      * The entry's permanent id, e.g. "2026-12-16-1": its file name in public/archive/entries/,
-     * and the fragment of its Atom id.
+     * and the fragment of its Atom id. Entries up to late 2021 have an "id" prefix
+     * ("id2020-01-17-1"), which is kept here since it is also their archive anchor.
      *
      * @param array<array-key, mixed> $entry
      */
@@ -100,13 +103,23 @@ final class NewsHandler
     }
 
     /**
+     * The id used in the entry's permalink: its id without the old "id" prefix, e.g. "2020-01-17-1".
+     *
+     * @param array<array-key, mixed> $entry
+     */
+    public static function permalinkIdOf(array $entry): string
+    {
+        return (string) preg_replace('/^id(?=\d)/', '', self::idOf($entry));
+    }
+
+    /**
      * @param array<array-key, mixed> $entry
      *
      * @return non-empty-string
      */
     public static function permalink(array $entry): string
     {
-        return self::permalinkFor(self::idOf($entry), $entry['title']);
+        return self::permalinkFor(self::permalinkIdOf($entry), $entry['title']);
     }
 
     /**
@@ -126,6 +139,23 @@ final class NewsHandler
         $title = (string) transliterator_transliterate('Any-Latin; Latin-ASCII; Lower()', $title);
 
         return trim((string) preg_replace('/[^a-z0-9]+/', '-', $title), '-');
+    }
+
+    /**
+     * The entry's content truncated to at most 200 characters of plain text.
+     * Un-escaped, entities decoded.
+     *
+     * @param array<array-key, mixed> $entry
+     */
+    public static function summary(array $entry): string
+    {
+        // Add a space before each tag to ensure adjacent words are kept apart
+        // after we strip the tags
+        $text = strip_tags(str_replace('<', ' <', $entry['content']));
+        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = trim((string) preg_replace('/\s+/u', ' ', $text));
+
+        return mb_strimwidth($text, 0, 200, '…', 'UTF-8');
     }
 
     /** @return list<array> */
