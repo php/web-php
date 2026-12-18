@@ -379,12 +379,6 @@ parameters:
 			path: include/layout.inc
 
 		-
-			message: '#^Cannot access offset ''fragment'' on array\{scheme\?\: string, host\?\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\}\|false\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: include/layout.inc
-
-		-
 			message: '#^Cannot call method getTimestamp\(\) on DateTime\|false\.$#'
 			identifier: method.nonObject
 			count: 2

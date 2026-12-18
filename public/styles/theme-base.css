@@ -1495,6 +1495,7 @@ aside.tips div.inner {
 
 /* {{{ News */
 .newsentry header h2,
+.newsItem header h1,
 .newsItem header h2 {
   margin:0;
 }
