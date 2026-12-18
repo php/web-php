@@ -10,6 +10,7 @@
 */
 
 use phpweb\I18n\Languages;
+use phpweb\News\NewsHandler;
 use phpweb\ProjectGlobals;
 use phpweb\UserPreferences;
 
@@ -52,6 +53,22 @@ if (preg_match("!^security/advisories/PHPSA-(\\d+)\\.php$!", $URI, $array)) {
     $_GET["id"] = $array[1];
     require_once __DIR__ . '/security/index.php';
     exit;
+}
+
+// ============================================================================
+// News permalinks: /news/{id}/{slug}. The id finds the entry; a missing or
+// outdated slug redirects to the current one.
+if (preg_match("!^news/(\\d{4}-\\d{2}-\\d{2}-\\d+)(/[^/]*)?/?$!", $URI, $matches)) {
+    $newsEntry = (new NewsHandler())->getById($matches[1]);
+    if ($newsEntry !== null) {
+        if ("/$URI" !== NewsHandler::permalink($newsEntry)) {
+            status_header(301);
+            mirror_redirect(NewsHandler::permalink($newsEntry));
+        }
+        status_header(200);
+        require_once __DIR__ . '/../include/news-entry.inc';
+        exit;
+    }
 }
 
 // ============================================================================
@@ -313,6 +330,7 @@ $site_aliases = [
     "links.php" => "support",
 
     # News / releases / software
+    "news" => "archive/index",
     "news.php" => "archive/index",
     "news_php_5_0_0b2.txt" => "ChangeLog-5",
     "news_php_5_0_0b3.txt" => "ChangeLog-5",

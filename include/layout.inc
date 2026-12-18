@@ -388,51 +388,56 @@ function print_news($news, $dog, $max = 5, $return = false) {
             continue;
         }
 
-        $image = "";
-        if (isset($item["newsImage"])) {
-            $image = news_image($item["newsImage"]["link"], $item["newsImage"]["content"], $item["newsImage"]["title"], false, '');
-        }
-
-        $id = parse_url($item["id"]);
-        $id = $id["fragment"];
-
-        // Find the permlink
-        foreach ($item["link"] as $link) {
-            if ($link["rel"] === "via") {
-                $permlink = $link["href"];
-                break;
-            }
-        }
-        if (!isset($permlink)) {
-            $permlink = "#" . $id;
-        }
-
-        $published = substr($item["published"], 0, 10);
-        $nixtimestamp = strtotime($published);
-        $newsdate = date("d M Y", $nixtimestamp);
-
         if ($return) {
             $retval[] = [
                 "title" => $item["title"],
-                "id" => $id,
-                "permlink" => $permlink,
-                "date" => $newsdate,
+                "id" => NewsHandler::idOf($item),
+                "permlink" => NewsHandler::permalink($item),
+                "date" => news_date($item),
             ];
             continue;
         }
 
-        $classes = 'newsItem';
-        $badge = '';
-        if (NewsHandler::isSecurity($item)) {
-            $classes .= ' newsentry--security';
-            $badge = '<span class="newsentry__badge">Security</span>';
-        }
+        echo news_article($item);
+    }
 
-        echo <<<EOT
+    return $retval;
+}
+
+// A news entry's publication date, e.g. "16 Dec 2026"
+/** @param array<array-key, mixed> $item */
+function news_date(array $item): string {
+    return date("d M Y", strtotime(substr($item["published"], 0, 10)));
+}
+
+// Render one news entry: in lists its title is an h2 linking to its permalink;
+// on the permalink page itself ($standalone) it is a plain h1
+/** @param array<array-key, mixed> $item */
+function news_article(array $item, bool $standalone = false): string {
+    $image = "";
+    if (isset($item["newsImage"])) {
+        $image = news_image($item["newsImage"]["link"], $item["newsImage"]["content"], $item["newsImage"]["title"], false, '');
+    }
+
+    $classes = 'newsItem';
+    $badge = '';
+    if (NewsHandler::isSecurity($item)) {
+        $classes .= ' newsentry--security';
+        $badge = '<span class="newsentry__badge">Security</span>';
+    }
+
+    $id = NewsHandler::idOf($item);
+    $permlink = NewsHandler::permalink($item);
+    $newsdate = news_date($item);
+    $title = $standalone
+        ? "<h1 class=\"newstitle\">{$badge}{$item["title"]}</h1>"
+        : "<h2 class=\"newstitle\">{$badge}<a id=\"{$id}\" href=\"{$permlink}\" rel=\"bookmark\" class=\"bookmark\">{$item["title"]}</a></h2>";
+
+    return <<<EOT
 <article class="{$classes}">
   <header class="title">
     <time class="newsdate" datetime="{$item["published"]}">{$newsdate}</time>
-    <h2 class="newstitle">{$badge}<a id="{$id}" href="{$permlink}" rel="bookmark" class="bookmark">{$item["title"]}</a></h2>
+    {$title}
   </header>
   <div class="newscontent">
     <div class="newsImage">{$image}</div>
@@ -441,9 +446,6 @@ function print_news($news, $dog, $max = 5, $return = false) {
 </article>
 
 EOT;
-    }
-
-    return $retval;
 }
 
 function site_header(?string $title = NULL, array $config = []): void
