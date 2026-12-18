@@ -246,18 +246,20 @@ Mousetrap.bind("g a", function (e) {
 });
 
 function globalsearch(txt) {
-    var term = txt.toLowerCase();
+    var term = txt.trim().toLowerCase();
     if (term.length < 3) {
         return;
     }
 
     const language = getLanguage()
-    const key = `search2-${language}`;
-    let cache = window.localStorage.getItem(key);
-    cache = JSON.parse(cache);
 
-    if (cache) {
-        for (const node of cache.data) {
+    loadPHPSearchIndex(language).then(function (index) {
+        const input = document.querySelector("#goto .text");
+        if (input.value.trim().toLowerCase() !== term) {
+            return;
+        }
+
+        for (const node of index) {
             if (
                 node.description.toLowerCase().contains(term) ||
                 node.name.toLowerCase().contains(term)
@@ -273,7 +275,9 @@ function globalsearch(txt) {
                 }
             }
         }
-    }
+    }).catch(function (error) {
+        console.error("Failed to load search index", error);
+    });
 }
 
 var rotate = 0;
@@ -631,9 +635,15 @@ $(document).ready(function () {
 
     /*{{{Search Modal*/
     const language = getLanguage();
-    initSearchModal();
-    initPHPSearch(language).then((searchCallback) => {
-        initSearchUI({language, searchCallback, limit: 30});
+    initSearchModal({
+        onShow: () => loadPHPSearch(language).catch((error) => {
+            console.error("Failed to load search index", error);
+        }),
+    });
+    initSearchUI({
+        language,
+        searchCallback: async (query) => (await loadPHPSearch(language))(query),
+        limit: 30,
     });
     /*}}}*/
 
