@@ -4,8 +4,6 @@ require_once __DIR__ . '/../include/prepend.inc';
 site_header("A Note on Security in PHP", ["current" => "docs"]);
 ?>
 
-<h1>A Note on Security in PHP</h1>
-
 <p>
  PHP is a powerful and flexible tool.  This power and flexibility comes
  from PHP being a very thin framework sitting on top of dozens of distinct

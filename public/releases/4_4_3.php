@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/4_4_3.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 4.4.3 Release Announcement");
 ?>
-
-<h1>PHP 4.4.3. Release Announcement</h1>
 <p>
 The PHP development team is proud to announce the release of <a href="/downloads.php#v4">PHP 4.4.3</a>.
 This release combines small number of bug fixes and resolves a number of security issues.

@@ -3,10 +3,13 @@
 $_SERVER['BASE_PAGE'] = 'archive/2014.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 news_archive_sidebar();
-site_header("News Archive - 2014", ["cache" => true]);
+site_header("News Archive - 2014", [
+    "cache" => true,
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+    "sidebar_label" => "Archives by year",
+]);
 ?>
-
-<h1>News Archive - 2014</h1>
 
 <p>
  Here are the most important news items we have published in 2014 on PHP.net.
@@ -2093,4 +2096,4 @@ The list of changes is recorded in the <a href="http://www.php.net/ChangeLog-5.p
 <?php
 
 /* %s/<a href="\(.*\)"><img src="\/images\/news\/\(.*\)" alt="\(.*\)" width.*><\/a>/<?php news_image("\1", "\2", "\3"); ?>/g */
-site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+site_footer();

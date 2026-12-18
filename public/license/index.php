@@ -3,24 +3,27 @@ $_SERVER['BASE_PAGE'] = 'license/index.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 
 $SIDEBAR_DATA = <<<EOF
-<aside>
-  <h3>Contents</h3>
-
-  <ol>
-   <li><a href="#code-lic">PHP Codebase</a></li>
-   <li><a href="#doc-lic">PHP Documentation</a></li>
-   <li><a href="#web-lic">PHP Website</a></li>
-   <li><a href="#logo-lic">PHP Logo</a></li>
-   <li><a href="#faq-lic">FAQ's</a></li>
-   <li><a href="#other-lic">Licensing information for related projects</a></li>
-  </ol>
-</aside>
+<div class="panel">
+  <div class="headline">Table of Contents</div>
+  <div class="body">
+    <ul>
+      <li><a href="#code-lic">PHP Codebase</a></li>
+      <li><a href="#doc-lic">PHP Documentation</a></li>
+      <li><a href="#web-lic">PHP Website</a></li>
+      <li><a href="#logo-lic">PHP Logo</a></li>
+      <li><a href="#faq-lic">FAQ's</a></li>
+      <li><a href="#other-lic">Licensing information for related projects</a></li>
+    </ul>
+  </div>
+</div>
 EOF;
 
-site_header("License Information", ["current" => "help"]);
+site_header("License Information", [
+    "current" => "help",
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+]);
 ?>
-
-<h1>PHP Licensing</h1>
 
 <a id="code-lic"></a>
 <h2>PHP Codebase</h2>
@@ -271,4 +274,4 @@ For related projects, please refer to licensing information on the Project websi
   <li><a href="https://pecl.php.net/copyright.php">PECL</a></li>
 </ul>
 
-<?php site_footer(['sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();

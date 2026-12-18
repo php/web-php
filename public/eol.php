@@ -26,8 +26,6 @@ $BRANCH_NOTES = [
 site_header('Unsupported Branches', ['cache' => true, 'cache_control' => 60 * 60 * 24]);
 ?>
 
-<h1>Unsupported Branches</h1>
-
 <p>
 	This page lists the end of life date for each unsupported branch of PHP. If
 	you are using these releases, you are strongly urged to upgrade to

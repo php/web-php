@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_5_27.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.5.27 Release Announcement");
 ?>
-     <h1>PHP 5.5.27 Release Announcement</h1>
-
      <p>The PHP development team announces the immediate availability of PHP
      5.5.27. Several bugs were fixed in this release as well as CVE-2015-3152.
 

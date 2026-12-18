@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/4_1_2_win32.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 4.1.2 Windows (Win32) Release Announcement");
 ?>
-
-<h1>PHP 4.1.2 Windows (Win32) Release Announcement</h1>
-
 <p>
  Due to an issue with the Windows binary allowing any user to read or
  execute the contents of a file directly from the PHP binary, we have

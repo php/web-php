@@ -1,10 +1,8 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'unsub.php';
 require_once __DIR__ . '/../include/prepend.inc';
-site_header("Unsubscribing", ["current" => "community"]);
+site_header("Unsubscribing From a Mailing List", ["current" => "community"]);
 ?>
-
-<h1>Unsubscribing From a Mailing List</h1>
 
 <div class="tip">
 <p class="tip">

@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/8_0_0.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 8.0.0 Release Announcement');
 ?>
-<h1>PHP 8.0.0 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP 8.0.0. This release marks the latest major release of the PHP language.</p>
 
 <p>PHP 8.0 comes with numerous improvements and new features such as:</p>

@@ -10,12 +10,6 @@ require_once __DIR__ . '/../../include/prepend.inc';
 // Disable LAST_NEWS cookie as its busting the CDN cache — disabling temporarily (or not) — Derick
 // mirror_setcookie("LAST_NEWS", $_SERVER["REQUEST_TIME"], 60 * 60 * 24 * 365);
 
-site_header("PHP Conferences around the world", [
-    'headtags' => '<link rel="alternate" type="application/atom+xml" title="PHP: Conference announcements" href="' . $MYSITE . 'feed.atom">',
-    'current' => 'community',
-    'css' => ['home.css'],
-]);
-
 $today = gmdate('Y-m-d');
 $schedule = new ConferenceSchedule((new NewsHandler())->getConferences(), $today);
 
@@ -118,44 +112,47 @@ if ($view === 'cfps') {
 
 $content .= "</div>";
 
-echo $content;
-
 // Build sidebar mirroring the active view: conferences grouped into upcoming/past, or CFPs into open/closed.
 $panels = sprintf(
-    '<p class="prepend"><a href="https://wiki.php.net/conferences">Want to see your %s appear here?</a></p>',
+    '<p class="panel"><a href="https://wiki.php.net/conferences">Want to see your %s appear here?</a></p>',
     $view === 'cfps' ? 'call for papers' : 'conference',
 );
 
-$renderPanels = static function (array $entries): string {
-    $html = '';
+$renderPanels = static function (string $headline, array $entries): string {
+    $html = '<div class="panel"><div class="headline">' . $headline . '</div><div class="body"><ul>';
     foreach ($entries as $entry) {
         $link = preg_replace('~^(http://php.net/|https://www.php.net/)~', '', $entry["id"]);
-        $html .= sprintf('<p class="panel"><a href="%s">%s</a></p>', $entry["newsImage"]["link"] ?? $link, $entry["title"]);
+        $html .= sprintf('<li><a href="%s">%s</a></li>', $entry["newsImage"]["link"] ?? $link, $entry["title"]);
     }
 
-    return $html;
+    return $html . '</ul></div></div>';
 };
 
 if ($view === 'cfps') {
     if ($schedule->openCallsForPapers !== []) {
-        $panels .= '<h3>Open</h3>' . $renderPanels($schedule->openCallsForPapers);
+        $panels .= $renderPanels('Open', $schedule->openCallsForPapers);
     }
 
     if ($schedule->closedCallsForPapers !== []) {
-        $panels .= '<h3>Closed</h3>' . $renderPanels($schedule->closedCallsForPapers);
+        $panels .= $renderPanels('Closed', $schedule->closedCallsForPapers);
     }
 } else {
     if ($schedule->upcomingConferences !== []) {
-        $panels .= '<h3>Upcoming</h3>' . $renderPanels($schedule->upcomingConferences);
+        $panels .= $renderPanels('Upcoming', $schedule->upcomingConferences);
     }
 
     if ($schedule->pastConferences !== []) {
-        $panels .= '<h3>Past</h3>' . $renderPanels($schedule->pastConferences);
+        $panels .= $renderPanels('Past', $schedule->pastConferences);
     }
 }
 
-site_footer([
-    "atom" => "/feed.atom",
-    "elephpants" => true,
-    "sidebar" => $panels,
+site_header("PHP Conferences around the world", [
+    'headtags' => '<link rel="alternate" type="application/atom+xml" title="PHP: Conference announcements" href="' . $MYSITE . 'feed.atom">',
+    'current' => 'community',
+    'css' => ['conferences.css'],
+    'sidebar' => $panels,
 ]);
+
+echo $content;
+
+site_footer();

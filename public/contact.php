@@ -4,16 +4,14 @@ require_once __DIR__ . '/../include/prepend.inc';
 site_header("Contact", ["current" => "community"]);
 ?>
 
-<a id="ads"></a>
-<h1>Advertising at PHP.net and mirror sites</h1>
+<h2 id="ads">Advertising at PHP.net and mirror sites</h2>
 
 <p>
  The maintainers of PHP.net are definitely <em>not interested</em> in graphical
  banner or text ad placement deals.
 </p>
 
-<a id="contact"></a>
-<h1>Contact</h1>
+<h2 id="contact">Contact</h2>
 
 <p>
  Please report problems you find on PHP.net and mirror sites on <a

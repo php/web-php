@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_5_11.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.5.11 Release Announcement");
 ?>
-
-<h1>PHP 5.5.11 Release Announcement</h1>
-
 <p>The PHP Development Team announces the immediate availability of PHP 5.5.11.
 This release fixes several bugs against PHP 5.5.10, as well as CVE-2013-7345 regarding Fileinfo</p>
 
