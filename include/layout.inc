@@ -465,28 +465,36 @@ function site_header(?string $title = NULL, array $config = []): void
         "cache" => false,
         'cache_control' => false,
         "headsup" => "",
+        'og' => [],
         'meta_tags' => <<<META
 <meta name="Description" content="{$meta_description}" />
 
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="summary" />
 <meta name="twitter:site" content="@official_php" />
-<meta name="twitter:title" content="{$title}" />
-<meta name="twitter:description" content="{$meta_description}" />
-<meta name="twitter:creator" content="@official_php" />
-<meta name="twitter:image:src" content="{$meta_image_path}" />
-
-<meta itemprop="name" content="{$title}" />
-<meta itemprop="description" content="{$meta_description}" />
-<meta itemprop="image" content="{$meta_image_path}" />
 
 <meta property="og:image" content="{$meta_image_path}" />
-<meta property="og:description" content="$meta_description" />
+<meta property="og:description" content="{$meta_description}" />
 
 <link href="https://fosstodon.org/@php" rel="me" />
 META
     ];
 
     $config = array_merge($defaults, $config);
+
+    // Set OG defaults
+    $og = [
+        'og:site_name' => 'PHP', 
+        'og:type' => 'website', 
+        'og:title' => html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8')
+    ];
+
+    if (isset($_SERVER['BASE_PAGE'])) {
+        $og['og:url'] = 'https://www.php.net/' . $_SERVER['BASE_PAGE'];
+    }
+    
+    foreach (array_merge($og, $config['og']) as $property => $content) {
+        $config['meta_tags'] .= "\n<meta property=\"{$property}\" content=\"" . htmlspecialchars($content, ENT_QUOTES, 'UTF-8') . "\" />";
+    }
 
     $config["headsup"] = get_news_changes();
 
