@@ -64,10 +64,10 @@ if (isset($_GET["serialize"]) || isset($_GET["json"])) {
     }
 
     if (isset($_GET["serialize"])) {
-        header_cacheable('text/plain');
+        header_cacheable('text/plain', maxAge: 60 * 5); // 5 minutes
         echo serialize($machineReadable);
     } elseif (isset($_GET["json"])) {
-        header_cacheable('application/json');
+        header_cacheable('application/json', maxAge: 60 * 5); // 5 minutes
         echo json_encode($machineReadable);
     }
     return;
