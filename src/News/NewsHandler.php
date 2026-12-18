@@ -82,7 +82,7 @@ final class NewsHandler
     public function getById(string $id): array|null
     {
         foreach ($this->getPregeneratedNews() as $entry) {
-            if (self::idOf($entry) === $id) {
+            if (self::permalinkIdOf($entry) === $id) {
                 return $entry;
             }
         }
@@ -92,7 +92,8 @@ final class NewsHandler
 
     /**
      * The entry's permanent id, e.g. "2026-12-16-1": its file name in public/archive/entries/,
-     * and the fragment of its Atom id.
+     * and the fragment of its Atom id. Entries up to late 2021 have an "id" prefix
+     * ("id2020-01-17-1"), which is kept here since it is also their archive anchor.
      *
      * @param array<array-key, mixed> $entry
      */
@@ -102,13 +103,23 @@ final class NewsHandler
     }
 
     /**
+     * The id used in the entry's permalink: its id without the old "id" prefix, e.g. "2020-01-17-1".
+     *
+     * @param array<array-key, mixed> $entry
+     */
+    public static function permalinkIdOf(array $entry): string
+    {
+        return (string) preg_replace('/^id(?=\d)/', '', self::idOf($entry));
+    }
+
+    /**
      * @param array<array-key, mixed> $entry
      *
      * @return non-empty-string
      */
     public static function permalink(array $entry): string
     {
-        return self::permalinkFor(self::idOf($entry), $entry['title']);
+        return self::permalinkFor(self::permalinkIdOf($entry), $entry['title']);
     }
 
     /**
