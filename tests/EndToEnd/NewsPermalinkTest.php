@@ -25,6 +25,18 @@ final class NewsPermalinkTest extends Framework\TestCase
         self::assertStringContainsString($entry['title'], $response['body']);
     }
 
+    public function testShortUrlIsTheId(): void
+    {
+        $entry = (new NewsHandler())->getPregeneratedNews()[0];
+
+        $response = self::get(NewsHandler::permalink($entry));
+
+        self::assertStringContainsString(
+            '<link rel="shorturl" href="https://www.php.net/news/' . NewsHandler::idOf($entry) . '">',
+            $response['body'],
+        );
+    }
+
     #[Framework\Attributes\DataProvider('provideNonCanonicalSuffix')]
     public function testNonCanonicalPathRedirectsToPermalink(string $suffix): void
     {
