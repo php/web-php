@@ -1,10 +1,32 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'sites.php';
 require_once __DIR__ . '/../include/prepend.inc';
-site_header("A Tourist's Guide", ["current" => "help"]);
+
+$SIDEBAR_DATA = '
+<div class="panel">
+  <div class="headline">Table of Contents</div>
+  <div class="body">
+    <ul>
+      <li><a href="#www">Main Website</a></li>
+      <li><a href="#talks">Conference Materials</a></li>
+      <li><a href="#news">Mailing Lists Web and NNTP Interface</a></li>
+      <li><a href="#packagist">PHP Package Repository</a></li>
+      <li><a href="#doc">Documentation Tools</a></li>
+      <li><a href="#git">Git Repository</a></li>
+      <li><a href="#wiki">The PHP Wiki</a></li>
+      <li><a href="#people">The PHP Developers Profiles</a></li>
+    </ul>
+  </div>
+</div>
+';
+
+site_header("PHP.net: A Tourist's Guide", [
+    "current" => "help",
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+]);
 ?>
 
-<h1 class="content-header">PHP.net: A Tourist's Guide</h1>
 <p class="content-box">
  Everyone knows the <code>www.php.net</code> site. All of us went there sooner or later,
  and will keep going back there. This is the central reference point for PHP
@@ -126,22 +148,4 @@ site_header("A Tourist's Guide", ["current" => "help"]);
  A list of the developers behind PHP along with quick profiles for each of them.
 </p>
 
-<?php
-
-$SIDEBAR = <<<SIDEBAR_DATA
-
-<p class='panel'><a href="#www">Main Website</a></p>
-<p class='panel'><a href="#talks">Conference Materials</a></p>
-<p class='panel'><a href="#news">Mailing Lists Web and NNTP Interface</a></p>
-<p class='panel'><a href="#packagist">PHP Package Repository</a></p>
-<p class='panel'><a href="#doc">Documentation collaboration</a></p>
-<p class='panel'><a href="#git">Git Repository</a></p>
-<p class='panel'><a href="#wiki">The PHP Wiki</a></h2>
-<p class='panel'><a href="#people">The PHP Developers Profiles</a></h2>
-
-SIDEBAR_DATA;
-
-// Print the common footer.
-site_footer([
-    'sidebar' => $SIDEBAR,
-]);
+<?php site_footer();

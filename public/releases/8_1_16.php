@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/8_1_16.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 8.1.16 Release Announcement');
 ?>
-<h1>PHP 8.1.16 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP 8.1.16. This is a security release that addresses CVE-2023-0567, CVE-2023-0568, and CVE-2023-0662.</p>
 
 <p>All PHP 8.1 users are advised to upgrade to this version.</p>

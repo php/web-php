@@ -4,8 +4,6 @@ require_once __DIR__ . '/../include/prepend.inc';
 site_header("PHP Software", ["current" => "help"]);
 ?>
 
-<h1>PHP Software</h1>
-
 <p>
  This page contains a list of sites where you can find software distributed
  under the <a href="/license/">PHP license</a>.

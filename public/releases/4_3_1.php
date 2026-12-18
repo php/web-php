@@ -4,9 +4,9 @@ require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 4.3.1 Release Announcement");
 ?>
 
-<h1>
+<h2>
 PHP Security Advisory: CGI vulnerability in PHP version 4.3.0
-</h1>
+</h2>
 
 <dl>
  <dt>Issued on:</dt>

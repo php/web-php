@@ -2,10 +2,13 @@
 $_SERVER['BASE_PAGE'] = 'archive/2001.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 news_archive_sidebar();
-site_header("News Archive - 2001", ["cache" => true]);
+site_header("News Archive - 2001", [
+    "cache" => true,
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+    "sidebar_label" => "Archives by year",
+]);
 ?>
-
-<h1>News Archive - 2001</h1>
 
 <p>
  Here are the most important news items we have published in 2001 on PHP.net.
@@ -13,7 +16,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.1.0 Released!</h1>
+<h2>PHP 4.1.0 Released!</h2>
 
 <p>
  <span class="newsdate">[10-Dec-2001]</span>
@@ -26,7 +29,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>Windows Manual Survey Results</h1>
+<h2>Windows Manual Survey Results</h2>
 
 <p>
  <span class="newsdate">[27-Nov-2001]</span>
@@ -39,7 +42,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>PHP-GTK Documentation Update</h1>
+<h2>PHP-GTK Documentation Update</h2>
 
 <p>
  <span class="newsdate">[18-Oct-2001]</span>
@@ -55,7 +58,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 <hr>
 
 <?php news_image("http://www.rackspace.com/?supbid=php.net", "rackspace.gif", "Rackspace"); ?>
-<h1>Rackspace providing additional hosting for PHP project</h1>
+<h2>Rackspace providing additional hosting for PHP project</h2>
 
 <p>
  <span class="newsdate">[17-Sep-2001]</span>
@@ -69,7 +72,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>11.09.2001</h1>
+<h2>11.09.2001</h2>
 
 <p>
  <span class="newsdate">[11-Sep-2001]</span>
@@ -81,7 +84,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>Manual notes are mirrored worldwide</h1>
+<h2>Manual notes are mirrored worldwide</h2>
 
 <p>
  <span class="newsdate">[28-Aug-2001]</span>
@@ -94,7 +97,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 <hr>
 
 <?php news_image("http://www.php-conference.de/2001/index_en.php", "international_conference.gif", "International PHP Conference 2001"); ?>
-<h1>International PHP Conference in Frankfurt (November 5-7, 2001)</h1>
+<h2>International PHP Conference in Frankfurt (November 5-7, 2001)</h2>
 <p>
  <span class="newsdate">[17-Aug-2001]</span>
  PHP enthusiasts from all over the world will meet three days to attend
@@ -106,7 +109,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 <hr>
 
 <?php news_image("https://gtk.php.net/", "php-gtk-white.gif", "PHP-GTK"); ?>
-<h1>PHP-GTK version 0.1 released</h1>
+<h2>PHP-GTK version 0.1 released</h2>
 
 <p>
  <span class="newsdate">[02-Aug-2001]</span>
@@ -128,7 +131,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Conference</h1>
+<h2>PHP Conference</h2>
 <p>
  <span class="newsdate">[29-Jul-2001]</span>
  The first official PHP Conference, part of the
@@ -156,7 +159,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>Integrated FAQ in the PHP Manual</h1>
+<h2>Integrated FAQ in the PHP Manual</h2>
 <p>
  <span class="newsdate">[29-Jul-2001]</span>
  You don't need to go online anymore, to access the PHP FAQ,
@@ -171,7 +174,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <?php news_image("http://www.linuxtag.org/2001/english/30.html", "phplt.gif", "LinuxTag"); ?>
 
-<h1>LinuxTag 2001 in Europe is over</h1>
+<h2>LinuxTag 2001 in Europe is over</h2>
 
 <p>
  <span class="newsdate">[09-Jul-2001]</span>
@@ -183,7 +186,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 <hr>
 
 <?php news_image("http://promote.pair.com/direct.pl?php.net", "pair.gif", "pair Networks"); ?>
-<h1>Mailing lists and CVS are up!</h1>
+<h2>Mailing lists and CVS are up!</h2>
 
 <p>
  <span class="newsdate">[1-Jul-2001]</span>
@@ -194,7 +197,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.0.6 Released!</h1>
+<h2>PHP 4.0.6 Released!</h2>
 <p>
  <span class="newsdate">[23-Jun-2001]</span>
  <a href="/downloads.php">PHP 4.0.6</a> is a maintenance release, that features
@@ -207,7 +210,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 <hr>
 
 <?php news_image("http://www.php-kongress.de/2001/index_en.php", "international_conference.gif", "PHP International Conference 2001"); ?>
-<h1>PHP conventions in Europe</h1>
+<h2>PHP conventions in Europe</h2>
 <p>
  <span class="newsdate">[14-Jun-2001]</span>
  The second International PHP Conference, taking place in Frankfurt, Germany
@@ -223,7 +226,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Conference</h1>
+<h2>PHP Conference</h2>
 <p>
  <span class="newsdate">[01-May-2001]</span>
  The first official PHP Conference, part of the <a
@@ -241,7 +244,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.0.5 Released!</h1>
+<h2>PHP 4.0.5 Released!</h2>
 <p>
  <span class="newsdate">[30-Apr-2001]</span>
  <a href="/downloads.php">PHP 4.0.5</a> is a maintenance release, that
@@ -252,7 +255,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>ApacheCon 2001 Over</h1>
+<h2>ApacheCon 2001 Over</h2>
 
 <p>
  <span class="newsdate">[11-Apr-2001]</span>
@@ -270,7 +273,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>ApacheCon 2001</h1>
+<h2>ApacheCon 2001</h2>
 <p>
  <span class="newsdate">[07-Mar-2001]</span>
  Registration for <a href="http://apachecon.com/2001/US/">ApacheCon 2001</a>
@@ -283,7 +286,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>New Site Design</h1>
+<h2>New Site Design</h2>
 <p>
  <span class="newsdate">[07-Mar-2001]</span>
  You might notice that things look a little different around
@@ -295,7 +298,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 <hr>
 
 <?php news_image("https://gtk.php.net/", "php-gtk-white.gif", "PHP-GTK"); ?>
-<h1>Announcing PHP-GTK</h1>
+<h2>Announcing PHP-GTK</h2>
 <p>
  <span class="newsdate">[01-Mar-2001]</span>
  The first release of PHP-GTK is now available. PHP-GTK is a PHP extension that
@@ -306,7 +309,7 @@ site_header("News Archive - 2001", ["cache" => true]);
 
 <hr>
 
-<h1>Patch Level 1 released for PHP 4.0.4</h1>
+<h2>Patch Level 1 released for PHP 4.0.4</h2>
 <p>
  <span class="newsdate">[11-Jan-2001]</span>
  Due to two security issues found in the Apache module version of PHP 4.0, PHP 4.0.4pl1
@@ -314,4 +317,4 @@ site_header("News Archive - 2001", ["cache" => true]);
  were discovered in PHP 4.0.4.
 </p>
 
-<?php site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();

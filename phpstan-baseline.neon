@@ -139,18 +139,6 @@ parameters:
 			path: include/changelogs.inc
 
 		-
-			message: '#^Function changelog_footer\(\) has parameter \$minor_versions with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: include/changelogs.inc
-
-		-
-			message: '#^Function changelog_header\(\) has parameter \$minor_versions with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: include/changelogs.inc
-
-		-
 			message: '#^Function githubissue\(\) has parameter \$number with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -339,11 +327,17 @@ parameters:
 		-
 			message: '#^Variable \$curr might not be defined\.$#'
 			identifier: variable.undefined
-			count: 2
+			count: 1
 			path: include/header.inc
 
 		-
 			message: '#^Variable \$lang might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: include/header.inc
+
+		-
+			message: '#^Variable \$pageTitle might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
 			path: include/header.inc
@@ -381,18 +375,6 @@ parameters:
 		-
 			message: '#^Cannot access offset ''fragment'' on array\{scheme\?\: string, host\?\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\}\|false\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Cannot call method getTimestamp\(\) on DateTime\|false\.$#'
-			identifier: method.nonObject
-			count: 2
-			path: include/layout.inc
-
-		-
-			message: '#^Cannot call method modify\(\) on DateTime\|false\.$#'
-			identifier: method.nonObject
 			count: 1
 			path: include/layout.inc
 
@@ -439,54 +421,6 @@ parameters:
 			path: include/layout.inc
 
 		-
-			message: '#^Function doc_toc\(\) has parameter \$lang with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function doc_toc_list\(\) has parameter \$file with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function doc_toc_list\(\) has parameter \$index with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function doc_toc_list\(\) has parameter \$lang with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function doc_toc_title\(\) has parameter \$elm with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function doc_toc_title\(\) has parameter \$file with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function doc_toc_title\(\) has parameter \$index with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function doc_toc_title\(\) has parameter \$lang with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
 			message: '#^Function download_link\(\) has parameter \$file with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -501,12 +435,6 @@ parameters:
 		-
 			message: '#^Function get_nav_items\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function get_news_changes\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: include/layout.inc
 
@@ -823,24 +751,6 @@ parameters:
 			path: include/layout.inc
 
 		-
-			message: '#^Variable \$TOC might not be defined\.$#'
-			identifier: variable.undefined
-			count: 6
-			path: include/layout.inc
-
-		-
-			message: '#^Variable \$link might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Variable \$title might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: include/layout.inc
-
-		-
 			message: '#^Binary operation "\.\=" between array\<string\>\|non\-empty\-string\|null and ''\.php'' results in an error\.$#'
 			identifier: assignOp.invalid
 			count: 1
@@ -1010,24 +920,6 @@ parameters:
 
 		-
 			message: '#^Function manual_footer\(\) has parameter \$setup with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/shared-manual.inc
-
-		-
-			message: '#^Function manual_language_chooser\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/shared-manual.inc
-
-		-
-			message: '#^Function manual_language_chooser\(\) has parameter \$currentlang with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/shared-manual.inc
-
-		-
-			message: '#^Function manual_language_chooser\(\) has parameter \$currentpage with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: include/shared-manual.inc
@@ -1725,7 +1617,7 @@ parameters:
 		-
 			message: '#^Variable \$MYSITE might not be defined\.$#'
 			identifier: variable.undefined
-			count: 5
+			count: 1
 			path: public/index.php
 
 		-

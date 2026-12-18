@@ -1,92 +1,93 @@
-/* Home Page */
+/* Home page */
 
+/* --- Hero ---------------------------------------------------------------- */
 
-/* Hero */
+.home-hero {
+    background: #333;
+    color: #e2e4ef;
+}
 
-#intro .container {
-  padding: 0 24px;
+/* A deep navy, a step darker than the page, instead of the grey. */
+.dark .home-hero {
+    background: color-mix(in oklab, var(--brand) 20%, #0c111d);
+    border-bottom: 1px solid var(--line);
 }
 
 .hero {
-  width: 100%;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 32px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2.5rem;
+    text-align: center;
 }
 
 .hero__logo {
-  width: 100%;
-  max-width: 240px;
-  margin-bottom: 24px;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    margin-bottom: 1.5rem;
 }
 
 .hero__text {
-  margin-top: 0;
-  margin-bottom: 28px;
-  line-height: 1.5;
-  text-align: center;
-  text-rendering: optimizeLegibility;
+    margin: 0 0 1.75rem;
+    font-size: 1rem;
+    line-height: 1.625;
 }
 
 .hero__text strong {
-  font-weight: 500;
+    font-weight: 600;
+    color: #fff;
 }
 
 .hero__actions {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    width: 100%;
+    margin-bottom: 1.75rem;
 }
 
-.hero__btn {
-  box-sizing: border-box;
-  padding: 16px 32px;
-  margin-bottom: 12px;
-  border-radius: 30px;
-  text-align: center;
-  display: inline-block;
-  border: none;
-  font-size: 20px;
-  transition: background-color 0.2s;
-}
-
-.hero__btn--primary {
-  background-color: var(--dark-blue-color);
-  color: #fff !important;
-}
-
-.hero__btn--primary:hover, .hero__btn--primary:focus {
-  background-color: var(--dark-magenta-color);
+.hero__actions .button {
+    min-width: 12rem;
+    font-size: 1rem;
 }
 
 .hero__btn--secondary {
-  background-color: transparent;
-  color: #b8c0e9 !important;
-  border: 1px solid #6773ad;
+    border: 1px solid rgb(255 255 255 / 30%);
+    background: rgb(255 255 255 / 8%);
+    color: #fff;
 }
 
-.hero__btn--secondary:hover, .hero__btn--secondary:focus {
-  background-color: var(--dark-magenta-color);
-  border-color: var(--dark-magenta-color);
-  color: #fff !important;
+.hero__btn--secondary:hover {
+    background: rgb(255 255 255 / 16%);
 }
 
 .hero__versions {
-  margin: 0;
-  list-style:none;
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    margin: 0;
+    padding: 0 var(--page-gutter) 2.5rem;
+    list-style: none;
 }
 
-.hero__version {
-  margin-bottom: 12px;
+.hero__versions a {
+    color: #e2e4ef;
+}
+
+.hero__versions a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.hero__version-link {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: #fff !important;
 }
 
 .hero__versions a.notes {
@@ -94,164 +95,77 @@
     white-space: nowrap;
 }
 
-.hero__versions a {
-    color: var(--background-text-color);
-    border: 0;
-}
-
-.hero__versions a:hover,
-.hero__versions a:focus {
-  border-bottom: 1px dotted;
-}
-
-.hero__version-link {
-    color: #fff !important;
-    display: inline-block;
-}
-
-@media (min-width: 540px) {
-  .hero__actions {
-    flex-direction: row;
-    width: auto;
-  }
-
-  .hero__btn {
-    min-width: 188px;
-  }
-
-  .hero__btn--secondary {
-    margin-left: 8px;
-  }
-}
-
-@media (min-width: 992px) {
-  .hero {
-    margin: 60px 0;
-  }
-
-  .hero__versions {
-    flex-direction: row;
-  }
-
-  .hero__version {
-    font-size: 1.125rem;
-    padding: 0 1.5rem;
-  }
-
-  .hero__version:not(:first-child) {
-    border-left: 1px dotted #666;
-  }
-
-  .hero__text {
-    font-size: 18px;
-  }
-}
-
-
-/* Layout */
-
-#layout-content {
-  border-right: .25rem solid #666;
-}
-
-.home .newsentry .newstitle a:after  {
-  content: "\20 \00bb";
-  color: #666;
-}
-
-p.archive {
-	text-align: right;
-}
-
-@media (min-width: 768px) {
-    #intro .background,
-    aside.tips,
-    .layout-menu {
-        width: 25%;
+@media (min-width: 40rem) {
+    .hero__actions {
+        flex-direction: row;
+        justify-content: center;
+        width: auto;
     }
 
-    #layout-content {
-        width: 75%;
+    .hero__text {
+        font-size: 1.125rem;
     }
 }
 
-@media (min-width: 768px) and (max-width: 784px) {
-    aside.tips {
-        width: 30%;
+@media (min-width: 64rem) {
+    .hero {
+        padding-top: 3.75rem;
     }
 
-    #layout-content {
-        width: 70%;
+    .hero__versions {
+        flex-direction: row;
+        padding-bottom: 3.75rem;
+        row-gap: .75rem;
+        column-gap: 0;
+    }
+
+    .hero__version {
+        padding: 0 1.25rem;
+    }
+
+    .hero__version + .hero__version {
+        border-left: 1px solid rgb(255 255 255 / 25%);
     }
 }
 
-/* Homepage mirror sponsor */
-aside.tips .mirror-sponsor {
+/* --- News ---------------------------------------------------------------- */
+
+.content .newsItem:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.home-archive {
+    margin-top: 3rem;
     padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    text-align: right;
 }
 
-/* Social media buttons. */
-aside.tips .social-media .icon-twitter {
-    font-size: 1.5em;
-    vertical-align: middle;
+/* --- Sidebar ------------------------------------------------------------- */
+
+/* Wider where there's room, as in the manual. */
+@media (min-width: 80rem) {
+    .home-hero + .content-page .page-layout:has(> .page-sidebar) {
+        grid-template-columns: minmax(0, 1fr) 20rem;
+    }
 }
 
-/* Unheroic button */
-.btn {
-  box-sizing: border-box;
-  padding: 0.5rem 1rem;
-  margin-bottom: 1rem;
-  border-radius: 2rem;
-  text-align: center;
-  display: inline-block;
-  border: none;
-  transition: background-color 0.2s;
+.page-sidebar .panel .button {
+    margin-top: 1rem;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    text-decoration: none;
+    color: #fff;
 }
 
-.btn-primary {
-  background-color: var(--dark-blue-color);
-  color: #fff !important;
+.page-sidebar .panel .button:hover {
+    color: #fff;
+    text-decoration: none;
 }
 
-.btn-primary:hover, .hero__btn--primary:focus {
-  background-color: var(--dark-magenta-color) !important;
-  border-color: var(--dark-magenta-color) !important;
-}
-
-/* Conference pages */
-.conference-views {
-  display: flex;
-  justify-content: flex-end;
-  gap: 1.5rem;
-  margin: 0 0 1.5rem;
-  border-bottom: 1px solid #ccc;
-}
-
-.conference-views .conference-view {
-  padding: .5rem .25rem;
-  margin-bottom: -1px;
-  border-bottom: 3px solid transparent;
-  color: #666;
-  text-decoration: none;
-}
-
-.conference-views .conference-view.is-active {
-  border-bottom-color: var(--dark-blue-color);
-  color: var(--dark-grey-color);
-  font-weight: 600;
-}
-
-.newsentry .newsdate {
-  margin: -.75rem 0 .75rem;
-  color: #666;
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-
-h2.conferences-divider {
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid #ccc;
+.page-sidebar .social-media .body ul {
+    padding-left: 0;
+    list-style: none;
 }

@@ -73,110 +73,19 @@ if (isset($_GET["serialize"]) || isset($_GET["json"])) {
     return;
 }
 
-site_header("Releases", [
-    'current' => 'downloads',
-    'css' => '/styles/releases.css',
-    'cache_control' => 60 * 60, // 60 minutes
-]);
-
 // Switch between "every release", "still supported", "un-supported"
 $view = $_GET['view'] ?? 'all';
 if (!in_array($view, ['all', 'supported', 'unsupported'], true)) {
     $view = 'all';
 }
 
-$viewLinks = [
-    'all' => ['label' => 'All releases', 'href' => '/releases/'],
-    'supported' => ['label' => 'Supported branches', 'href' => '/releases/?view=supported'],
-    'unsupported' => ['label' => 'Unsupported historical branches', 'href' => '/releases/?view=unsupported'],
+$titles = [
+    'all' => 'Releases',
+    'supported' => 'Supported Branches',
+    'unsupported' => 'Unsupported Historical Branches',
 ];
 
-echo '<nav class="release-views" aria-label="Release views">';
-foreach ($viewLinks as $key => $viewLink) {
-    $isActive = $key === $view;
-    printf(
-        '<a class="release-view%s" href="%s"%s>%s</a>',
-        $isActive ? ' is-active' : '',
-        $viewLink['href'],
-        $isActive ? ' aria-current="page"' : '',
-        $viewLink['label'],
-    );
-}
-echo "</nav>\n";
-
-if ($view === 'supported') {
-    echo "<h1>Supported Branches</h1>\n\n";
-    echo "<p>
- These are all releases from PHP branches that are still
- <a href=\"/supported-versions.php\">actively supported</a>. You can find
- the current release of each branch on <a href=\"/downloads.php\">our
- downloads page</a>.
-</p>\n";
-} elseif ($view === 'unsupported') {
-    echo "<h1>Unsupported Historical Branches</h1>\n\n";
-    echo "<p>
- We have collected all the official information and code available for
- past PHP releases. You can find more details on the current release
- on <a href=\"/downloads.php\">our downloads page</a>. Please note that
- <em>these releases are listed for archival purposes only, and
- they are no longer supported</em>.
-</p>\n";
-} else {
-    echo "<h1>Releases</h1>\n\n";
-    echo "<p>
- We have collected all the official information and code available for
- PHP releases, both current and historical. You can find more details on
- the current release on <a href=\"/downloads.php\">our downloads page</a>.
- Please note that <em>releases from branches that have reached
- <a href=\"/eol.php\">end of life</a> are listed for archival purposes
- only, and they are no longer supported</em>.
-</p>\n";
-}
-
-$active_majors = array_keys($RELEASES);
-$latest = max($active_majors);
-// Every major version (8, 7, 5, ...) from both lists, as ints, deduplicated, newest first
-$majors = array_unique(array_map('intval', array_merge($active_majors, array_keys($OLDRELEASES))));
-rsort($majors);
-
-foreach ($majors as $major) {
-    // $RELEASES holds the newest release of each active branch, which is not
-    // repeated in $OLDRELEASES, so it goes first to keep newest-first order.
-    $a = array_filter(
-        ($RELEASES[$major] ?? []) + ($OLDRELEASES[$major] ?? []),
-        static fn (string $ver): bool => $view === 'all'
-            || ($view === 'supported') === is_supported_release($ver),
-        ARRAY_FILTER_USE_KEY,
-    );
-
-    if ($a === []) {
-        continue;
-    }
-
-    echo '<a id="v' . $major . '"></a>';
-    if (!in_array($major, $active_majors, false)) {
-        echo "\n<br>\n";
-        echo "<p>Support for PHP $major has been <b style=\"color: red;\">discontinued</b> ";
-        echo "since <b>" . current($a)['date'] . '</b>. ';
-        echo "Please consider upgrading to $latest.</p>\n";
-    }
-
-    foreach ($a as $ver => $release) {
-        mk_rel(
-            $major,
-            $ver,
-            $release["date"],
-            $release["announcement"] ?? false,
-            $release["source"] ?? [],
-            $release["windows"] ?? [],
-            // Only current releases (from $RELEASES) lack this, and they aren't in the museum
-            $release["museum"] ?? false,
-        );
-    }
-}
-
-site_footer(['sidebar' =>
-'<div class="panel">
+$SIDEBAR_DATA = '<div class="panel">
   <a class="headline" href="/supported-versions.php">Supported Versions</a>
   <div class="body">
     Check the <a href="/supported-versions.php">supported versions</a> page for
@@ -230,7 +139,103 @@ site_footer(['sidebar' =>
     </ul>
   </div>
 </div>
-', ]);
+';
+
+site_header($titles[$view], [
+    'current' => 'downloads',
+    'css' => '/styles/releases.css',
+    'cache_control' => 60 * 60, // 60 minutes
+    'sidebar' => $SIDEBAR_DATA,
+]);
+
+$viewLinks = [
+    'all' => ['label' => 'All releases', 'href' => '/releases/'],
+    'supported' => ['label' => 'Supported branches', 'href' => '/releases/?view=supported'],
+    'unsupported' => ['label' => 'Unsupported historical branches', 'href' => '/releases/?view=unsupported'],
+];
+
+echo '<nav class="release-views" aria-label="Release views">';
+foreach ($viewLinks as $key => $viewLink) {
+    $isActive = $key === $view;
+    printf(
+        '<a class="release-view%s" href="%s"%s>%s</a>',
+        $isActive ? ' is-active' : '',
+        $viewLink['href'],
+        $isActive ? ' aria-current="page"' : '',
+        $viewLink['label'],
+    );
+}
+echo "</nav>\n";
+
+if ($view === 'supported') {
+    echo "<p>
+ These are all releases from PHP branches that are still
+ <a href=\"/supported-versions.php\">actively supported</a>. You can find
+ the current release of each branch on <a href=\"/downloads.php\">our
+ downloads page</a>.
+</p>\n";
+} elseif ($view === 'unsupported') {
+    echo "<p>
+ We have collected all the official information and code available for
+ past PHP releases. You can find more details on the current release
+ on <a href=\"/downloads.php\">our downloads page</a>. Please note that
+ <em>these releases are listed for archival purposes only, and
+ they are no longer supported</em>.
+</p>\n";
+} else {
+    echo "<p>
+ We have collected all the official information and code available for
+ PHP releases, both current and historical. You can find more details on
+ the current release on <a href=\"/downloads.php\">our downloads page</a>.
+ Please note that <em>releases from branches that have reached
+ <a href=\"/eol.php\">end of life</a> are listed for archival purposes
+ only, and they are no longer supported</em>.
+</p>\n";
+}
+
+$active_majors = array_keys($RELEASES);
+$latest = max($active_majors);
+// Every major version (8, 7, 5, ...) from both lists, as ints, deduplicated, newest first
+$majors = array_unique(array_map('intval', array_merge($active_majors, array_keys($OLDRELEASES))));
+rsort($majors);
+
+foreach ($majors as $major) {
+    // $RELEASES holds the newest release of each active branch, which is not
+    // repeated in $OLDRELEASES, so it goes first to keep newest-first order.
+    $a = array_filter(
+        ($RELEASES[$major] ?? []) + ($OLDRELEASES[$major] ?? []),
+        static fn (string $ver): bool => $view === 'all'
+            || ($view === 'supported') === is_supported_release($ver),
+        ARRAY_FILTER_USE_KEY,
+    );
+
+    if ($a === []) {
+        continue;
+    }
+
+    echo '<a id="v' . $major . '"></a>';
+    if (!in_array($major, $active_majors, false)) {
+        echo "\n<br>\n";
+        echo "<p>Support for PHP $major has been <b style=\"color: red;\">discontinued</b> ";
+        echo "since <b>" . current($a)['date'] . '</b>. ';
+        echo "Please consider upgrading to $latest.</p>\n";
+    }
+
+    foreach ($a as $ver => $release) {
+        mk_rel(
+            $major,
+            $ver,
+            $release["date"],
+            $release["announcement"] ?? false,
+            $release["source"] ?? [],
+            $release["windows"] ?? [],
+            // Only current releases (from $RELEASES) lack this, and they aren't in the museum
+            $release["museum"] ?? false,
+        );
+    }
+}
+
+site_footer();
 
 function recentEOLBranchesHTML(): string {
     $eol = [];

@@ -15,8 +15,6 @@ site_header(
 );
 ?>
 
-<h1>Documentation</h1>
-
 <p>
  The PHP Manual is available online in a selection of languages.
  Please pick a language from the list below.

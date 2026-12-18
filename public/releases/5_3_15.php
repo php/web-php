@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_3_15.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.3.15 Release Announcement");
 ?>
-
-<h1>PHP 5.3.15 Release Announcement</h1>
-
 <p>The PHP development team would like to announce the immediate
 availability of PHP 5.3.15. Over 30 bugs were fixed, including a security
 related overflow issue in the stream implementation. All users of PHP

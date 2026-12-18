@@ -4,9 +4,6 @@ require_once __DIR__ . '/../include/prepend.inc';
 site_header("ElePHPant", ["current" => "footer"]);
 ?>
 
-<a id="copyright"></a>
-<h1>ElePHPant</h1>
-
 <p>
  The ElePHPant (/ˈɛl.əfˈpænt/) is the adorable mascot of the PHP project.
  It was designed by <a href="https://www.vincentpontier.com/elephpant/">Vincent Pontier</a>.
@@ -33,6 +30,4 @@ site_header("ElePHPant", ["current" => "footer"]);
 
 <?php
 // Print the common footer.
-site_footer([
-    'elephpants' => true,
-]);
+site_footer();

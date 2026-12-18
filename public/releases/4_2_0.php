@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/4_2_0.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 4.2.0 Release Announcement");
 ?>
-
-<h1>PHP 4.2.0 Release Announcement</h1>
-
 <p>
  After an orderly QA process, PHP 4.2.0 is <a href="/downloads.php">out</a>!<br>
  [ <a href="/releases/4_2_0_fr.php">Version Fran&ccedil;aise</a> ]

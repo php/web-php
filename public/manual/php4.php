@@ -4,8 +4,6 @@ require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP Version 4 Documentation');
 ?>
 
-<h1>Documentation for PHP 4</h1>
-
 <h2>Introduction</h2>
 <p>
  The PHP 4 documentation was removed from the PHP Manual in August 2014,

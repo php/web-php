@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/4_3_4.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("Annonce de publication de PHP 4.3.4", ["lang" => "fr"]);
 ?>
-
-<h1>Annonce de publication de PHP 4.3.4</h1>
-
 <p>[ <a href="/releases/4_3_4.php">English version</a> ]</p>
 
 <p>

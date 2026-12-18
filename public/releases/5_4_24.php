@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_4_24.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.4.24 Release Announcement");
 ?>
-
-<h1>PHP 5.4.24 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP
 5.4.24. About 14 bugs were fixed.
 All PHP 5.4 users are encouraged to upgrade to this version.

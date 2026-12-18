@@ -2,10 +2,13 @@
 $_SERVER['BASE_PAGE'] = 'archive/2006.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 news_archive_sidebar();
-site_header("News Archive - 2006", ["cache" => true]);
+site_header("News Archive - 2006", [
+    "cache" => true,
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+    "sidebar_label" => "Archives by year",
+]);
 ?>
-
-<h1>News Archive - 2006</h1>
 
 <p>
  Here are the most important news items we have published in 2006 on PHP.net.
@@ -13,7 +16,7 @@ site_header("News Archive - 2006", ["cache" => true]);
 
 <hr>
 <?php news_image("http://www.prophp.com.br/phpconference.php", "phpconfbrasil.jpg", "PHP Brasil 2007"); ?>
-<h1>PHP Conference Brazil</h1>
+<h2>PHP Conference Brazil</h2>
 <p>
  <span class="newsdate">[27-Nov-2006]</span>
  The PHP Conference Brasil is the first Brazilian conference related exclusively
@@ -30,7 +33,7 @@ site_header("News Archive - 2006", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 5.2.0 Released</h1>
+<h2>PHP 5.2.0 Released</h2>
 <p>
  <span class="newsdate">[02-Nov-2006]</span>
  The PHP development team is proud to announce the immediate release of PHP
@@ -55,7 +58,7 @@ site_header("News Archive - 2006", ["cache" => true]);
 
 <?php news_image("http://www.afup.org/forumphp/", "afup2006.jpg", "AFUP Paris 2006"); ?>
 
-<h1>Forum PHP in Paris, France, November 9 &amp; 10th, 2006</h1>
+<h2>Forum PHP in Paris, France, November 9 &amp; 10th, 2006</h2>
 <p>
 <span class="newsdate">[04-Oct-2006]</span>
 The <a href="http://afup.org/">French AFUP association</a> is proud to announce
@@ -70,7 +73,7 @@ advanced techniques (in French).
 
 <?php news_image("http://phpconference.com/", "intconf2006fall.png", "International PHP Conference 2006"); ?>
 
-<h1>International PHP Conference 2006</h1>
+<h2>International PHP Conference 2006</h2>
 <p>
  <span class="newsdate">[10-Sep-2006]</span>
  Software &amp; Support media is pleased to announce the
@@ -93,7 +96,7 @@ advanced techniques (in French).
 
 <hr>
 
-<h1>PHP 5.1.6 Released</h1>
+<h2>PHP 5.1.6 Released</h2>
 <p>
  <span class="newsdate">[24-Aug-2006]</span>
  The PHP development team would like to announce the immediate availability of
@@ -104,7 +107,7 @@ advanced techniques (in French).
 <hr>
 
 <?php news_image("http://www.amazon.com/exec/obidos/ASIN/0596528124/wwwphpnet", "mre3cover_sm.jpg", "Mastering Regular Expressions, 3rd edition"); ?>
-<h1>Mastering Regular Expressions - now with PHP coverage</h1>
+<h2>Mastering Regular Expressions - now with PHP coverage</h2>
 <p>
  <span class="newsdate">[24-Aug-2006]</span>
  The third edition of
@@ -115,7 +118,7 @@ advanced techniques (in French).
 
 <hr>
 
-<h1>PHP 4.4.4 and PHP 5.1.5 Released</h1>
+<h2>PHP 4.4.4 and PHP 5.1.5 Released</h2>
 <p>
  <span class="newsdate">[17-Aug-2006]</span>
  The PHP development team would like to announce the immediate availability of
@@ -146,7 +149,7 @@ available in the ChangeLogs (<a href="/ChangeLog-4.php#4.4.4">PHP 4</a>,
 
 <hr>
 
-<h1>PHP 4.4.3 Released</h1>
+<h2>PHP 4.4.3 Released</h2>
 <p>
  <span class="newsdate">[03-Aug-2006]</span>
  The PHP development team is proud to announce the release of <a
@@ -173,7 +176,7 @@ is available in the <a href="/ChangeLog-4.php#4.4.3">PHP 4 ChangeLog</a>.
 <hr>
 
 <?php news_image("http://www.phparch.com/works/", "phpworks.png", "php|works / db|works 2006"); ?>
-<h1>php/db|works 2006 Schedule Now Online</h1>
+<h2>php/db|works 2006 Schedule Now Online</h2>
 <p>
  <span class="newsdate">[29-June-2006]</span>
  The upcoming premier PHP conference, <a href="http://www.phparch.com/works">php|works/db|works</a>,
@@ -191,7 +194,7 @@ is available in the <a href="/ChangeLog-4.php#4.4.3">PHP 4 ChangeLog</a>.
 
 <?php news_image("http://code.google.com/soc/php/about.html", "google_soc_2006_128x53.gif", "Google Summer of Code 2006"); ?>
 
-<h1>Welcome Summer of Code 2006 Students</h1>
+<h2>Welcome Summer of Code 2006 Students</h2>
 <p>
  <span class="newsdate">[26-May-2006]</span>
 PHP is very pleased to announce that seven students have been chosen for the
@@ -209,7 +212,7 @@ The students, their projects and their assigned mentors can be viewed
 
 <?php news_image("http://www.nyphpcon.com/", "NYPHPCon06.gif", "NYPHPCon 2006"); ?>
 
-<h1>NYPHPCon 2006 Program Announced</h1>
+<h2>NYPHPCon 2006 Program Announced</h2>
 <p>
  <span class="newsdate">[16-May-2006]</span>
  We are pleased to announce the speaker, tutorial and keynote program for
@@ -235,7 +238,7 @@ including business and technical professionals from around the world.
 
 <hr>
 
-<h1>PHP 5.1.4 Released</h1>
+<h2>PHP 5.1.4 Released</h2>
 <p>
  <span class="newsdate">[04-May-2006]</span>
  A critical bug with $_POST array handling as well as the FastCGI sapi have been discovered in PHP 5.1.3. A new PHP release <a href="/downloads.php">5.1.4</a> is now
@@ -250,7 +253,7 @@ and the full list of changes is available in the <a href="/ChangeLog-5.php#5.1.4
 
 <hr>
 
-<h1>PHP 5.1.3 Released</h1>
+<h2>PHP 5.1.3 Released</h2>
 <p>
  <span class="newsdate">[01-May-2006]</span>
  The PHP development team is proud to announce the release of <a href="/downloads.php">PHP 5.1.3</a>.
@@ -280,7 +283,7 @@ and the full list of changes is available in the <a href="/ChangeLog-5.php#5.1.3
 
 <hr>
 
-<h1>Summer of Code</h1>
+<h2>Summer of Code</h2>
 <p>
  <span class="newsdate">[01-May-2006]</span>
  Proposals are now being accepted for
@@ -299,7 +302,7 @@ and the full list of changes is available in the <a href="/ChangeLog-5.php#5.1.3
 </p>
 
 <hr>
-<h1>PHP Vikinger</h1>
+<h2>PHP Vikinger</h2>
 <p>
  <span class="newsdate">[24-Apr-2006]</span>
  The <a href="http://phpvikinger.org/">PHP Vikinger</a> is a community-driven
@@ -322,7 +325,7 @@ and the full list of changes is available in the <a href="/ChangeLog-5.php#5.1.3
 
 <hr>
 <?php news_image("http://www.phparch.com/tek/", "php_tek_2006.gif", "php|tek 2006"); ?>
-<h1>php|tek 2006</h1>
+<h2>php|tek 2006</h2>
 <p>
  <span class="newsdate">[02-Mar-2006]</span>
  The <a href="http://www.phparch.com/tek/">php|tek 2006 conference</a> will take place
@@ -337,7 +340,7 @@ and the full list of changes is available in the <a href="/ChangeLog-5.php#5.1.3
 <hr>
 <?php news_image("http://conf.phpquebec.com/en/conf2006/", "conference_php_quebec.gif", "PHP Quebec 2006"); ?>
 
-<h1>PHP Quebec 2006</h1>
+<h2>PHP Quebec 2006</h2>
 <p>
  <span class="newsdate">[26-Feb-2006]</span>
 The <a href="http://www.phpquebec.com/">PHP Quebec team</a> is pleased to
@@ -366,7 +369,7 @@ href="http://conf.phpquebec.com/en/conf2006/">exciting conference</a>.
 <hr>
 <?php news_image("http://www.nyphpcon.com/", "NYPHPCon06.gif", "NYPHPCon 2006"); ?>
 
-<h1>NYPHPCon 2006</h1>
+<h2>NYPHPCon 2006</h2>
 <p>
  <span class="newsdate">[02-Feb-2006]</span>
 The <a href="http://www.nyphpcon.com">New York PHP Conference &amp; Expo
@@ -390,7 +393,7 @@ discount is available until March 1st</a>.
 
 <?php news_image("http://wtconferences.com/", "webtech2006.png", "WebTech 2006"); ?>
 
-<h1>Third Bulgarian PHP Conference</h1>
+<h2>Third Bulgarian PHP Conference</h2>
 <p>
  <span class="newsdate">[19-Jan-2006]</span>
  The third <a href="http://wtconferences.com/">Web Technology conference
@@ -412,7 +415,7 @@ discount is available until March 1st</a>.
 <hr>
 <?php news_image("http://www.phpconference.co.uk/", "ukphp2006.png", "UK PHP Conference 2006"); ?>
 
-<h1>UK PHP Conference 2006</h1>
+<h2>UK PHP Conference 2006</h2>
 <p>
  <span class="newsdate">[17-Jan-2006]</span>
  The first <a href="http://www.phpconference.co.uk/">UK PHP Conference</a>
@@ -424,7 +427,7 @@ discount is available until March 1st</a>.
 </p>
 
 <hr>
-<h1>PHP 4.4.2 Released</h1>
+<h2>PHP 4.4.2 Released</h2>
 <p>
  <span class="newsdate">[13-Jan-2006]</span>
  The PHP development team is proud to announce the release of <a href="/downloads.php">PHP 4.4.2</a>.
@@ -445,7 +448,7 @@ and the full list of changes is available in the <a href="/ChangeLog-4.php#4.4.2
 </p>
 
 <hr>
-<h1>PHP 5.1.2 Released</h1>
+<h2>PHP 5.1.2 Released</h2>
 <p>
  <span class="newsdate">[12-Jan-2006]</span>
  The PHP development team is proud to announce the release of <a href="/downloads.php">PHP 5.1.2</a>.
@@ -466,4 +469,4 @@ Further details about this release can be found in the <a href="/release_5_1_2.p
 and the full list of changes is available in the <a href="/ChangeLog-5.php#5.1.2">PHP 5 ChangeLog</a>.
 </p>
 
-<?php site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();
