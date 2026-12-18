@@ -32,9 +32,23 @@ final class NewsPermalinkTest extends Framework\TestCase
         $response = self::get(NewsHandler::permalink($entry));
 
         self::assertStringContainsString(
-            '<link rel="shorturl" href="https://www.php.net/news/' . NewsHandler::idOf($entry) . '">',
+            '<link rel="shorturl" href="https://www.php.net/news/' . NewsHandler::permalinkIdOf($entry) . '">',
             $response['body'],
         );
+    }
+
+    /**
+     * Entries up to late 2021 have an "id" prefix on their id, which the permalink drops.
+     */
+    public function testPermalinkServesEntryWithOldStyleId(): void
+    {
+        $entry = (new NewsHandler())->getById('2020-01-17-1');
+        self::assertNotNull($entry);
+
+        $response = self::get(NewsHandler::permalink($entry));
+
+        self::assertSame(200, $response['status']);
+        self::assertStringContainsString($entry['title'], $response['body']);
     }
 
     #[Framework\Attributes\DataProvider('provideNonCanonicalSuffix')]
@@ -42,7 +56,7 @@ final class NewsPermalinkTest extends Framework\TestCase
     {
         $entry = (new NewsHandler())->getPregeneratedNews()[0];
 
-        $response = self::get('/news/' . NewsHandler::idOf($entry) . $suffix);
+        $response = self::get('/news/' . NewsHandler::permalinkIdOf($entry) . $suffix);
 
         self::assertSame(301, $response['status']);
         self::assertStringEndsWith(NewsHandler::permalink($entry), $response['location']);
