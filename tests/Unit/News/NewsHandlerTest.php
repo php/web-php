@@ -88,6 +88,21 @@ final class NewsHandlerTest extends TestCase
         yield 'curly apostrophe' => ['ConFoo: THE conference you don’t want to miss!', 'confoo-the-conference-you-don-t-want-to-miss'];
     }
 
+    #[DataProvider('provideSummary')]
+    public function testSummary(string $content, string $expected): void
+    {
+        self::assertSame($expected, NewsHandler::summary(['content' => $content]));
+    }
+
+    /** @return iterable<string, array{0: string, 1: string}> */
+    public static function provideSummary(): iterable
+    {
+        yield 'entities' => ['<p>PHP&#8217;s team &amp; friends</p>', 'PHP’s team & friends'];
+        yield 'adjacent elements' => ['<p>First.</p><p>Second.</p>', 'First. Second.'];
+        yield 'whitespace' => ["<div>\n  <p>Spread\n  out</p>\n</div>", 'Spread out'];
+        yield 'long' => ['<p>' . str_repeat('a', 250) . '</p>', str_repeat('a', 199) . '…'];
+    }
+
     public function testIsSecurity(): void
     {
         self::assertTrue(NewsHandler::isSecurity(['category' => [

@@ -12,8 +12,10 @@ use function array_values;
 use function html_entity_decode;
 use function in_array;
 use function is_array;
+use function mb_strimwidth;
 use function parse_url;
 use function preg_replace;
+use function str_replace;
 use function strip_tags;
 use function transliterator_transliterate;
 use function trim;
@@ -126,6 +128,23 @@ final class NewsHandler
         $title = (string) transliterator_transliterate('Any-Latin; Latin-ASCII; Lower()', $title);
 
         return trim((string) preg_replace('/[^a-z0-9]+/', '-', $title), '-');
+    }
+
+    /**
+     * The entry's content truncated to at most 200 characters of plain text.
+     * Un-escaped, entities decoded.
+     *
+     * @param array<array-key, mixed> $entry
+     */
+    public static function summary(array $entry): string
+    {
+        // Add a space before each tag to ensure adjacent words are kept apart
+        // after we strip the tags
+        $text = strip_tags(str_replace('<', ' <', $entry['content']));
+        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = trim((string) preg_replace('/\s+/u', ' ', $text));
+
+        return mb_strimwidth($text, 0, 200, '…', 'UTF-8');
     }
 
     /** @return list<array> */
