@@ -35,6 +35,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Label each table cell with its column's heading, for the stacked layout
+    // tables get on mobile. (The last header row has one heading per column,
+    // spans aside; empty cells are marked so the layout can drop them.)
+    content.querySelectorAll('table.doctable').forEach((table) => {
+        const headerRow = table.querySelector('thead tr:last-child');
+        if (!headerRow) {
+            return;
+        }
+        const headings = [...headerRow.cells].flatMap((th) => Array(th.colSpan).fill(th.textContent.trim()));
+        table.querySelectorAll('tbody tr').forEach((row) => {
+            let column = 0;
+            [...row.cells].forEach((cell) => {
+                if (headings[column]) {
+                    cell.dataset.label = headings[column];
+                }
+                if (!cell.textContent.trim() && !cell.querySelector('img, svg')) {
+                    cell.classList.add('empty');
+                }
+                column += cell.colSpan;
+            });
+        });
+    });
+
     scrollSidebarToCurrent();
     initUserNotes();
     initShortcuts(content);

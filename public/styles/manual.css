@@ -292,6 +292,87 @@
     overflow-wrap: anywhere;
 }
 
+/* Drop docs tables to stacked rows instead of horizontal columns on mobile */
+@media (max-width: 40rem) {
+    .docs .content table.doctable,
+    .docs .content table.doctable :where(tbody, tr, td) {
+        display: block;
+    }
+
+    .docs .content table.doctable thead {
+        display: none;
+    }
+
+    /* The card moves to the body, so the caption stays above it. */
+    .docs .content table.doctable {
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .docs .content table.doctable caption {
+        display: block;
+    }
+
+    .docs .content table.doctable tbody {
+        border: 1px solid var(--line);
+        border-radius: .75rem;
+        background: var(--surface);
+        overflow: hidden;
+    }
+
+    /* Each cell has the full width now, so even the first column's names may
+       break rather than spill out of the card. */
+    .docs .content table.doctable td {
+        border-bottom: 0;
+        padding-block: .375rem;
+        overflow-wrap: anywhere;
+    }
+
+    .docs .content table.doctable tr > td:first-child {
+        padding-top: .75rem;
+    }
+
+    .docs .content table.doctable tr > td:last-child {
+        padding-bottom: .75rem;
+    }
+
+    .docs .content table.doctable tbody tr:not(:last-child) {
+        border-bottom: 1px solid var(--line);
+    }
+
+    /* Stripe the whole row, not each cell, so stacked cells can't show a
+       hairline seam between them at fractional widths. */
+    .docs .content table.doctable tbody tr:nth-child(even) {
+        background: var(--soft);
+    }
+
+    .docs .content table.doctable tbody tr:nth-child(even) > * {
+        background: none;
+    }
+
+    /* Each value gets its column's heading in a narrow column to its left
+       (hanging, as cells hold loose text and links a grid would split up)... */
+    .docs .content table.doctable td[data-label] {
+        padding-left: 7.5rem;
+    }
+
+    .docs .content table.doctable td[data-label]::before {
+        content: attr(data-label);
+        float: left;
+        width: 6rem;
+        margin-left: -6.5rem;
+        color: var(--muted);
+        font-size: .8125rem;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+
+    .docs .content table.doctable td.empty {
+        display: none;
+    }
+}
+
 /* --- Parameters and inline code --------------------------------------------- */
 
 /* Inline code, as big as the old manual's. (Kept below the synopses' and the
