@@ -60,8 +60,6 @@ if (isset($opts['r'])) {
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP $version Release Announcement', ['cache' => true, 'cache_control' => 30 * 60]);
 ?>
-<h1>PHP $version Release Announcement</h1>
-
 $template
 <?php site_footer();
 ");

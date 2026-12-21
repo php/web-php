@@ -77,7 +77,7 @@ $SIDEBAR_DATA = '
 <p class="panel"><a href="https://downloads.php.net/~windows/releases/archives/">Windows Archives</a></p>
 ';
 
-site_header("Downloads",
+site_header("Downloads &amp; Installation Instructions",
     [
         'link' => [
             [
@@ -88,9 +88,9 @@ site_header("Downloads",
             ],
         ],
         "current" => "downloads",
+        "sidebar" => $SIDEBAR_DATA,
         "css" => [
             "prism.css",
-            "code-syntax.css",
         ],
         "js_files" => [
             "js/ext/prism.js",
@@ -114,8 +114,6 @@ $versions = [
 ];
 
 ?>
-<h1>Downloads &amp; Installation Instructions</h1>
-
     <form class="instructions-form" id="instructions-form">
     <div class="instructions-row">
         I work with
@@ -282,4 +280,4 @@ to verify the tags:
     </script>
 
 <?php
-site_footer(['sidebar' => $SIDEBAR_DATA]);
+site_footer();

@@ -30,19 +30,22 @@ $SITE_UPDATE = date("D M d H:i:s Y T", filectime(__FILE__));
 
 $SIDEBAR_DATA = '
 <div class="panel">
-  Test Releases
+  <div class="headline">Test Releases</div>
   <div class="body">
-    The downloads on this page are not meant to be run in production. They are
-    for testing only.
+    <p>
+      The downloads on this page are not meant to be run in production. They
+      are for testing only.
+    </p>
+    <p>
+      If you find a problem when running your library or application with these
+      builds, please file a report on
+      <a href="https://github.com/php/php-src/issues/">GitHub Issues</a>.
+    </p>
   </div>
+</div>
 
-  <div class="body">
-    If you find a problem when running your library or application with these
-    builds, please file a report on
-    <a href="https://github.com/php/php-src/issues/">GitHub Issues</a>.
-  </div>
-  <br/>
-  QA Releases API
+<div class="panel">
+  <div class="headline">QA Releases API</div>
   <div class="body">
     <p>
       The QA API is based on the query string.
@@ -67,11 +70,11 @@ $SIDEBAR_DATA = '
 
 site_header("Pre-Release Builds", [
     'current' => 'downloads',
+    'sidebar' => $SIDEBAR_DATA,
     'cache_control' => 5 * 60, // 5 minutes
 ]);
 
 ?>
-<h1>Pre-Release Builds</h1>
 <p>
 This page contains links to the Pre-release builds that the release
 managers create before each actual release. These builds are meant for the
@@ -313,4 +316,4 @@ if ($winQaMessage !== '') {
 ?>
 
 <?php
-site_footer(['sidebar' => $SIDEBAR_DATA]);
+site_footer();

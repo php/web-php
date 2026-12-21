@@ -63,6 +63,8 @@ site_header(
     'Community',
     [
         'current' => 'help',
+        'sidebar' => $SIDEBAR_DATA,
+        'sidebar_type' => 'nav',
         'cache_control' => 15 * 60, // 15 minutes
     ],
 );
@@ -123,4 +125,4 @@ site_header(
  </li>
 </ul>
 
-<?php site_footer(['sidebar' => $SIDEBAR_DATA]); ?>
+<?php site_footer(); ?>

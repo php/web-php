@@ -109,6 +109,7 @@ include __DIR__ . '/ip-to-country.inc';
 
 // Common layout functions
 include __DIR__ . '/layout.inc';
+include __DIR__ . '/content-layout.inc';
 
 // This file is generated on rsync.php.net and propagated
 // from there. It just defines $LAST_UPDATED, which is the

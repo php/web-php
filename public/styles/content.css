@@ -1,0 +1,1072 @@
+/*
+ * The standard page layout (see include/content-layout.inc):
+ * a title band, a body column and an optional sidebar.
+ *
+ * Every page uses it unless it passes ['layout' => 'custom'] to site_header().
+ */
+
+/* --- Tokens ------------------------------------------------------------- */
+
+/*
+ * Content pages are for reading, so text keeps the strength the old site had
+ * (#333 on #f2f2f2, about 11:1), and secondary text stays at least as strong
+ * as its grays (about 8:1): the paper design changes hues, not intensity.
+ * (Unlayered, so these win over base.css's tokens in both themes.)
+ */
+:root {
+    --body: color-mix(in srgb, var(--ink) 93%, var(--paper));
+    --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
+    --security: #b42318;
+    --link: #336699;
+    --link-hover: var(--accent-fg);
+}
+
+:root.dark {
+    --security: #f97066;
+    --link: #8fb4f5;
+}
+
+/*
+ * Code keeps its strength too: near-black text, and highlighting in the
+ * saturated hues the old site's code had (Prism's), each at least 5:1.
+ */
+:root {
+    --code-text: var(--ink);
+    --hl-comment: #5d6b7a;
+    --hl-function: #c0315a;
+    --hl-keyword: #0b6aa2;
+    --hl-string: #4a7a10;
+    --hl-variable: #a85a00;
+    --hl-operator: #865a2b;
+    --hl-number: #a1245e;
+}
+
+:root.dark {
+    --hl-comment: #a7b1bd;
+    --hl-function: #ff8ca6;
+    --hl-keyword: #7cc3f0;
+    --hl-string: #a9d97a;
+    --hl-variable: #ffb35e;
+    --hl-operator: #dcb88f;
+    --hl-number: #f28fc2;
+}
+
+/* --- Shell: title band and two-column layout ----------------------------- */
+
+/* Vertical "drafting" guidelines. */
+.content-page {
+    position: relative;
+    isolation: isolate;
+}
+
+.content-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* At the page's edges, wherever --page-width puts them (e.g. the manual's). */
+    --edge: calc(var(--page-width) / 2);
+    background-image: linear-gradient(to right, transparent calc(50% - var(--edge)), var(--line) calc(50% - var(--edge)), var(--line) calc(50% - var(--edge) + 1px), transparent calc(50% - var(--edge) + 1px), transparent calc(50% + var(--edge) - 1px), var(--line) calc(50% + var(--edge) - 1px), var(--line) calc(50% + var(--edge)), transparent calc(50% + var(--edge)));
+}
+
+.page-header {
+    position: relative;
+    padding-block: 3rem 2.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.page-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to right, transparent 42%, #000 85%);
+}
+
+.page-title {
+    max-width: 36ch;
+    font-size: 2.25rem;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+.page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 3rem 4rem;
+    padding-block: 2.5rem 4rem;
+}
+
+/* On smaller devices, a sidebar follows the body, unless it's navigation. */
+.page-layout > .page-sidebar:not(.page-sidebar-nav) {
+    order: 1;
+}
+
+/* On larger devices, it sits beside the body. */
+@media (min-width: 64rem) {
+    .page-layout:has(> .page-sidebar) {
+        grid-template-columns: minmax(0, 1fr) 16.25rem;
+    }
+
+    .page-layout > .content {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .page-layout > .page-sidebar {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* Navigation stays in reach as you scroll; other sidebars scroll with the page. */
+    .page-layout > .page-sidebar-nav {
+        position: sticky;
+        top: calc(var(--sticky-header, 0px) + 2rem);
+    }
+}
+
+@media (min-width: 40rem) {
+    .page-header {
+        padding-block: 4.5rem 3.5rem;
+    }
+
+    .page-title {
+        font-size: 3rem;
+    }
+
+    .page-layout {
+        padding-block: 3.5rem 6rem;
+    }
+}
+
+/* A long navigation list scrolls inside its panel, beside the body (and the
+   sidebar as a whole does too, if several panels still don't fit). */
+@media (min-width: 64rem) {
+    .page-layout > .page-sidebar-nav {
+        max-height: calc(100vh - var(--sticky-header, 0px) - 4rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        /* Tint the sidebar scroll to match the surrounding style */
+        scrollbar-color: color-mix(in oklab, var(--muted) 45%, var(--paper)) transparent;
+    }
+
+    .page-sidebar.page-sidebar-nav .panel {
+        padding-right: .75rem;
+    }
+
+    .page-sidebar-nav .panel > .body {
+        max-height: calc(100vh - var(--sticky-header, 0px) - 10rem);
+        padding-right: .75rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    /* Set long lists of links tighter (no need for touch-sized targets here). */
+    .page-sidebar.page-sidebar-nav .body li {
+        padding-block: .125rem;
+    }
+}
+
+/* Without a title (e.g. the manual, whose pages start with their own), the
+   band is just the breadcrumbs. */
+.page-header.page-header--compact {
+    padding-block: 1.25rem;
+}
+
+/* On larger devices, it stays at the top, along with the sidebar beside the
+   body. */
+@media (min-width: 64rem) {
+    :root:has(.page-header--compact) {
+        --sticky-header: 3.8125rem;
+        scroll-padding-top: calc(var(--sticky-header) + 1rem);
+    }
+
+    .page-header.page-header--compact {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--paper);
+    }
+}
+
+.page-header__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 2rem;
+    margin-bottom: 1rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    color: var(--muted);
+}
+
+.page-header--compact .page-header__bar {
+    margin-bottom: 0;
+}
+
+/* Hide breadcrumbs and pager on smaller devices */
+@media (width < 40rem) {
+    .page-header__bar,
+    .page-header.page-header--compact {
+        display: none;
+    }
+}
+
+.breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.breadcrumbs li + li::before {
+    content: "/";
+    margin-right: .5rem;
+    color: var(--draft);
+}
+
+.page-pager {
+    display: flex;
+    gap: 1.5rem;
+    margin-left: auto;
+}
+
+.breadcrumbs a,
+.page-pager a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.page-pager a {
+    color: var(--ink);
+}
+
+.breadcrumbs a:hover,
+.page-pager a:hover {
+    color: var(--accent-fg);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* --- Body: plain HTML ------------------------------------------------------ */
+
+.content {
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.75rem;
+    color: var(--body);
+}
+
+.content :where(h1,h2,h3,h4,h5,h6) {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 500;
+    text-wrap: balance;
+}
+
+.content :where(h1) {
+    margin-top: 3.5rem;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    letter-spacing: -.025em;
+}
+
+.content :where(h2) {
+    margin-top: 3.5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    letter-spacing: -.025em;
+}
+
+.content :where(h3) {
+    margin-top: 2.5rem;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    letter-spacing: -.015em;
+}
+
+.content :where(h4) {
+    margin-top: 2rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+}
+
+.content :where(h5,h6) {
+    margin-top: 2rem;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 400;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.content :where(p,ul,ol,dl,pre,table,blockquote,figure,form,.content-box,.warn,.tip) {
+    margin: 1rem 0 0;
+}
+
+.content :where(h1,h2,h3,h4,h5,h6) + * {
+    margin-top: .75rem;
+}
+
+.content > :first-child,
+.content :where(div,li,dd,blockquote,td,th,form) > :first-child {
+    margin-top: 0;
+}
+
+.content :where(h1,h2,h3,h4,h5,h6,p,ul,ol,dl,blockquote) {
+    max-width: 44rem;
+}
+
+
+.content a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.content a:hover {
+    color: var(--link-hover);
+}
+
+.content :where(strong,b,dt) {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+
+.content :where(ul,ol) {
+    padding-left: 1.375rem;
+}
+
+.content ul {
+    list-style: disc;
+}
+
+.content ol {
+    list-style: decimal;
+}
+
+.content li {
+    padding-left: .25rem;
+}
+
+.content li + li {
+    margin-top: .5rem;
+}
+
+.content li > :where(ul,ol) {
+    margin-top: .5rem;
+}
+
+.content li > p {
+    margin: 0;
+}
+
+.content li > p + p {
+    margin-top: .5rem;
+}
+
+.content ul > li::marker {
+    color: var(--draft);
+}
+
+.content ol > li::marker {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: .875em;
+}
+
+.content dd {
+    margin: 0;
+}
+
+.content dd + dt {
+    margin-top: 1rem;
+}
+
+
+.content :where(code,kbd,samp,pre) {
+    font-family: var(--font-mono);
+    font-size: .875em;
+    /* The site's grayscale smoothing thins monospace text on macOS, which
+       washes out code and its colors. */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+}
+
+.content :not(pre) > code {
+    padding: .125rem .375rem;
+    border: 1px solid var(--line);
+    border-radius: .375rem;
+    background: var(--soft);
+    color: var(--code-text);
+}
+
+.content kbd {
+    padding: .125rem .375rem;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: .375rem;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.content pre {
+    padding: .75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--editor-canvas);
+    color: var(--code-text);
+    font-family: var(--font-mono);
+    font-size: .875rem;
+    line-height: 1.5rem;
+    white-space: pre;
+    tab-size: 4;
+    overflow-x: auto;
+}
+
+.content pre code {
+    font-size: inherit;
+}
+
+/* Prism (/styles/prism.css, where a page loads it): the same block, with
+   Prism's own hues (see --hl-*), line numbers and a quiet copy toolbar. */
+.content pre[class*="language-"],
+.content code[class*="language-"] {
+    font-family: var(--font-mono);
+    font-size: .875rem;
+    line-height: 1.5rem;
+    color: var(--code-text);
+    text-shadow: none;
+    background: none;
+}
+
+.content pre[class*="language-"] {
+    margin: 0;
+    padding: .75rem 1rem;
+    background: var(--editor-canvas);
+}
+
+/* Give code blocks more room on larger devices. */
+@media (min-width: 40rem) {
+    .content pre,
+    .content pre[class*="language-"] {
+        padding: 1rem 1.25rem;
+    }
+}
+
+.content pre[class*="language-"].line-numbers {
+    padding-left: 3.5rem;
+}
+
+.content .line-numbers .line-numbers-rows {
+    left: -3.5rem;
+    width: 2.75rem;
+    border-right: 0;
+    letter-spacing: 0;
+}
+
+.content .line-numbers-rows > span::before {
+    padding-right: 0;
+    color: var(--code-gutter);
+}
+
+.content .token {
+    color: inherit;
+    background: none;
+}
+
+.content .token:where(.comment, .prolog, .doctype, .cdata) {
+    color: var(--hl-comment);
+}
+
+.content .token:where(.function, .class-name) {
+    color: var(--hl-function);
+}
+
+.content .token:where(.keyword, .atrule, .attr-value) {
+    color: var(--hl-keyword);
+}
+
+.content .token:where(.string, .char, .attr-name, .builtin, .selector, .inserted) {
+    color: var(--hl-string);
+}
+
+.content .token:where(.variable, .parameter, .important, .regex) {
+    color: var(--hl-variable);
+}
+
+.content .token:where(.operator, .entity, .url) {
+    color: var(--hl-operator);
+}
+
+.content .token:where(.number, .boolean, .constant, .property, .symbol, .tag, .deleted) {
+    color: var(--hl-number);
+}
+
+.content div.code-toolbar {
+    position: relative;
+    margin-top: 1rem;
+}
+
+.content div.code-toolbar > .toolbar {
+    top: .5rem;
+    right: .5rem;
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    opacity: 1;
+}
+
+.content div.code-toolbar > .toolbar > .toolbar-item > :where(a, button, span) {
+    min-height: 2rem;
+    padding: .25rem .625rem;
+    border-radius: .375rem;
+    background: none;
+    box-shadow: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 400;
+}
+
+.content div.code-toolbar > .toolbar > .toolbar-item > button:hover {
+    background: color-mix(in srgb, var(--accent-fg) 10%, transparent);
+    color: var(--ink);
+}
+
+.content blockquote,
+.content .tip {
+    padding: 1rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
+    border-radius: .75rem;
+    background: color-mix(in srgb, var(--tint) 60%, transparent);
+}
+
+.content .warn {
+    padding: 1rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--security) 25%, transparent);
+    border-radius: .75rem;
+    background: color-mix(in srgb, var(--security) 8%, transparent);
+    color: var(--ink);
+}
+
+.content hr {
+    height: 0;
+    margin: 3.5rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+.content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: .75rem;
+}
+
+
+.content table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: .875rem;
+    line-height: 1.5rem;
+}
+
+.content th {
+    padding: .625rem 1rem .625rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+    color: var(--ink);
+    font-weight: 500;
+    text-align: left;
+    vertical-align: bottom;
+}
+
+.content td {
+    padding: .75rem 1rem .75rem 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+
+/* --- Body: form controls -------------------------------------------------- */
+
+.content :where(select,input[type="text"],input[type="email"],input[type="search"],input[type="url"],input[type="number"],textarea) {
+    min-height: 2.75rem;
+    padding: .5rem .875rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background-color: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: .9375rem;
+    line-height: 1.5rem;
+}
+
+.content select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 2.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 1.125rem) 50%, calc(100% - .8125rem) 50%;
+    background-size: .3125rem .3125rem;
+    background-repeat: no-repeat;
+}
+
+.content select:hover {
+    background-color: var(--tint);
+}
+
+.content :where(input[type="checkbox"],input[type="radio"]) {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    accent-color: var(--accent-fg);
+    vertical-align: -.1875rem;
+}
+
+.content :where(button,.button,input[type="submit"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: .625rem 1.25rem;
+    border: 0;
+    border-radius: 1.25rem;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.content :where(button,.button,input[type="submit"]):hover {
+    background: var(--accent-hover);
+}
+
+.content a.button,
+.content a.button:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+
+.dark .content :where(button, .button, input[type="submit"]),
+.dark .content a.button {
+    color: var(--paper);
+}
+
+/* --- Sidebar: the classic .panel / .headline / .body markup --------------- */
+
+.page-sidebar {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    font-size: .875rem;
+    line-height: 1.5rem;
+    color: var(--muted);
+}
+
+.page-sidebar .panel {
+    /* Keep full height, so a long navigation sidebar scrolls instead. */
+    flex-shrink: 0;
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.page-sidebar .headline,
+.page-sidebar .panel > a:first-child:not(.headline) {
+    display: block;
+    color: var(--ink);
+    font-size: .9375rem;
+    line-height: 1.5rem;
+    font-weight: 500;
+}
+
+.page-sidebar .headline {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    padding-bottom: .375rem;
+    border-bottom: 1px dotted var(--muted);
+}
+
+.page-sidebar .body {
+    margin-top: .75rem;
+}
+
+.page-sidebar :where(ul,ol) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.page-sidebar .body a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Lists in a panel (e.g. a table of contents) keep their bullets. */
+.page-sidebar .body :where(ul, ol) {
+    padding-left: 1.125rem;
+    list-style: disc;
+}
+
+.page-sidebar .body li::marker {
+    color: var(--draft);
+}
+
+/* The spacing is on the item, not the link, so a link in a sentence (e.g. "Add
+   ?json to the url") stays in it, and the bullet stays on a wrapped one's first line. */
+.page-sidebar .body li {
+    padding: .5rem 0;
+}
+
+.page-sidebar .body li a {
+    color: var(--muted);
+    text-decoration: none;
+    /* Wrap a long unbroken name rather than spill out of the panel. */
+    overflow-wrap: anywhere;
+}
+
+.page-sidebar a:hover,
+.page-sidebar .body li a:hover {
+    color: var(--accent-fg);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.page-sidebar p.panel {
+    padding: 0;
+}
+
+.page-sidebar p.panel > a:first-child {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .625rem 1.5rem;
+}
+
+.page-sidebar p.panel > a:first-child:hover {
+    background: var(--tint);
+    text-decoration: none;
+}
+
+/* Join back-to-back runs of link-only panels as one list */
+.page-sidebar p.panel + p.panel {
+    margin-top: -.75rem;
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.page-sidebar p.panel:has(+ p.panel) {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.page-sidebar p.panel + p.panel > a:first-child {
+    border-top: 1px solid var(--line);
+}
+
+.page-sidebar .body li a:is([aria-current], .active) {
+    color: var(--accent-fg);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.page-sidebar .body li:has(> a:is([aria-current], .active))::marker {
+    color: var(--accent);
+}
+
+.page-sidebar .page-sidebar-subhead {
+    margin: 1rem 0 .25rem;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+/* --- Navigation sidebar: collapsible above the body on smaller devices ---- */
+
+.page-sidebar-body {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.page-sidebar-toggle > summary {
+    display: none;
+}
+
+@media (width < 64rem) {
+    .page-sidebar-toggle {
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--surface);
+        overflow: hidden;
+    }
+
+    .page-sidebar-toggle > summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 2.75rem;
+        padding: .625rem 1.5rem;
+        color: var(--ink);
+        font-size: .9375rem;
+        line-height: 1.5rem;
+        font-weight: 500;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .page-sidebar-toggle > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .page-sidebar-toggle > summary::after {
+        content: "";
+        width: .5rem;
+        height: .5rem;
+        margin-top: -.25rem;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg);
+        transition: transform .15s;
+    }
+
+    .page-sidebar-toggle[open] > summary::after {
+        margin-top: .25rem;
+        transform: rotate(-135deg);
+    }
+
+    .page-sidebar-toggle > summary:hover {
+        background: var(--tint);
+    }
+
+    .page-sidebar-toggle[open] > summary {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .page-sidebar-toggle .page-sidebar-body {
+        padding: .5rem 1.5rem 1rem;
+    }
+
+    /* The toggle is the panel here, so flatten the panels inside it. */
+    .page-sidebar-toggle .panel {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .page-sidebar-toggle .panel > .headline {
+        display: none;
+    }
+
+    .page-sidebar-toggle .panel > .headline + .body {
+        margin-top: 0;
+    }
+}
+
+/* --- Downloads and release list ------------ */
+
+.content .instructions-form {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.content .instructions-row {
+    font-size: 1.0625rem;
+    line-height: 3.25rem;
+}
+
+.content .instructions-row select {
+    margin: 0 .125rem;
+    vertical-align: middle;
+}
+
+.content .instructions-label {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    min-height: 2.75rem;
+    font-size: .9375rem;
+}
+
+.content .instructions-form .button {
+    align-self: flex-start;
+    margin-top: .5rem;
+}
+
+.content .release-state {
+    margin-right: .5rem;
+    padding: .125rem .5rem;
+    border: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
+    border-radius: 9999px;
+    background: var(--tint);
+    color: var(--accent-fg);
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    vertical-align: middle;
+}
+
+.content .releasedate,
+.content .time {
+    margin-left: .75rem;
+    font-family: var(--font-mono);
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.content .sha256-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.content .sha256,
+.content .sbom {
+    display: block;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    line-height: 1.25rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.content .sha256::before {
+    content: "sha256: ";
+}
+
+.content .sbom::before {
+    content: "SBOM: ";
+}
+
+.content .sha256-copy {
+    flex-shrink: 0;
+    min-width: 4rem;
+    min-height: 1.75rem;
+    padding: .125rem .625rem;
+    border: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
+    border-radius: .5rem;
+    background: var(--surface);
+    color: var(--accent-fg);
+    font-size: .75rem;
+    line-height: 1rem;
+}
+
+.content .sha256-copy:hover {
+    background: color-mix(in srgb, var(--accent-fg) 15%, transparent);
+    color: var(--accent-strong);
+}
+
+/* --- News items (the news archive, via print_news()) ---------------------- */
+
+.content .newsItem {
+    display: flow-root;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--line);
+}
+
+.content .newsItem .title {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: .25rem;
+}
+
+.content .newsItem .newstitle {
+    margin: 0;
+}
+
+.content .newsItem .newstitle a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.content .newsItem .newstitle a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+.content .newsItem .newsdate {
+    font-family: var(--font-mono);
+    font-size: .8125rem;
+    line-height: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.content .newsentry__badge {
+    display: inline-block;
+    margin-right: .5rem;
+    padding: .125rem .5rem;
+    border: 1px solid color-mix(in srgb, var(--security) 25%, transparent);
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--security) 10%, transparent);
+    color: var(--security);
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    vertical-align: middle;
+}
+
+.content .newsImage:empty {
+    display: none;
+}
+
+.content .newsImage a {
+    display: block;
+    margin-top: 1rem;
+}
+
+.content .newsImage img {
+    max-width: min(100%, 22rem);
+}
+
+@media (min-width: 40rem) {
+    .content .newsImage a {
+        float: right;
+        margin: .25rem 0 1rem 1.5rem;
+    }
+}
+
+/* The archive's intro is followed by a rule, which the first item already draws. */
+.content hr + .newsItem {
+    margin-top: 0;
+    padding-top: 1.5rem;
+    border-top: 0;
+}
+
