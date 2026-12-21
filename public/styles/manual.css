@@ -236,7 +236,8 @@
     text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
-.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis) .parameter {
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis) .parameter,
+.docs .content .fieldsynopsis .varname {
     color: var(--synopsis-name);
 }
 
