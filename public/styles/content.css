@@ -551,7 +551,7 @@
 }
 
 .content blockquote,
-.content .tip {
+.content div.tip {
     padding: 1rem 1.25rem;
     border: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
     border-radius: .75rem;
