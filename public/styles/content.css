@@ -17,12 +17,14 @@
     --body: color-mix(in srgb, var(--ink) 93%, var(--paper));
     --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
     --security: #b42318;
+    --caution: #ca8a04;
     --link: #336699;
     --link-hover: var(--accent-fg);
 }
 
 :root.dark {
     --security: #f97066;
+    --caution: #facc15;
     --link: #8fb4f5;
 }
 

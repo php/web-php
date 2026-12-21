@@ -486,9 +486,14 @@
     background: color-mix(in srgb, var(--tint) 60%, transparent);
 }
 
-.docs .content :where(div.warning, div.caution) {
+.docs .content div.warning {
     border-color: color-mix(in srgb, var(--security) 25%, transparent);
     background: color-mix(in srgb, var(--security) 8%, transparent);
+}
+
+.docs .content div.caution {
+    border-color: color-mix(in srgb, var(--caution) 35%, transparent);
+    background: color-mix(in srgb, var(--caution) 10%, transparent);
 }
 
 .docs .content :where(div.note, div.warning, div.caution, div.tip, div.important) > strong:first-child {
