@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_1_2.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.1.2 Release Announcement");
 ?>
-
-<h1>PHP 5.1.2. Release Announcement</h1>
 <p>
 The PHP development team is proud to announce the release of <a href="/downloads.php">PHP 5.1.2</a>.
 This release combines small feature enhancements with a fair number of

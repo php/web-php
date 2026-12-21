@@ -4,8 +4,6 @@ require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP Version 5 Documentation');
 ?>
 
-<h1>Documentation for PHP 5</h1>
-
 <h2>Introduction</h2>
 <p>
  The PHP 5 documentation was removed from the PHP Manual in September 2020,

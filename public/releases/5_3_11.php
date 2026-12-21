@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_3_11.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.3.11 Release Announcement");
 ?>
-
-<h1>PHP 5.3.11 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of
 PHP 5.3.11. This release focuses on improving the stability of the
 PHP 5.3 branch with over 60 bug fixes, some of which are security related.</p>

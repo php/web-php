@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/7_0_33.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 7.0.33 Release Announcement");
 ?>
-
-<h1>PHP 7.0.33 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP
 7.0.33. Five security-related issues were fixed in this release.
 All PHP 7.0 users are encouraged to upgrade to this version.

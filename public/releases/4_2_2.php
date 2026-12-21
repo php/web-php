@@ -4,9 +4,9 @@ require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 4.2.2 Release Announcement");
 ?>
 
-<h1>
+<h2>
  PHP Security Advisory: Vulnerability in PHP versions 4.2.0 and 4.2.1
-</h1>
+</h2>
 
 <p>[ <a href="/releases/4_2_2_fr.php">Version Fran&ccedil;aise</a> ]</p>
 

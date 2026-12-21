@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_4_30.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.4.30 Release Announcement");
 ?>
-
-<h1>PHP 5.4.30 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP
 5.4.30. Over 20 bugs were fixed in this release, including the following security issues:
 CVE-2014-3981, CVE-2014-0207, CVE-2014-3478, CVE-2014-3479, CVE-2014-3480, CVE-2014-3487,

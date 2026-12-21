@@ -2,10 +2,13 @@
 $_SERVER['BASE_PAGE'] = 'archive/1998.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 news_archive_sidebar();
-site_header("News Archive - 1998", ["cache" => true]);
+site_header("News Archive - 1998", [
+    "cache" => true,
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+    "sidebar_label" => "Archives by year",
+]);
 ?>
-
-<h1>News Archive - 1998</h1>
 
 <p>
  Here are the most important news items we have published in 1998 on PHP.net.
@@ -13,7 +16,7 @@ site_header("News Archive - 1998", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 3.0.6 has been released!</h1>
+<h2>PHP 3.0.6 has been released!</h2>
 <p>
  <span class="newsdate">[24-Dec-1998]</span>
  Merry Christmas! 3.0.6 is ready to go. This is mostly a maintenance release.
@@ -25,10 +28,10 @@ site_header("News Archive - 1998", ["cache" => true]);
 
 <hr>
 
-<h1>
+<h2>
  PHP/MySQL ... Two great things that go great together<br>
  Combination wins Database of the Year Award at Web98
-</h1>
+</h2>
 <p>
  <span class="newsdate">[22-Jun-1998]</span>
  "The substance of the Web is more and more residing in databases, and there
@@ -41,7 +44,7 @@ site_header("News Archive - 1998", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 3.0 Released</h1>
+<h2>PHP 3.0 Released</h2>
 <p>
  <span class="newsdate">[06-Jun-1998]</span>
  PHP 3.0 is finally here! After 10 months of development PHP Version 3.0
@@ -64,7 +67,7 @@ site_header("News Archive - 1998", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Meaning Vote</h1>
+<h2>PHP Meaning Vote</h2>
 <p>
  <span class="newsdate">[18-Apr-1998]</span>
  <strong>PHP: Hypertext Preprocessor</strong> was chosen as the official
@@ -74,7 +77,7 @@ site_header("News Archive - 1998", ["cache" => true]);
 
 <hr>
 
-<h1>New Look</h1>
+<h2>New Look</h2>
 <p>
  <span class="newsdate">[23-Mar-1998]</span>
  The PHP site has been given a serious facelift recently.
@@ -85,10 +88,10 @@ site_header("News Archive - 1998", ["cache" => true]);
 
 <hr>
 
-<h1>Bug Database Live</h1>
+<h2>Bug Database Live</h2>
 <p>
  <span class="newsdate">[25-Jan-1998]</span>
  Report or check on bugs in the PHP 3 Bug Database.
 </p>
 
-<?php site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();

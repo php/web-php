@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_3_17.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.3.17 Release Announcement");
 ?>
-
-<h1>PHP 5.3.17 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP
 5.3.17. About 5 bugs were fixed. All users of PHP are encouraged to upgrade to
 PHP 5.4.7. Alternatively, PHP 5.3.17 is recommended for those wishing to remain
