@@ -34,6 +34,14 @@ final class CacheControlTest extends TestCase
         ));
     }
 
+    public function testSearchIndexIsCachedLongerByClient(): void
+    {
+        $response = self::get('/js/search-index.php?lang=en');
+
+        self::assertSame(200, $response['status']);
+        self::assertSame('public, max-age=86400, s-maxage=10800', $response['cacheControl']);
+    }
+
     /**
      * @return Generator<string, array{0: string}>
      */
