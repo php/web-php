@@ -518,7 +518,7 @@
 }
 
 .docs .content .phpcode span.html {
-    color: var(--code-comment);
+    color: var(--hl-comment);
 }
 
 /* "Output of the above example": the example's output. */

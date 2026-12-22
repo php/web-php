@@ -441,33 +441,33 @@ body::after {
 /* PHP's highlighter output (highlight_php() in include/layout.inc), used by the
    homepage examples and the release pages. */
 .phpcode span.comment {
-    color: var(--code-comment);
+    color: var(--hl-comment);
     font-style: italic;
 }
 
 .phpcode span.default {
-    color: var(--code-function);
+    color: var(--hl-function);
 }
 
 .phpcode span.variable {
-    color: var(--code-text);
+    color: var(--hl-variable);
 }
 
 .phpcode span.keyword {
-    color: var(--code-keyword);
+    color: var(--hl-keyword);
 }
 
 .phpcode span.string {
-    color: var(--code-string);
+    color: var(--hl-string);
 }
 
 /* The homepage's terminal: the command's program name, and the output. */
 .tok-comment {
-    color: var(--code-comment);
+    color: var(--hl-comment);
 }
 
 .tok-function {
-    color: var(--code-function);
+    color: var(--hl-function);
 }
 
 /* /js/copy.js sets data-copied for a moment after a successful copy. */

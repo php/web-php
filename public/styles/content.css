@@ -28,29 +28,10 @@
     --link: #8fb4f5;
 }
 
-/*
- * Code keeps its strength too: near-black text, and highlighting in the
- * saturated hues the old site's code had (Prism's), each at least 5:1.
- */
+/* Code keeps its strength too: near-black text (highlighting is base.css's
+   --hl-*). */
 :root {
     --code-text: var(--ink);
-    --hl-comment: #5d6b7a;
-    --hl-function: #c0315a;
-    --hl-keyword: #0b6aa2;
-    --hl-string: #4a7a10;
-    --hl-variable: #a85a00;
-    --hl-operator: #865a2b;
-    --hl-number: #a1245e;
-}
-
-:root.dark {
-    --hl-comment: #a7b1bd;
-    --hl-function: #ff8ca6;
-    --hl-keyword: #7cc3f0;
-    --hl-string: #a9d97a;
-    --hl-variable: #ffb35e;
-    --hl-operator: #dcb88f;
-    --hl-number: #f28fc2;
 }
 
 /* --- Shell: title band and two-column layout ----------------------------- */
