@@ -41,7 +41,7 @@ jobs:
           path: ./pr-number.txt
           retention-days: 1
 
-      - uses: shivammathur/setup-php@2.40.0
+      - uses: shivammathur/setup-php@2.41.0
         with:
           coverage: "none"
           extensions: "none, curl, dom, intl, json, mbstring, tokenizer, xml, xmlwriter, iconv"
