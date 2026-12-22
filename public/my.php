@@ -72,8 +72,6 @@ site_header("My PHP.net", ["current" => "community"]);
 ?>
 
 <form action="/my.php" method="post">
-<h1>My PHP.net</h1>
-
 <p>
  This page allows you to customize the PHP.net site.
 </p>

@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_3_3.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.3.3 Release Announcement");
 ?>
-
-<h1>PHP 5.3.3 Release Announcement</h1>
 <p>
 The PHP development team would like to announce the immediate
 availability of PHP 5.3.3. This release focuses on improving the

@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/7_1_0.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 7.1.0 Release Announcement");
 ?>
-
-     <h1>PHP 7.1.0 Release Announcement</h1>
-
      <p>The PHP development team announces the immediate availability of PHP 7.1.0. This release is the first point release in the 7.x series.</p>
 
      <p>PHP 7.1.0 comes with numerous improvements and new features such as</p>

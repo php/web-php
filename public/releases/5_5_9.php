@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_5_9.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.5.9 Release Announcement");
 ?>
-
-<h1>PHP 5.5.9 Release Announcement</h1>
-
 <p>The PHP Development Team announces the immediate availability of PHP 5.5.9.
 This release fixes several bugs against PHP 5.5.8.</p>
 

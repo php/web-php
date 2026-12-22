@@ -27,8 +27,6 @@ $VERSION_NOTES = [
 ];
 ?>
 
-<h1>Supported Versions</h1>
-
 <p>
 	Each release branch of PHP is fully supported for two years from its initial
 	stable release. During this period, bugs and security issues that have been

@@ -2,10 +2,13 @@
 $_SERVER['BASE_PAGE'] = 'archive/2005.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 news_archive_sidebar();
-site_header("News Archive - 2005", ["cache" => true]);
+site_header("News Archive - 2005", [
+    "cache" => true,
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+    "sidebar_label" => "Archives by year",
+]);
 ?>
-
-<h1>News Archive - 2005</h1>
 
 <p>
  Here are the most important news items we have published in 2005 on PHP.net.
@@ -13,7 +16,7 @@ site_header("News Archive - 2005", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 5.1.1 Released</h1>
+<h2>PHP 5.1.1 Released</h2>
 <p>
  <span class="newsdate">[28-Nov-2005]</span>
  The PHP Development Team would like to announce the immediate release of <a href="/downloads.php">PHP 5.1.1</a>.<br>
@@ -33,7 +36,7 @@ The complete details about all of the changes can be found in the
 
 <hr>
 
-<h1>PHP 5.1.0 Released</h1>
+<h2>PHP 5.1.0 Released</h2>
 <p>
  <span class="newsdate">[24-Nov-2005]</span>
  The PHP development team is proud to announce the release of <a href="/downloads.php#v5">PHP 5.1.0</a>.<br>
@@ -58,7 +61,7 @@ The complete details about all of the changes can be found in the
 
 <hr>
 
-<h1>PHP 4.4.1 Released</h1>
+<h2>PHP 4.4.1 Released</h2>
 <p>
  <span class="newsdate">[31-Oct-2005]</span>
  PHP 4.4.1 is now <a href="/downloads.php#v4">available for download</a>.
@@ -75,7 +78,7 @@ The complete details about all of the changes can be found in the
 
 <?php news_image("http://www.afup.org/pages/forumphp/", "afup2005.jpg", "Forum PHP"); ?>
 
-<h1>Forum PHP in Paris, November 9 &amp; 10th, 2005</h1>
+<h2>Forum PHP in Paris, November 9 &amp; 10th, 2005</h2>
 <p>
  <span class="newsdate">[05-Oct-2005]</span>
  The French <a href="http://www.afup.org/">AFUP association</a>
@@ -90,7 +93,7 @@ The complete details about all of the changes can be found in the
 <hr>
 
 <?php news_image("http://zend.kbconferences.com/", "zendphp_conf.gif", "Zend/PHP Conference &amp; Expo"); ?>
-<h1>Zend/PHP Conference &amp; Expo 2005 Program Announced</h1>
+<h2>Zend/PHP Conference &amp; Expo 2005 Program Announced</h2>
 <p>
  <span class="newsdate">[20-Sep-2005]</span>
  The final program for the Zend / PHP Conference (October 18-21, 2005 in
@@ -113,7 +116,7 @@ The complete details about all of the changes can be found in the
 
 <hr>
 
-<h1>Get Your Pocket PHP Reference and Help Hurricane Relief</h1>
+<h2>Get Your Pocket PHP Reference and Help Hurricane Relief</h2>
 <p>
  <span class="newsdate">[08-Sep-2005]</span>
  php|architect has announced the publication of
@@ -133,7 +136,7 @@ The complete details about all of the changes can be found in the
 
 <hr>
 
-<h1>PHP 5.0.5 Released</h1>
+<h2>PHP 5.0.5 Released</h2>
 <p>
  <span class="newsdate">[06-Sep-2005]</span>
  PHP 5.0.5 is now <a href="/downloads.php#v5">available for download</a>.
@@ -149,7 +152,7 @@ The complete details about all of the changes can be found in the
 <hr>
 
 <?php news_image("http://www.phpconference.com/", "intconf2005fall.gif", "International PHP Conference 2005"); ?>
-<h1>International PHP Conference 2005 - Program available</h1>
+<h2>International PHP Conference 2005 - Program available</h2>
 <p>
  <span class="newsdate">[12-Aug-2005]</span>
  The program for the <a href="http://www.phpconference.com/">International PHP
@@ -176,7 +179,7 @@ The complete details about all of the changes can be found in the
 <hr>
 
 <?php news_image("http://www.phparch.com/phpworks", "php-web-works-logo.gif", "php|works and web|works 2005"); ?>
-<h1>web|works and php|works 2005 Program Online</h1>
+<h2>web|works and php|works 2005 Program Online</h2>
 <p>
  <span class="newsdate">[16-Jul-2005]</span>
  The <a href="http://www.phparch.com/works/schedule.php">full program</a> of
@@ -194,7 +197,7 @@ The complete details about all of the changes can be found in the
 
 <hr>
 
-<h1>PHP 4.4.0 Released</h1>
+<h2>PHP 4.4.0 Released</h2>
 <p>
  <span class="newsdate">[11-Jul-2005]</span>
  The PHP Development Team would like to announce the immediate release of
@@ -217,7 +220,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <hr>
 
-<h1>PEAR XML_RPC Vulnerability and PHP 4.4.0RC2 release</h1>
+<h2>PEAR XML_RPC Vulnerability and PHP 4.4.0RC2 release</h2>
 <p>
  <span class="newsdate">[01-Jul-2005]</span>
  An easily exploitable security issue was discovered in PEAR XML_RPC &lt;=
@@ -246,7 +249,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 <hr>
 
 <?php news_image("http://zend.kbconferences.com/", "zendphp_conf.gif", "Zend/PHP Conference &amp; Expo"); ?>
-<h1>Zend/PHP Conference 2005</h1>
+<h2>Zend/PHP Conference 2005</h2>
 <p>
  <span class="newsdate">[23-Jun-2005]</span>
  The <a href="http://zend.kbconferences.com/">Zend/PHP Conference</a>
@@ -262,7 +265,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 <hr>
 
 <?php news_image("http://www.php.net", "php10thbd.jpg", "PHP 10th anniversary cake"); ?>
-<h1>10 years since PHP 1.0 was released!</h1>
+<h2>10 years since PHP 1.0 was released!</h2>
 <p>
  <span class="newsdate">[08-Jun-2005]</span>
  <a href="http://groups.google.ch/groups?selm=3r7pgp%24aa1%40ionews.io.org&amp;oe=UTF-8&amp;output=gplain">It
@@ -276,7 +279,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <hr>
 
-<h1>CfP PHP Track - (AUUG) Annual Conference</h1>
+<h2>CfP PHP Track - (AUUG) Annual Conference</h2>
 <p>
  <span class="newsdate">[20-May-2005]</span>
  For the first time the AUUG will incorporate a PHP Track as part of its
@@ -294,7 +297,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <?php news_image("http://www.phpwest.com/", "phpwest.gif", "PHP West Conferences"); ?>
 
-<h1>PHP West Security Conference in Vancouver, BC</h1>
+<h2>PHP West Security Conference in Vancouver, BC</h2>
 <p>
  <span class="newsDate">[11-May-2005]</span>
  <a href="http://www.osevents.com">Open Source Events</a> is hosting their
@@ -315,7 +318,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <?php news_image("http://conf.phpquebec.org/en/cdrom2005/", "cdrom_phpquebec_2005.gif", "PHP Québec CD ROM 2005"); ?>
 
-<h1>PHP Applications gathering</h1>
+<h2>PHP Applications gathering</h2>
 <p>
  <span class="newsdate">[20-Apr-2005]</span>
  The PHP Québec Conference team is looking for the best software developed
@@ -333,7 +336,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <hr>
 
-<h1>PHP 5.0.4 and 4.3.11 Released</h1>
+<h2>PHP 5.0.4 and 4.3.11 Released</h2>
 <p>
  <span class="newsdate">[31-Mar-2005]</span>
  The PHP Development Team would like to announce the immediate release of
@@ -351,7 +354,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <hr>
 
-<h1>International PHP Conference 2005 Spring Edition</h1>
+<h2>International PHP Conference 2005 Spring Edition</h2>
 <p>
  <span class="newsdate">[23-Mar-2005]</span>
  The <a href="http://www.phpconference.com/">International PHP
@@ -367,7 +370,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <hr>
 
-<h1>PHP Québec 2005: PHP - MySQL - Apache</h1>
+<h2>PHP Québec 2005: PHP - MySQL - Apache</h2>
 
 <p>
  <span class="newsdate">[15-Mar-2005]</span>
@@ -388,7 +391,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <hr>
 
-<h1>PHP and PEAR at FOSDEM 2005</h1>
+<h2>PHP and PEAR at FOSDEM 2005</h2>
 
 <p>
  <span class="newsdate">[23-Feb-2005]</span>
@@ -410,7 +413,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <hr>
 
-<h1>php|symphony</h1>
+<h2>php|symphony</h2>
 
 <p>
  <span class="newsdate">[10-Feb-2005]</span>
@@ -429,7 +432,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <hr>
 
-<h1>ApacheCon Europe 2005</h1>
+<h2>ApacheCon Europe 2005</h2>
 <p>
  <span class="newsdate">[08-Feb-2005]</span>
  <a href="http://www.apachecon.com/2005/EU/index.html">ApacheCon Europe</a>
@@ -440,7 +443,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <?php news_image("http://phpsec.org/", "phpsc-logo.gif", "PHPSC Logo"); ?>
 
-<h1>PHP Security Consortium</h1>
+<h2>PHP Security Consortium</h2>
 <p>
  <span class="newsdate">[31-Jan-2005]</span>
  An international group of PHP experts today announced the official launch
@@ -459,7 +462,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <hr>
 
-<h1>O'Reilly Open Source Convention 2005</h1>
+<h2>O'Reilly Open Source Convention 2005</h2>
 
 <p>
  <span class="newsdate">[27-Jan-2005]</span>
@@ -475,7 +478,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 
 <?php news_image("http://phpconf.hu/2005/", "hu_conf.gif", "PHPConf.hu"); ?>
 
-<h1>Third Hungarian PHP Conference</h1>
+<h2>Third Hungarian PHP Conference</h2>
 
 <p>
  <span class="newsdate">[17-Jan-2005]</span>
@@ -494,7 +497,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 <hr>
 
 <?php news_image("http://www.phparch.com/tropics", "php_tropics.jpg", "php|tropics"); ?>
-<h1>php|tropics</h1>
+<h2>php|tropics</h2>
 
 <p>
  <span class="newsdate">[06-Jan-2005]</span>
@@ -522,7 +525,7 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
 <hr>
 
 <?php news_image("http://www.php.net/", "php-logo.gif", "Programming Language of 2004"); ?>
-<h1>PHP awarded Programming Language of 2004</h1>
+<h2>PHP awarded Programming Language of 2004</h2>
 
 <p>
  <span class="newsdate">[05-Jan-2005]</span>
@@ -536,4 +539,4 @@ For changes in PHP 4.4.0 since PHP 4.3.11, please consult the
  Congratulations to us all!
 </p>
 
-<?php site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();

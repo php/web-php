@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/7_3_32.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 7.3.32 Release Announcement');
 ?>
-<h1>PHP 7.3.32 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP 7.3.32. This is a security release.</p>
 
 <p>All PHP 7.3 FPM users are encouraged to upgrade to this version.</p>

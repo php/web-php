@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/4_4_6.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 4.4.6 Release Announcement");
 ?>
-
-<h1>PHP 4.4.6 Release Announcement</h1>
 <p>
 The PHP development team would like to announce the immediate availability of
 PHP 4.4.6.  This release addresses a crash problem with the session extension

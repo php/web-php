@@ -1,7 +1,7 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'download-logos.php';
 require_once __DIR__ . '/../include/prepend.inc';
-site_header("Download Logos", ["current" => "downloads"]);
+site_header("Download Logos and Icons", ["current" => "downloads"]);
 
 // Print recommended star cell
 function print_star(): void
@@ -17,8 +17,6 @@ function random_bgcolor($min, $max): void
          ";\"";
 }
 ?>
-
-<h1>Download Logos and Icons</h1>
 
 <p class="warn">
  Do not just include the graphic from our servers on your page!

@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_4_13.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.4.13 Release Announcement");
 ?>
-
-<h1>PHP 5.4.13 Release Announcement</h1>
-
 <p>The PHP development team would like to announce the immediate
 availability of PHP 5.4.13. About 15 bugs were fixed, including fixes for CVE-2013-1643 and CVE-2013-1635. All
 users of PHP are encouraged to upgrade to this release.</p>

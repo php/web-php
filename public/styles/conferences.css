@@ -1,0 +1,103 @@
+/*
+ * The conferences page (/conferences/): the conferences / calls for papers
+ * switcher and the entries, laid out like the news archive's.
+ */
+
+/* Switcher between the conferences and calls for papers views */
+.conference-views {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    margin: 0 0 1.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.conference-views .conference-view {
+    padding: .5rem .25rem;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-size: .9375rem;
+    text-decoration: none;
+}
+
+.conference-views .conference-view:hover {
+    color: var(--ink);
+}
+
+.conference-views .conference-view.is-active {
+    border-bottom-color: var(--accent);
+    color: var(--ink);
+    font-weight: 500;
+}
+
+/* --- Entries -------------------------------------------------------------- */
+
+.content .newsentry {
+    display: flow-root;
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.content h2 + .newsentry {
+    margin-top: 0;
+    padding-top: 1rem;
+    border-top: 0;
+}
+
+/* The title, with its date as a small label above it. */
+.content .newsentry .newstitle {
+    margin: 0;
+}
+
+.content .newsentry .newstitle a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.content .newsentry .newstitle a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+.content .newsentry .newsdate {
+    margin: .25rem 0 0;
+    font-family: var(--font-mono);
+    font-size: .8125rem;
+    line-height: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.content .newsentry .newsimage:empty {
+    display: none;
+}
+
+.content .newsentry .newsimage a {
+    display: block;
+    margin-top: 1rem;
+}
+
+.content .newsentry .newsimage img {
+    max-width: min(100%, 14rem);
+    max-height: 10rem;
+    object-fit: contain;
+}
+
+@media (min-width: 40rem) {
+    .content .newsentry .newsimage a {
+        float: right;
+        margin: 0 0 1rem 1.5rem;
+    }
+}
+
+.content .newsentry .newscontent {
+    margin-top: 1rem;
+}
+
+/* Between upcoming and past (or open and closed): the entries already draw
+   their own rules, so this is just space. */
+.content h2.conferences-divider {
+    margin-top: 5rem;
+}

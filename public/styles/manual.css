@@ -1,0 +1,968 @@
+/*
+ * Manual pages (include/shared-manual.inc), on top of content.css: the markup
+ * PhD generates for the manual, the user notes and the page's own extras.
+ */
+
+/* --- Width ---------------------------------------------------------------- */
+
+/* Give manual wider page than the rest of the site to support wider elements
+   like tables, wider code, sypnoses */
+.docs {
+    --page-width: 1440px;
+}
+
+/* Allow parameter lists and notes to expand to hold wider tables and code. */
+.docs .content :where(dl, blockquote) {
+    max-width: none;
+}
+
+/* --- Titles --------------------------------------------------------------- */
+
+/* The page's own title, in place of the title band's. */
+.docs .content :where(h1) {
+    margin-top: 0;
+    font-size: 2rem;
+    line-height: 2.5rem;
+    letter-spacing: -.04em;
+}
+
+@media (min-width: 40rem) {
+    .docs .content :where(h1) {
+        font-size: 2.25rem;
+        line-height: 2.75rem;
+    }
+}
+
+/* Treat functions, methods, or class names as code. */
+.docs .content h1.refname {
+    font-family: var(--font-mono);
+    font-size: 1.625rem;
+    line-height: 2rem;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 40rem) {
+    .docs .content h1.refname {
+        font-size: 2rem;
+        line-height: 2.5rem;
+    }
+}
+
+.docs .content .verinfo {
+    margin-top: .75rem;
+    font-family: var(--font-mono);
+    font-size: .875rem;
+    color: var(--body);
+}
+
+.docs .content .refpurpose {
+    margin-top: .5rem;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: var(--ink);
+}
+
+.docs .content .refpurpose .refname {
+    font-family: var(--font-mono);
+    font-size: .9375em;
+    overflow-wrap: anywhere;
+}
+
+/* Deprecation warnings under the title are the first child of an unclassed
+   div, so they lose their margin; space the div instead. */
+.docs .content [id$="-refsynopsisdiv"] {
+    margin-top: 1.25rem;
+}
+
+/* Section headings ("Description", "Parameters", ...) under the page title. */
+.docs .content :where(.refsect1, .sect1, .section, .chapter) > h3.title,
+.docs .content :where(.refsect1, .sect1, .section, .chapter) > h2.title {
+    margin-top: 3rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    letter-spacing: -.025em;
+}
+
+/* ...except when it's the page's own title (e.g. language.types.void). */
+.docs .content > :first-child > h2.title:first-child {
+    margin-top: 0;
+}
+
+/* Treat the titles of sections that share their chapters page (e.g. introduction.php)
+   as section headings, not page headings, to get expected spacing */
+.docs .content > * :where(.section, .sect1) > .info > h1.title {
+    margin-top: 3rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    letter-spacing: -.025em;
+}
+
+/* A subsection's heading is its div's first child, so it loses its margin;
+   space the div instead, so it doesn't butt up against a note above it. */
+.docs .content :where(.sect2, .sect3, .sect4, .sect5, .refsect2, .refsect3) {
+    margin-top: 2rem;
+}
+
+.docs .content .genanchor {
+    margin-left: .25rem;
+    color: var(--draft);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity .15s;
+}
+
+.docs .content :hover > .genanchor,
+.docs .content .genanchor:focus-visible {
+    opacity: 1;
+}
+
+.docs .content p:empty {
+    display: none;
+}
+
+/* --- Navigation ------------------------------------------------------------- */
+
+/* Function and method names are long, so the sidebar gets wider where there's
+   room, and a name that still wraps keeps its lines together. */
+@media (min-width: 80rem) {
+    .docs .page-layout:has(> .page-sidebar) {
+        grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+}
+
+/* Where it's narrower, its panels are less padded instead. */
+@media (64rem <= width < 80rem) {
+    .docs .page-sidebar .panel {
+        padding-inline: 1rem;
+    }
+
+    .docs .page-sidebar .body :where(ul, ol) {
+        padding-left: 1rem;
+    }
+}
+
+/* Keep the same spacing for single-line items */
+@media (min-width: 64rem) {
+    .docs .page-sidebar.page-sidebar-nav .body li {
+        padding-block: .25rem;
+        line-height: 1.25rem;
+    }
+}
+
+/* Wrap previous and next names. */
+.docs .page-pager {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 1.5rem;
+    row-gap: .25rem;
+}
+
+/* --- Synopses ------------------------------------------------------------- */
+
+/* The manual's signature colors, as they've long been: green types, magenta
+   modifiers and defaults, blue names. Dark mode lightens the same hues. */
+.docs .content {
+    --synopsis-type: #693;
+    --synopsis-modifier: #936;
+    --synopsis-name: #369;
+    --synopsis-comment: #f80;
+}
+
+:root.dark .docs .content {
+    --synopsis-type: #a3d46f;
+    --synopsis-modifier: #e58ab6;
+    --synopsis-name: #8dbbea;
+    --synopsis-comment: #ffa94d;
+}
+
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis, .enumsynopsis, .funcsynopsis) {
+    margin-top: 1rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--editor-canvas);
+    color: var(--code-text);
+    font-family: var(--font-mono);
+    font-size: .9375rem;
+    line-height: 1.625rem;
+    overflow-x: auto;
+    /* As for the examples' code (see .phpcode below). */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+}
+
+/* A class synopsis holds several, one per line. */
+.docs .content .classsynopsis :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis) {
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+}
+
+.docs .content .classsynopsis :where(.classsynopsisinfo) {
+    margin: 0;
+}
+
+.docs .content .classsynopsis .classsynopsisinfo_comment {
+    color: var(--synopsis-comment);
+    font-style: italic;
+}
+
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis, .enumsynopsis) code {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    color: inherit;
+}
+
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis) .type,
+.docs .content .interfacename a {
+    color: var(--synopsis-type);
+}
+
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis) :where(.modifier, .initializer) {
+    color: var(--synopsis-modifier);
+}
+
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis) .initializer :where(strong, code, a) {
+    color: inherit;
+}
+
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis) .methodname,
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis) .methodname :where(strong, a),
+.docs .content .classsynopsis :where(.classname, .interfacename) {
+    color: var(--synopsis-name);
+    font-weight: 400;
+}
+
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis) a {
+    color: inherit;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis) .parameter,
+.docs .content .fieldsynopsis .varname {
+    color: var(--synopsis-name);
+}
+
+/* --- Tables ----------------------------------------------------------------- */
+
+/* A card, with a header tinted in the php.net blue and striped rows, as the
+   manual's tables have long had. */
+.docs .content table.doctable {
+    font-size: 1rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.docs .content table.doctable caption {
+    margin-bottom: .5rem;
+    color: var(--ink);
+    font-weight: 500;
+    text-align: left;
+}
+
+.docs .content table.doctable :where(th, td) {
+    padding: .625rem 1rem;
+}
+
+.docs .content table.doctable thead th {
+    border-bottom: 1px solid color-mix(in oklab, var(--brand) 55%, transparent);
+    background: color-mix(in oklab, var(--brand) 26%, var(--surface));
+    color: var(--ink);
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.docs .content table.doctable tbody tr:nth-child(even) > * {
+    background: var(--soft);
+}
+
+.docs .content table.doctable tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+/* Let long code wrap, so the table fits its column (or note) instead of spilling
+   out and crushing the other columns. */
+.docs .content table.doctable td code {
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.docs .content table.doctable td:not(:first-child) {
+    overflow-wrap: anywhere;
+}
+
+/* Drop docs tables to stacked rows instead of horizontal columns on mobile */
+@media (max-width: 40rem) {
+    .docs .content table.doctable,
+    .docs .content table.doctable :where(tbody, tr, td) {
+        display: block;
+    }
+
+    .docs .content table.doctable thead {
+        display: none;
+    }
+
+    /* The card moves to the body, so the caption stays above it. */
+    .docs .content table.doctable {
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .docs .content table.doctable caption {
+        display: block;
+    }
+
+    .docs .content table.doctable tbody {
+        border: 1px solid var(--line);
+        border-radius: .75rem;
+        background: var(--surface);
+        overflow: hidden;
+    }
+
+    /* Each cell has the full width now, so even the first column's names may
+       break rather than spill out of the card. */
+    .docs .content table.doctable td {
+        border-bottom: 0;
+        padding-block: .375rem;
+        overflow-wrap: anywhere;
+    }
+
+    .docs .content table.doctable tr > td:first-child {
+        padding-top: .75rem;
+    }
+
+    .docs .content table.doctable tr > td:last-child {
+        padding-bottom: .75rem;
+    }
+
+    .docs .content table.doctable tbody tr:not(:last-child) {
+        border-bottom: 1px solid var(--line);
+    }
+
+    /* Stripe the whole row, not each cell, so stacked cells can't show a
+       hairline seam between them at fractional widths. */
+    .docs .content table.doctable tbody tr:nth-child(even) {
+        background: var(--soft);
+    }
+
+    .docs .content table.doctable tbody tr:nth-child(even) > * {
+        background: none;
+    }
+
+    /* Each value gets its column's heading in a narrow column to its left
+       (hanging, as cells hold loose text and links a grid would split up)... */
+    .docs .content table.doctable td[data-label] {
+        padding-left: 7.5rem;
+    }
+
+    .docs .content table.doctable td[data-label]::before {
+        content: attr(data-label);
+        float: left;
+        width: 6rem;
+        margin-left: -6.5rem;
+        color: var(--muted);
+        font-size: .8125rem;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+
+    .docs .content table.doctable td.empty {
+        display: none;
+    }
+}
+
+/* --- Parameters and inline code --------------------------------------------- */
+
+/* Inline code, as big as the old manual's. (Kept below the synopses' and the
+   examples' own code rules.) */
+.docs .content :where(:not(pre) > code) {
+    font-size: .9375em;
+}
+
+/* Parameter names stand out in the manual's blue (as names do in synopses). */
+.docs .content code.parameter {
+    font-style: normal;
+    font-weight: 600;
+    border-color: color-mix(in srgb, var(--synopsis-name) 22%, transparent);
+    background: color-mix(in srgb, var(--synopsis-name) 8%, var(--surface));
+    color: var(--synopsis-name);
+}
+
+/* In a synopsis, they're part of the signature instead. */
+.docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis) code.parameter {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 400;
+}
+
+.docs .content .parameter--linked {
+    cursor: pointer;
+}
+
+.docs .content .parameter--linked:hover {
+    color: var(--accent-fg);
+}
+
+.docs .content :where(.parameters, .options) dt {
+    margin-top: 1.25rem;
+}
+
+.docs .content :where(.parameters, .options) dt:first-child {
+    margin-top: 0;
+}
+
+.docs .content :where(.parameters, .options) dd {
+    margin: .25rem 0 0 1.5rem;
+}
+
+.docs .content dd > :where(p, .simpara, .para) + :where(p, .simpara, .para) {
+    margin-top: .5rem;
+}
+
+/* --- Examples --------------------------------------------------------------- */
+
+.docs .content .example,
+.docs .content .informalexample {
+    margin-top: 1.5rem;
+}
+
+.docs .content .example > p:first-child {
+    color: var(--ink);
+}
+
+.docs .content .example-contents {
+    margin-top: .75rem;
+}
+
+.docs .content .example-contents > .phpcode {
+    padding: .75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--editor-canvas);
+    font-family: var(--font-mono);
+    font-size: .875rem;
+    line-height: 1.5rem;
+    overflow-x: auto;
+}
+
+/* Give code boxes more room on larger devices. */
+@media (min-width: 40rem) {
+    .docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis, .enumsynopsis, .funcsynopsis),
+    .docs .content .example-contents > .phpcode {
+        padding: 1rem 1.25rem;
+    }
+}
+
+/* The box is the .phpcode around it. */
+.docs .content .phpcode pre {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+}
+
+.docs .content .example-contents pre {
+    margin: 0;
+    font-size: inherit;
+}
+
+.docs .content .phpcode code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--code-text) !important;
+    font-size: inherit;
+}
+
+/* The site's grayscale smoothing thins text on macOS, which washes out
+   highlight_string()'s colors; keep the browser's default smoothing here. */
+.docs .content .phpcode {
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+}
+
+/*
+ * highlight_string() colors its output inline, in four groups: names
+ * (variables, functions, constants), keywords and punctuation, strings, and
+ * comments. Light mode keeps those colors as they are (the manual's look for
+ * decades); dark mode lightens the same hues, so they stay readable.
+ */
+:root.dark .docs .content .phpcode span[style*="#0000BB" i] {
+    color: #8fa2ff !important;
+}
+
+:root.dark .docs .content .phpcode span[style*="#007700" i] {
+    color: #6fd08c !important;
+}
+
+:root.dark .docs .content .phpcode span[style*="#DD0000" i] {
+    color: #ff8578 !important;
+}
+
+:root.dark .docs .content .phpcode span[style*="#FF8000" i] {
+    color: #ffa94d !important;
+}
+
+.docs .content .phpcode span.html {
+    color: var(--hl-comment);
+}
+
+/* "Output of the above example": the example's output. */
+.docs .content .example-contents.screen,
+.docs .content .screen.example-contents {
+    margin-top: .5rem;
+}
+
+.docs .content .screen pre,
+.docs .content pre.screen {
+    background: var(--surface);
+    color: var(--ink);
+}
+
+/* The "Run code" button interactive examples get (js/interactive-examples.js). */
+.docs .content .example-contents > button {
+    margin-top: .75rem;
+    min-height: 2rem;
+    padding: .25rem .875rem;
+    font-size: .8125rem;
+    /* Quiet, like .button--soft: every example on a page gets one. */
+    border: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
+    background: var(--surface);
+    color: var(--accent-fg);
+    box-shadow: none;
+}
+
+.docs .content .example-contents > button:hover {
+    background: color-mix(in srgb, var(--accent-fg) 15%, transparent);
+    color: var(--accent-strong);
+}
+
+/* On the dark navy, a neutral glass button instead (as .button--soft). */
+.dark .docs .content .example-contents > button {
+    border-color: rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 8%);
+    color: var(--ink);
+}
+
+.dark .docs .content .example-contents > button:hover {
+    background: rgb(255 255 255 / 14%);
+    color: #fff;
+}
+
+.docs .content .phpcode code[contenteditable] {
+    outline: none;
+}
+
+/* --- Admonitions ------------------------------------------------------------ */
+
+.docs .content :where(div.note, div.warning, div.caution, div.tip, div.important) {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--accent-fg) 20%, transparent);
+    border-radius: .75rem;
+    background: color-mix(in srgb, var(--tint) 60%, transparent);
+}
+
+.docs .content div.warning {
+    border-color: color-mix(in srgb, var(--security) 25%, transparent);
+    background: color-mix(in srgb, var(--security) 8%, transparent);
+}
+
+.docs .content div.caution {
+    border-color: color-mix(in srgb, var(--caution) 35%, transparent);
+    background: color-mix(in srgb, var(--caution) 10%, transparent);
+}
+
+.docs .content :where(div.note, div.warning, div.caution, div.tip, div.important) > strong:first-child {
+    display: block;
+    margin-bottom: .25rem;
+    font-size: .875rem;
+}
+
+.docs .content :where(div.note, div.warning, div.caution, div.tip, div.important) > :where(p, .simpara, .para) {
+    margin-top: .5rem;
+}
+
+.docs .content :where(div.note, div.warning, div.caution, div.tip, div.important) > strong:first-child + :where(p, .simpara, .para) {
+    margin-top: 0;
+}
+
+/* Notes are a blockquote instead, with their title ("Note:") in a paragraph of
+   its own. Space it like the others'. */
+.docs .content blockquote.note > p:first-child:has(> strong.note) {
+    margin-bottom: .25rem;
+    font-size: .875rem;
+}
+
+.docs .content blockquote.note > p:first-child:has(> strong.note) + * {
+    margin-top: 0;
+}
+
+/* --- Tables of contents (book and chapter pages) ---------------------------- */
+
+.docs .content ul.chunklist {
+    padding-left: 1.375rem;
+}
+
+.docs .content ul.chunklist ul.chunklist {
+    margin-top: .5rem;
+}
+
+/* --- Improve this page ------------------------------------------------------ */
+
+.docs .content .contribute {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: .875rem;
+    line-height: 1.5rem;
+    color: var(--body);
+}
+
+.docs .content .contribute .title {
+    margin: 0 0 .25rem;
+    font-size: 1rem;
+}
+
+/* --- User notes ------------------------------------------------------------- */
+
+#usernotes {
+    margin-top: 7rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+}
+
+#usernotes .head .title {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+}
+
+/* Collapsed by default: the heading is the toggle, with a chevron after it. */
+.usernotes-toggle > summary {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    list-style: none;
+    cursor: pointer;
+}
+
+.usernotes-toggle > summary::-webkit-details-marker {
+    display: none;
+}
+
+.usernotes-toggle > summary::after {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    margin-top: -.25rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform .15s;
+}
+
+.usernotes-toggle[open] > summary::after {
+    margin-top: .25rem;
+    transform: rotate(-135deg);
+}
+
+.usernotes-toggle > summary:hover .title {
+    color: var(--ink);
+}
+
+#usernotes .count {
+    margin-left: .5rem;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+#usernotes .note {
+    display: flow-root;
+    margin-top: 1rem;
+    padding: .875rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: none;
+    font-size: .9375rem;
+    line-height: 1.625rem;
+}
+
+#usernotes .note .text {
+    opacity: var(--note-opacity, 1);
+    transition: opacity .15s;
+}
+
+#usernotes .note:hover .text {
+    opacity: 1;
+}
+
+#usernotes .note > .name {
+    color: var(--body);
+    text-decoration: none;
+}
+
+#usernotes .note .user {
+    font-weight: 500;
+}
+
+#usernotes .note .user em {
+    font-style: normal;
+}
+
+#usernotes .note .date {
+    display: inline;
+    margin-left: .5rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+#usernotes .note .date strong {
+    color: inherit;
+    font-weight: 400;
+}
+
+#usernotes .note .text {
+    margin-top: .75rem;
+}
+
+#usernotes .note .phpcode {
+    padding: .625rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--editor-canvas);
+    font-family: var(--font-mono);
+    font-size: .8125rem;
+    line-height: 1.5rem;
+    overflow-x: auto;
+}
+
+/* Shrink usernote horizontal padding on smaller devices. */
+@media (min-width: 40rem) {
+    #usernotes .note {
+        padding: 1rem 1.25rem;
+    }
+
+    #usernotes .note .phpcode {
+        padding: .75rem 1rem;
+    }
+}
+
+#usernotes .note .phpcode code {
+    filter: saturate(.35);
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    white-space: pre-wrap;
+}
+
+#usernotes .votes {
+    float: right;
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    margin-left: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+#usernotes .votes a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    color: transparent;
+    font-size: 0;
+    text-decoration: none;
+}
+
+#usernotes .votes a::before {
+    content: "";
+    width: .4375rem;
+    height: .4375rem;
+    margin-top: .1875rem;
+    border-top: 1.5px solid var(--muted);
+    border-left: 1.5px solid var(--muted);
+    transform: rotate(45deg);
+}
+
+#usernotes .votes a.usernotes-voted::before {
+    margin-top: -.1875rem;
+    transform: rotate(-135deg);
+}
+
+#usernotes .votes a:hover {
+    background: var(--tint);
+}
+
+#usernotes .votes a:hover::before {
+    border-color: var(--accent-fg);
+}
+
+#usernotes .votes .tally {
+    min-width: 1.75rem;
+    color: var(--muted);
+    font-weight: 500;
+    text-align: center;
+}
+
+#usernotes .votes.is-voting {
+    opacity: .5;
+    pointer-events: none;
+}
+
+#usernotes .votes.is-voted a,
+#usernotes .votes.is-failed a {
+    visibility: hidden;
+}
+
+#usernotes .votes.is-failed .tally {
+    color: var(--security);
+}
+
+#usernotes .foot {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+/* --- Keyboard shortcut dialogs (js/manual.js) -------------------------------- */
+
+.manual-dialog {
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: min(36rem, calc(100vh - 4rem));
+    margin: 4rem auto auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 24px 48px -12px rgb(0 0 0 / 25%);
+}
+
+.manual-dialog::backdrop {
+    background: rgb(0 0 0 / 40%);
+}
+
+.manual-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.manual-dialog__title {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 500;
+}
+
+.manual-dialog__close {
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: .5rem;
+    background: none;
+    color: var(--muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.manual-dialog__close:hover {
+    background: var(--tint);
+    color: var(--ink);
+}
+
+.manual-dialog__body {
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.manual-dialog kbd {
+    display: inline-block;
+    min-width: 1.5rem;
+    padding: .125rem .375rem;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: .375rem;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    line-height: 1rem;
+    text-align: center;
+}
+
+.shortcuts-dialog__list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .75rem 1.5rem;
+    margin: 0;
+    font-size: .875rem;
+}
+
+.shortcuts-dialog__list dt,
+.shortcuts-dialog__list dd {
+    margin: 0;
+}
+
+.page-search__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .5rem .875rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+
+.page-search__input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.page-search__results {
+    max-height: 24rem;
+    margin: .75rem 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    font-size: .875rem;
+}
+
+.page-search__results a {
+    display: block;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.page-search__results a:hover,
+.page-search__results li:first-child a {
+    background: var(--tint);
+}

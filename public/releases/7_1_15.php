@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/7_1_15.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 7.1.15 Release Announcement");
 ?>
-
-    <h1>PHP 7.1.15 Release Announcement</h1>
-
   <p>The PHP development team announces the immediate availability of PHP
   7.1.15. This is a security fix release, containing one security fix and many bug fixes.
 

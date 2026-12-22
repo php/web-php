@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/8_4_10.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 8.4.10 Release Announcement');
 ?>
-<h1>PHP 8.4.10 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP 8.4.10. This is a security release.</p>
 
 <p>Version 8.4.9 was skipped because it was tagged without including security patches.</p>

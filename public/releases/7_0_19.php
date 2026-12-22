@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/7_0_19.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 7.0.19 Release Announcement");
 ?>
-
-     <h1>PHP 7.0.19 Release Announcement</h1>
-
      <p>The PHP development team announces the immediate availability of PHP
      7.0.19. Several bugs have been fixed.
 

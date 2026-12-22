@@ -2,10 +2,13 @@
 $_SERVER['BASE_PAGE'] = 'archive/2000.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 news_archive_sidebar();
-site_header("News Archive - 2000", ["cache" => true]);
+site_header("News Archive - 2000", [
+    "cache" => true,
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+    "sidebar_label" => "Archives by year",
+]);
 ?>
-
-<h1>News Archive - 2000</h1>
 
 <p>
  Here are the most important news items we have published in 2000 on PHP.net.
@@ -13,7 +16,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.0.4 Released</h1>
+<h2>PHP 4.0.4 Released</h2>
 <p>
  <span class="newsdate">[19-Dec-2000]</span>
  This release includes improvements for a large number of defects
@@ -24,7 +27,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 3.0.18 released</h1>
+<h2>PHP 3.0.18 released</h2>
 <p>
  <span class="newsdate">[21-Oct-2000]</span>
  PHP 3.0.18 was released. This is a bug-fix release, including fixes for file
@@ -34,7 +37,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>Patch Level 1 available for PHP 4.0.3</h1>
+<h2>Patch Level 1 available for PHP 4.0.3</h2>
 <p>
  <span class="newsdate">[15-Oct-2000]</span>
  Due to two problems discovered in PHP 4.0.3, <a href="/downloads.php">PHP 4.0.3pl1
@@ -45,7 +48,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.0.3 Released</h1>
+<h2>PHP 4.0.3 Released</h2>
 <p>
  <span class="newsdate">[11-Oct-2000]</span>
  <a href="/downloads.php">Version 4.0.3</a> includes several security-oriented
@@ -56,7 +59,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>Manual Search Tip</h1>
+<h2>Manual Search Tip</h2>
 <p>
  <span class="newsdate">[06-Oct-2000]</span>
  You can now go directly to PHP manual pages with a URL such as
@@ -65,7 +68,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.0.2 Released!</h1>
+<h2>PHP 4.0.2 Released!</h2>
 <p>
  <span class="newsdate">[29-Aug-2000]</span>
  The new version features new functions, many bug fixes, and increased
@@ -75,7 +78,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.0.1 Patch Level 2 available</h1>
+<h2>PHP 4.0.1 Patch Level 2 available</h2>
 <p>
  <span class="newsdate">[30-June-2000]</span>
  <a href="/downloads.php">PHP 4.0.1pl2</a> addresses two bugs that were
@@ -85,7 +88,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.0.1 Released!</h1>
+<h2>PHP 4.0.1 Released!</h2>
 <p>
  <span class="newsdate">[28-June-2000]</span>
  The first maintenance release for PHP 4.0 is out. The new release features
@@ -97,7 +100,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.0.0 Released!</h1>
+<h2>PHP 4.0.0 Released!</h2>
 <p>
  <span class="newsdate">[22-May-2000]</span>
  It's here, it's ready, and it has the long awaited 'Release' tag. The successor of
@@ -108,7 +111,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 3.0.16 released</h1>
+<h2>PHP 3.0.16 released</h2>
 <p>
  <span class="newsdate">[05-Apr-2000]</span>
  PHP 3.0.16 was released. This is mostly a bug fix release which adds support for
@@ -119,7 +122,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>Zend Optimizer released!</h1>
+<h2>Zend Optimizer released!</h2>
 <p>
  <span class="newsdate">[08-Mar-2000]</span>
  <a href="http://www.zend.com">Zend Technologies</a> has announced the
@@ -130,7 +133,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Talks at ApacheCon</h1>
+<h2>PHP Talks at ApacheCon</h2>
 <p>
  <span class="newsdate">[24-Feb-2000]</span>
  Nathan Wallace, Craig Kohtz and Tobias Ratschiller are all giving
@@ -143,7 +146,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Developers' Meeting</h1>
+<h2>PHP Developers' Meeting</h2>
 <p>
  <span class="newsdate">[17-Jan-2000]</span>
  On January 20th, 2000 the primary developers of PHP are meeting for a
@@ -155,7 +158,7 @@ site_header("News Archive - 2000", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 3.0.13 has been released</h1>
+<h2>PHP 3.0.13 has been released</h2>
 <p>
  <span class="newsdate">[01-Jan-2000]</span>
  The long-awaited release of PHP 3.0 contains numerous bug fixes and a
@@ -165,4 +168,4 @@ site_header("News Archive - 2000", ["cache" => true]);
  ChangeLog provides a complete list of changes.
 </p>
 
-<?php site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();

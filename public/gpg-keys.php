@@ -6,8 +6,6 @@ require_once __DIR__ . '/../include/gpg-keys.inc';
 site_header('GPG Keys');
 ?>
 
-<h1>GPG Keys</h1>
-
 <p>
   Starting in April 2012, PHP release tags have been signed in Git by the
   release managers for each branch. The following GnuPG keys can be used to

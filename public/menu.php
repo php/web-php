@@ -14,8 +14,6 @@ site_header("Menu", ["noindex"]);
 
 ?>
 
-<h1>Menu</h1>
-
 <p>Use the links below to browse the PHP.net website.</p>
 
 <ul class="menu">
