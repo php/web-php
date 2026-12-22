@@ -89,6 +89,15 @@
     margin-top: 0;
 }
 
+/* Treat the titles of sections that share their chapters page (e.g. introduction.php)
+   as section headings, not page headings, to get expected spacing */
+.docs .content > * :where(.section, .sect1) > .info > h1.title {
+    margin-top: 3rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    letter-spacing: -.025em;
+}
+
 /* A subsection's heading is its div's first child, so it loses its margin;
    space the div instead, so it doesn't butt up against a note above it. */
 .docs .content :where(.sect2, .sect3, .sect4, .sect5, .refsect2, .refsect3) {
