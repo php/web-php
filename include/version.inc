@@ -15,7 +15,7 @@
  *     ),
  * );
  */
-$RELEASES = (function () {
+$RELEASES = (function (): array {
     $data = [];
 
     /* PHP 8.6 Release */
@@ -107,8 +107,12 @@ $RELEASES = (function () {
     return $ret;
 })();
 
-// Get latest release version and info.
-function release_get_latest() {
+/**
+ * Get latest release version and info.
+ *
+ * @return array{string, array<string, mixed>|null}
+ */
+function release_get_latest(): array {
     global $RELEASES;
 
     $version = '0.0.0';
@@ -125,7 +129,7 @@ function release_get_latest() {
     return [$version, $current];
 }
 
-function show_source_releases()
+function show_source_releases(): void
 {
     global $RELEASES;
 

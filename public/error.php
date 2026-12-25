@@ -170,7 +170,6 @@ if (preg_match("!^get/([^/]+)/from/([^/]+)(/mirror)?$!", $URI, $dlinfo)) {
     // Check if that mirror really exists if not, bail out
     if (!isset($MIRRORS[$mr])) {
         error_nomirror($mr);
-        exit;
     }
 
     // Start the download process

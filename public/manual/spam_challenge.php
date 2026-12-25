@@ -4,19 +4,19 @@
 
 const NUMS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 
-function plus($a, $b) {
+function plus(int $a, int $b): int {
     return $a + $b;
 }
 
-function gen_plus($a) {
+function gen_plus(int $a): int {
     return mt_rand(0, 9 - $a);
 }
 
-function minus($a, $b) {
+function minus(int $a, int $b): int {
     return $a - $b;
 }
 
-function gen_minus($a) {
+function gen_minus(int $a): int {
     return mt_rand(0, $a);
 }
 
@@ -36,8 +36,12 @@ const CHALLENGES = [
     ['plus',  'print_infix', 'gen_plus'],
 ];
 
-// generate a challenge
-function gen_challenge() {
+/**
+ * generate a challenge
+ *
+ * @return array{string, string, string, string}
+ */
+function gen_challenge(): array {
     $c = CHALLENGES[mt_rand(0, count(CHALLENGES) - 1)];
 
     $a = mt_rand(0, 9);
@@ -49,7 +53,7 @@ function gen_challenge() {
 }
 
 // test an answer for validity
-function test_answer($name, $an, $bn, $answer) {
+function test_answer($name, $an, $bn, $answer): bool {
     foreach (CHALLENGES as $x) {
         if ($x[0] === $name) {
             $c = $x;

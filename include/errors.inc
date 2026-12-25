@@ -9,7 +9,7 @@ use phpweb\I18n\Languages;
 use phpweb\ProjectGlobals;
 
 // A 'good looking' 404 error message page
-function error_404(): void
+function error_404(): never
 {
     global $MYSITE;
     status_header(404);
@@ -22,7 +22,7 @@ function error_404(): void
 }
 
 // A 'good looking' 404 error message page for manual pages
-function error_404_manual(): void
+function error_404_manual(): never
 {
     global $MYSITE;
     status_header(404);
@@ -38,7 +38,7 @@ function error_404_manual(): void
 }
 
 // An error message page for manual pages from inactive languages
-function error_inactive_manual_page($lang_name, $en_page): void
+function error_inactive_manual_page($lang_name, $en_page): never
 {
     global $MYSITE;
     status_header(404);
@@ -64,7 +64,7 @@ function error_inactive_manual_page($lang_name, $en_page): void
 }
 
 // This service is not working right now
-function error_noservice(): void
+function error_noservice(): never
 {
     global $MYSITE;
     site_header('Service not working', ["noindex"]);
@@ -79,7 +79,7 @@ function error_noservice(): void
 }
 
 // There is no such mirror
-function error_nomirror($mirror): void {
+function error_nomirror($mirror): never {
     site_header("No such mirror", ["noindex"]);
     echo "<h1>No such mirror</h1>\n<p>The mirror you tried to access (" .
          htmlspecialchars($mirror) .

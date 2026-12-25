@@ -68,7 +68,7 @@ function format_interval($from, DateTime $to) {
         if ($times) {
             $eolPeriod = implode(', ',
                                         array_map(
-                                            function ($t) {
+                                            function (array $t): string {
                                                 return "$t[0] $t[1]" .
                                                         ($t[0] != 1 ? 's' : '');
                                             },
