@@ -41,7 +41,10 @@ function imgheader($filename) {
     header("Content-Type: $hdr");
 }
 
-function get_accepted_encodings() {
+/**
+ * @return list<string>
+ */
+function get_accepted_encodings(): array {
     if (isset($_SERVER['HTTP_ACCEPT_ENCODING'])) {
         $encodings = explode(',', $_SERVER['HTTP_ACCEPT_ENCODING']);
         return array_map(function (string $x): string {
