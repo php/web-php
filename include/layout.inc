@@ -38,7 +38,7 @@ function highlight_php_trimmed($code, $return = false)
     $highlighted_code = preg_replace("!&lt;\?php(\\n)+!", '', $highlighted_code, 1);
 
     // add syntax highlighting for variables
-    $variableReplacer = function (array $matches) {
+    $variableReplacer = function (array $matches): string {
         if ($matches[1] !== '') {
             $replacement = '<span class="default">' . $matches[1] . '</span>';
         } else {

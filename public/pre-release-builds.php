@@ -270,7 +270,7 @@ if (is_readable($winQaFile)) {
       ];
     }
     if (!empty($winQaReleases)) {
-      usort($winQaReleases, static function ($a, $b) {
+      usort($winQaReleases, static function (array $a, array $b): int {
         return version_compare($b['version_label'], $a['version_label']);
       });
     }

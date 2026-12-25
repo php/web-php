@@ -43,7 +43,7 @@ class Sorter
         $prio = $this->calcSortPriority($notes);
 
         // Third we sort the data.
-        uasort($notes, function ($a, $b) use ($prio) {
+        uasort($notes, function ($a, $b) use ($prio): int {
             return $prio[$b->id] <=> $prio[$a->id];
         });
     }
