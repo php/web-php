@@ -44,7 +44,7 @@ function imgheader($filename) {
 function get_accepted_encodings() {
     if (isset($_SERVER['HTTP_ACCEPT_ENCODING'])) {
         $encodings = explode(',', $_SERVER['HTTP_ACCEPT_ENCODING']);
-        return array_map(function ($x) {
+        return array_map(function (string $x): string {
             return trim($x);
         }, $encodings);
     }

@@ -225,7 +225,7 @@ function gpg_key_get_branches(bool $activeOnly): array {
     if (!$activeOnly) { return $branches; }
 
     $active = get_active_branches();
-    return array_filter($branches, function ($branch) use ($active) {
+    return array_filter($branches, function ($branch) use ($active): bool {
         [$major] = explode('.', $branch, 2);
         return isset($active[$major][$branch]);
     }, ARRAY_FILTER_USE_KEY);
@@ -234,8 +234,8 @@ function gpg_key_get_branches(bool $activeOnly): array {
 function gpg_key_show_keys(bool $activeOnly): void {
     foreach (gpg_key_get_branches($activeOnly) as $branch => $rms) {
         $keys = array_filter(
-            array_map(function ($rm) { return gpg_key_get($rm); }, $rms),
-            function ($key) { return $key !== null; });
+            array_map(function ($rm): ?string { return gpg_key_get($rm); }, $rms),
+            function (?string $key): bool { return $key !== null; });
         if (empty($keys)) { continue; }
 
         $branch = htmlentities($branch, ENT_QUOTES, 'UTF-8');

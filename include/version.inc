@@ -15,7 +15,7 @@
  *     ),
  * );
  */
-$RELEASES = (function () {
+$RELEASES = (function (): array {
     $data = [];
 
     /* PHP 8.6 Release */

@@ -106,7 +106,7 @@ class LangChooser
         }
 
         // Order the codes by quality
-        usort($browser_langs, fn ($a, $b) => $b[1] <=> $a[1]);
+        usort($browser_langs, fn (array $a, array $b): int => $b[1] <=> $a[1]);
 
         // For all languages found in the accept-language
         foreach ($browser_langs as $langdata) {
