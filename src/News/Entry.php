@@ -193,7 +193,7 @@ class Entry
         return $id;
     }
 
-    private static function ce(\DOMDocument $d, string $name, $value, array $attrs = [], ?\DOMNode $to = null) {
+    private static function ce(\DOMDocument $d, string $name, $value, array $attrs = [], ?\DOMNode $to = null): \DOMElement {
         if ($value) {
             $n = $d->createElement($name, $value);
         } else {
@@ -203,7 +203,7 @@ class Entry
             $n->setAttribute($k, $v);
         }
         if ($to) {
-            return $to->appendChild($n);
+            $to->appendChild($n);
         }
         return $n;
     }
