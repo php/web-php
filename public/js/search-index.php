@@ -27,7 +27,8 @@ if (isset($_SERVER["HTTP_IF_MODIFIED_SINCE"]) &&
 }
 
 header("Last-Modified: " . $tsstring);
-header("Content-Type: application/javascript");
+// Cache client for 1 day and server for 3 hours
+header_cacheable('application/javascript', 60 * 60 * 24, 60 * 60 * 3);
 
 $index = file_get_contents($combinedIndex);
 $extensions = $hasExtensionsIndex ? file_get_contents($extensionsIndex) : false;

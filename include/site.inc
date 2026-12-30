@@ -163,13 +163,20 @@ function header_nocache(): void
 /**
  * Sets Content-Type and Cache-Control headers for non-HTML responses.
  *
- * @param string $contentType Example: application/json
- * @param int    $maxAge      The maximum time this should be cached in seconds; default is 15 minutes
+ * @param string   $contentType  Example: application/json
+ * @param int      $maxAge       The maximum time this should be cached in seconds; default is 15 minutes
+ * @param int|null $sharedMaxAge The maximum time shared caches (CDN) should cache this in seconds; not set by default
  */
-function header_cacheable(string $contentType, int $maxAge = 60 * 15): void
+function header_cacheable(string $contentType, int $maxAge = 60 * 15, ?int $sharedMaxAge = null): void
 {
     header(sprintf('Content-Type: %s; charset=UTF-8', $contentType));
-    header(sprintf('Cache-Control: public, max-age=%d', $maxAge));
+
+    $cacheControl = sprintf('public, max-age=%d', $maxAge);
+    if ($sharedMaxAge !== null) {
+        $cacheControl .= sprintf(', s-maxage=%d', $sharedMaxAge);
+    }
+
+    header('Cache-Control: ' . $cacheControl);
 }
 
 function get_available_sqlites() {
