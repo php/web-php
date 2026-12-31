@@ -97,16 +97,16 @@ $QA_RELEASES = [
         ],
     ],
 
-    '8.6.1' => [
+    '8.6.2' => [
         'active'  => true,
         'release' => [
             'type'       => 'RC',
-            'number'     => 0,
-            'sha256_bz2' => '',
-            'sha256_gz'  => '',
-            'sha256_xz'  => '',
-            'date'       => '3 December 2026',
-            'baseurl'    => 'https://downloads.php.net/~svpernova09/',
+            'number'     => 1,
+            'sha256_bz2' => 'cf48dbef81cd414bd70597ffccf87bc5afdcf0d6629cce92da8a5d6de2828dfc ',
+            'sha256_gz'  => '300f8ba0b55f47042139af5fee9d41adbf0747b9b24c34b37640cf188f890cf8 ',
+            'sha256_xz'  => '8b7d670d9207055d522333ec384f650c9b04817610d4102c779c7264e027f27c ',
+            'date'       => '31 December 2026',
+            'baseurl'    => 'https://downloads.php.net/~mbeccati/',
         ],
     ],
 ];
