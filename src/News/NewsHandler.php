@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace phpweb\News;
 
 use DateTimeImmutable;
+use phpweb\Html\PlainText;
 
 use function array_column;
 use function array_filter;
@@ -15,7 +16,6 @@ use function is_array;
 use function mb_strimwidth;
 use function parse_url;
 use function preg_replace;
-use function str_replace;
 use function strip_tags;
 use function transliterator_transliterate;
 use function trim;
@@ -149,13 +149,7 @@ final class NewsHandler
      */
     public static function summary(array $entry): string
     {
-        // Add a space before each tag to ensure adjacent words are kept apart
-        // after we strip the tags
-        $text = strip_tags(str_replace('<', ' <', $entry['content']));
-        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $text = trim((string) preg_replace('/\s+/u', ' ', $text));
-
-        return mb_strimwidth($text, 0, 200, '…', 'UTF-8');
+        return mb_strimwidth(PlainText::fromHtml($entry['content']), 0, 200, '…', 'UTF-8');
     }
 
     /** @return list<array> */
