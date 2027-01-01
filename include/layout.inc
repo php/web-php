@@ -16,7 +16,7 @@ ini_set('highlight.string',  'string');
 ini_set('highlight.html',    'html');
 
 // Highlight PHP code
-function highlight_php($code, $return = false)
+function highlight_php($code, $return = false): ?string
 {
     $highlighted = highlight_string($code, true);
 
@@ -31,14 +31,14 @@ function highlight_php($code, $return = false)
 }
 
 // Same as highlight_php() but does not require '<?php' in $code
-function highlight_php_trimmed($code, $return = false)
+function highlight_php_trimmed($code, $return = false): ?string
 {
     $code = "<?php\n" . $code;
     $highlighted_code = highlight_php($code, true);
     $highlighted_code = preg_replace("!&lt;\?php(\\n)+!", '', $highlighted_code, 1);
 
     // add syntax highlighting for variables
-    $variableReplacer = function (array $matches) {
+    $variableReplacer = function (array $matches): string {
         if ($matches[1] !== '') {
             $replacement = '<span class="default">' . $matches[1] . '</span>';
         } else {
@@ -72,7 +72,7 @@ function resize_image($img, $width = 1, $height = 1)
 
 // Return an <img> tag for a given image file available on the server
 function make_image($file, $alt = false, $align = false, $extras = false,
-                    $dir = '/images', $addsize = false)
+                    $dir = '/images', $addsize = false): string
 {
     // If no / was provided at the start of $dir, add it
     $webdir = $_SERVER['MYSITE'] . ($dir[0] == '/' ? '' : '/') . $dir;
@@ -150,7 +150,7 @@ function make_link(string $url, string $linktext = ''): string
 // make_popup_link()
 // return a hyperlink to something, within the site, that pops up a new window
 //
-function make_popup_link($url, $linktext = false, $target = false, $windowprops = "", $extras = false) {
+function make_popup_link($url, $linktext = false, $target = false, $windowprops = "", $extras = false): string {
     return sprintf("<a href=\"%s\" target=\"%s\" onclick=\"window.open('%s','%s','%s');return false;\"%s>%s</a>",
         htmlspecialchars($url, ENT_QUOTES | ENT_IGNORE),
         ($target ?: "_new"),
@@ -199,7 +199,7 @@ function download_link($file, $title): void
     }
 }
 
-function clean($var) {
+function clean($var): string {
   return htmlspecialchars($var, ENT_QUOTES);
 }
 
@@ -233,9 +233,13 @@ function display_errors($errors): void
     echo '</div>';
 }
 
-// Displays an event. Used in event submission
-// previews and event information displays
-function display_event($event, $include_date = 1): void
+/**
+ * Displays an event. Used in event submission
+ * previews and event information displays
+ *
+ * @param array<string, mixed> $event
+ */
+function display_event(array $event, $include_date = 1): void
 {
     global $COUNTRIES;
     // Current month (int)($_GET['cm'] ?: 0)
@@ -568,7 +572,7 @@ function get_nav_items(): array {
   ];
 }
 
-function get_news_changes()
+function get_news_changes(): string|false
 {
     $lastNews = (new NewsHandler())->getLastestNews();
     if ($lastNews === null) {

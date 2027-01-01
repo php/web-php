@@ -129,7 +129,7 @@ $bom = mktime(0, 0, 1, $cm,   1, $cy);
 $eom = mktime(0, 0, 1, $cm + 1, 0, $cy);
 
 // Link to previous month (but do not link to too early dates)
-$prev_link = (function () use ($cm, $cy) {
+$prev_link = (function () use ($cm, $cy): string {
     $lm = mktime(0, 0, 1, $cm, 0, $cy);
     $year = date('Y', $lm);
     if (!valid_year($year)) {
@@ -146,7 +146,7 @@ $prev_link = (function () use ($cm, $cy) {
 })();
 
 // Link to next month (but do not link to too early dates)
-$next_link = (function () use ($cm, $cy) {
+$next_link = (function () use ($cm, $cy): string {
     $nm = mktime(0, 0, 1, $cm + 1, 1, $cy);
     $year = date('Y', $nm);
     if (!valid_year($year)) {
@@ -258,8 +258,12 @@ function display_events_for_day($day, $events): void
     }
 }
 
-// Find a single event in the events file by ID
-function load_event($id)
+/**
+ * Find a single event in the events file by ID
+ *
+ * @return array<string, mixed>|false
+ */
+function load_event($id): array|false
 {
     // Open events CSV file, return on error
     $fp = @fopen("backend/events.csv",'r');
@@ -283,9 +287,13 @@ function load_event($id)
     return false;
 }
 
-// Load a list of events. Either for a particular day ($from) or a whole
-// month (if second parameter specified with TRUE)
-function load_events($from, $whole_month = false)
+/**
+ * Load a list of events. Either for a particular day ($from) or a whole
+ * month (if second parameter specified with TRUE)
+ *
+ * @return list<array<string, mixed>>|false
+ */
+function load_events($from, $whole_month = false): array|false
 {
     // Take advantage of the equality behavior of this date format
     $from_date = date("Y-m-d", $from);
@@ -349,9 +357,13 @@ function load_events($from, $whole_month = false)
     return $events;
 }
 
-// Reads an event from the event listing
-// Parameter: opened event listing file
-function read_event($fp)
+/**
+ * Reads an event from the event listing
+ * Parameter: opened event listing file
+ *
+ * @return array<string, mixed>|false
+ */
+function read_event($fp): array|false
 {
     // We were unable to read a line from the file, return
     if (($linearr = fgetcsv($fp, 8192, escape: '\\')) === false) {

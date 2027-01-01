@@ -252,7 +252,10 @@ function manual_navigation_methodname($methodname) {
 
 // Set up variables important for this page
 // including HTTP header information
-function manual_setup($setup): void {
+/**
+ * @param array<string, mixed> $setup
+ */
+function manual_setup(array $setup): void {
     global $PGI, $MYSITE, $USERNOTES;
 
     //TODO: get rid of this hack to get the related items into manual_footer
@@ -330,7 +333,7 @@ function manual_setup($setup): void {
 PAGE_TOOLS;
 }
 
-function manual_language_chooser($currentlang, $currentpage) {
+function manual_language_chooser($currentlang, $currentpage): string {
     global $LANG;
 
     // Prepare the form with all the options
@@ -361,7 +364,10 @@ CHANGE_LANG;
     return trim($r);
 }
 
-function manual_footer($setup): void {
+/**
+ * @param array<string, mixed> $setup
+ */
+function manual_footer(array $setup): void {
     global $USERNOTES, $__RELATED, $LANG;
 
     $id = substr($setup['this'][0], 0, -4);
@@ -443,7 +449,10 @@ function relTime(DateTime $date) {
     return $out;
 }
 
-function contributors($setup) {
+/**
+ * @param array<string, mixed> $setup
+ */
+function contributors(array $setup): void {
     if (!isset($_GET["contributors"])
         || !isset($setup["history"]["contributors"])
         || count($setup["history"]["contributors"]) < 1) {

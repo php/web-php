@@ -16,11 +16,11 @@ class Sorter
 
     private $ageFactor;
 
-    private $voteWeight = 38;
+    private int $voteWeight = 38;
 
-    private $ratingWeight = 60;
+    private int $ratingWeight = 60;
 
-    private $ageWeight = 2;
+    private int $ageWeight = 2;
 
     /**
      * @param array<string, UserNote> $notes
@@ -43,7 +43,7 @@ class Sorter
         $prio = $this->calcSortPriority($notes);
 
         // Third we sort the data.
-        uasort($notes, function ($a, $b) use ($prio) {
+        uasort($notes, function ($a, $b) use ($prio): int {
             return $prio[$b->id] <=> $prio[$a->id];
         });
     }

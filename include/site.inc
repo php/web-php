@@ -35,7 +35,7 @@ $COUNTRIES = include __DIR__ . '/countries.inc';
 
 // Returns true if the current (or specified)
 // site is the primary mirror site
-function is_primary_site($site = false)
+function is_primary_site($site = false): bool
 {
     global $MYSITE;
     if (!$site) { $site = $MYSITE; }
@@ -44,7 +44,7 @@ function is_primary_site($site = false)
 
 // Returns true if the current (or specified)
 // mirror site is an official mirror site
-function is_official_mirror($site = false)
+function is_official_mirror($site = false): bool
 {
     return (mirror_type($site) != MIRROR_VIRTUAL);
 }
@@ -135,7 +135,7 @@ function mirror_redirect($absoluteURI): void
 // Set a cookie for all the .php.net sites for the root
 // dir with $name and $content. Provide $exptime relatively
 // to the current time!
-function mirror_setcookie($name, $content, $exptime)
+function mirror_setcookie($name, $content, $exptime): bool
 {
     if (!headers_sent()) {
         if (is_official_mirror()) {
@@ -198,8 +198,12 @@ function get_available_sqlites() {
     return $avail;
 }
 
-// Get all manual prefix search sections
-function get_manual_search_sections() {
+/**
+ * Get all manual prefix search sections
+ *
+ * @return list<string>
+ */
+function get_manual_search_sections(): array {
     return [
         "", "book.", "ref.", "function.", "class.", "enum.",
         "features.", "control-structures.", "language.",

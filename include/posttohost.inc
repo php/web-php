@@ -6,7 +6,7 @@
  to PHP.net stuff and servers
 */
 
-function posttohost($url, $data)
+function posttohost($url, $data): string|false
 {
     $data = http_build_query($data);
 

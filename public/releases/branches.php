@@ -25,6 +25,6 @@ foreach (get_all_branches() as $major => $releases) {
 
 // Sorting should already be correct based on return of get_all_branches(),
 // but enforce it here anyway, just to be nice.
-usort($current, fn($a, $b) => version_compare($b['branch'], $a['branch']));
+usort($current, fn(array $a, array $b): int => version_compare($b['branch'], $a['branch']));
 
 echo json_encode($current);

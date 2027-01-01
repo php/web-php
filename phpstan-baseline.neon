@@ -391,12 +391,6 @@ parameters:
 			path: include/layout.inc
 
 		-
-			message: '#^Function clean\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/layout.inc
-
-		-
 			message: '#^Function clean\(\) has parameter \$var with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -416,12 +410,6 @@ parameters:
 
 		-
 			message: '#^Function display_errors\(\) has parameter \$errors with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function display_event\(\) has parameter \$event with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: include/layout.inc
@@ -499,18 +487,6 @@ parameters:
 			path: include/layout.inc
 
 		-
-			message: '#^Function get_news_changes\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function highlight_php\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/layout.inc
-
-		-
 			message: '#^Function highlight_php\(\) has parameter \$code with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -523,12 +499,6 @@ parameters:
 			path: include/layout.inc
 
 		-
-			message: '#^Function highlight_php_trimmed\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/layout.inc
-
-		-
 			message: '#^Function highlight_php_trimmed\(\) has parameter \$code with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -537,12 +507,6 @@ parameters:
 		-
 			message: '#^Function highlight_php_trimmed\(\) has parameter \$return with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function make_image\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: include/layout.inc
 
@@ -579,12 +543,6 @@ parameters:
 		-
 			message: '#^Function make_image\(\) has parameter \$file with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: include/layout.inc
-
-		-
-			message: '#^Function make_popup_link\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: include/layout.inc
 
@@ -793,12 +751,6 @@ parameters:
 			path: include/layout.inc
 
 		-
-			message: '#^Parameter \#1 \(array\<string\>\|string\|null\) of echo cannot be converted to string\.$#'
-			identifier: echo.nonString
-			count: 1
-			path: include/layout.inc
-
-		-
 			message: '#^Parameter \#2 \$timestamp of function date expects int\|null, int\|false given\.$#'
 			identifier: argument.type
 			count: 3
@@ -967,12 +919,6 @@ parameters:
 			path: include/mozsearch.inc
 
 		-
-			message: '#^Function posttohost\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/posttohost.inc
-
-		-
 			message: '#^Function posttohost\(\) has parameter \$data with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -986,30 +932,6 @@ parameters:
 
 		-
 			message: '#^Function autogen\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/shared-manual.inc
-
-		-
-			message: '#^Function contributors\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/shared-manual.inc
-
-		-
-			message: '#^Function contributors\(\) has parameter \$setup with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/shared-manual.inc
-
-		-
-			message: '#^Function manual_footer\(\) has parameter \$setup with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/shared-manual.inc
-
-		-
-			message: '#^Function manual_language_chooser\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: include/shared-manual.inc
@@ -1081,12 +1003,6 @@ parameters:
 			path: include/shared-manual.inc
 
 		-
-			message: '#^Function manual_setup\(\) has parameter \$setup with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: include/shared-manual.inc
-
-		-
 			message: '#^Function relTime\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -1129,12 +1045,6 @@ parameters:
 			path: include/site.inc
 
 		-
-			message: '#^Function get_manual_search_sections\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/site.inc
-
-		-
 			message: '#^Function get_shortname\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -1147,20 +1057,8 @@ parameters:
 			path: include/site.inc
 
 		-
-			message: '#^Function is_official_mirror\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/site.inc
-
-		-
 			message: '#^Function is_official_mirror\(\) has parameter \$site with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: include/site.inc
-
-		-
-			message: '#^Function is_primary_site\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: include/site.inc
 
@@ -1201,12 +1099,6 @@ parameters:
 			path: include/site.inc
 
 		-
-			message: '#^Function mirror_setcookie\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/site.inc
-
-		-
 			message: '#^Function mirror_setcookie\(\) has parameter \$content with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -1241,18 +1133,6 @@ parameters:
 			identifier: isset.offset
 			count: 1
 			path: include/site.inc
-
-		-
-			message: '#^Function release_get_latest\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/version.inc
-
-		-
-			message: '#^Function show_source_releases\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: include/version.inc
 
 		-
 			message: '#^Parameter \#3 \$length of function substr expects int\|null, int\|false given\.$#'
@@ -1501,20 +1381,8 @@ parameters:
 			path: public/cal.php
 
 		-
-			message: '#^Function load_event\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: public/cal.php
-
-		-
 			message: '#^Function load_event\(\) has parameter \$id with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: public/cal.php
-
-		-
-			message: '#^Function load_events\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: public/cal.php
 
@@ -1527,12 +1395,6 @@ parameters:
 		-
 			message: '#^Function load_events\(\) has parameter \$whole_month with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: public/cal.php
-
-		-
-			message: '#^Function read_event\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: public/cal.php
 
@@ -1663,12 +1525,6 @@ parameters:
 			path: public/images/elephpants.php
 
 		-
-			message: '#^Function get_accepted_encodings\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: public/images/logo.php
-
-		-
 			message: '#^Function imgheader\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -1765,72 +1621,6 @@ parameters:
 			path: public/manual/index.php
 
 		-
-			message: '#^Function gen_challenge\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function gen_minus\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function gen_minus\(\) has parameter \$a with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function gen_plus\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function gen_plus\(\) has parameter \$a with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function minus\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function minus\(\) has parameter \$a with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function minus\(\) has parameter \$b with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function plus\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function plus\(\) has parameter \$a with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function plus\(\) has parameter \$b with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
 			message: '#^Function print_infix\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -1875,12 +1665,6 @@ parameters:
 		-
 			message: '#^Function print_prefix\(\) has parameter \$name with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: public/manual/spam_challenge.php
-
-		-
-			message: '#^Function test_answer\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: public/manual/spam_challenge.php
 
@@ -1989,18 +1773,6 @@ parameters:
 		-
 			message: '#^Function quickref_table\(\) has parameter \$sort with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: public/quickref.php
-
-		-
-			message: '#^Parameter \#1 \$dir_handle of function closedir expects resource\|null, resource\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: public/quickref.php
-
-		-
-			message: '#^Parameter \#1 \$dir_handle of function readdir expects resource\|null, resource\|false given\.$#'
-			identifier: argument.type
 			count: 1
 			path: public/quickref.php
 
@@ -2179,12 +1951,6 @@ parameters:
 			path: src/LangChooser.php
 
 		-
-			message: '#^Method phpweb\\News\\Entry\:\:ce\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/News/Entry.php
-
-		-
 			message: '#^Method phpweb\\News\\Entry\:\:ce\(\) has parameter \$attrs with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -2281,12 +2047,6 @@ parameters:
 			path: src/UserNotes/Sorter.php
 
 		-
-			message: '#^Property phpweb\\UserNotes\\Sorter\:\:\$ageWeight has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/UserNotes/Sorter.php
-
-		-
 			message: '#^Property phpweb\\UserNotes\\Sorter\:\:\$maxAge has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -2311,19 +2071,7 @@ parameters:
 			path: src/UserNotes/Sorter.php
 
 		-
-			message: '#^Property phpweb\\UserNotes\\Sorter\:\:\$ratingWeight has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/UserNotes/Sorter.php
-
-		-
 			message: '#^Property phpweb\\UserNotes\\Sorter\:\:\$voteFactor has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/UserNotes/Sorter.php
-
-		-
-			message: '#^Property phpweb\\UserNotes\\Sorter\:\:\$voteWeight has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
 			path: src/UserNotes/Sorter.php
