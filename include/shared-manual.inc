@@ -35,17 +35,16 @@ use phpweb\UserNotes\UserNote;
 function manual_notes($notes):void {
     global $LANG;
 
+    $num_notes = count($notes);
+    if ($num_notes === 0) {
+        return;
+    }
+
     $sorter = new Sorter();
     $sorter->sort($notes);
 
     $disabled = autogen('notes_disabled', $LANG);
-
-    $num_notes = count($notes);
-    $noteCountHtml = '';
-    if ($num_notes) {
-        $noteCountHtml = "<span class=\"count\">$num_notes note" . ($num_notes == 1 ? '' : 's') . "</span>";
-    }
-
+    $noteCountHtml = "<span class=\"count\">$num_notes note" . ($num_notes === 1 ? '' : 's') . "</span>";
     $userContributedNotes = autogen('user_contributed_notes', $LANG);
     echo <<<END_USERNOTE_HEADER
 <section id="usernotes">
@@ -54,18 +53,11 @@ function manual_notes($notes):void {
  </div>
 END_USERNOTE_HEADER;
 
-    // If we have no notes, then inform the user
-    if ($num_notes === 0) {
-        $noUserContributedNotes = autogen('no_user_notes', $LANG);
-        echo "\n <div class=\"note\">$noUserContributedNotes</div>";
-    } else {
-        // If we have notes, print them out
-        echo '<div id="allnotes">';
-        foreach ($notes as $note) {
-            manual_note_display($note);
-        }
-        echo "</div>\n";
+    echo '<div id="allnotes">';
+    foreach ($notes as $note) {
+        manual_note_display($note);
     }
+    echo "</div>\n";
     echo "<div class=\"foot\">$disabled</div>\n";
     echo "</section>";
 }
