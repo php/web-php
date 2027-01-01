@@ -4,8 +4,6 @@ $_SERVER['BASE_PAGE'] = 'releases/7_4_0.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 7.4.0 Release Announcement");
 ?>
-<h1>PHP 7.4.0 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP 7.4.0.
 This release marks the fourth feature update to the PHP 7 series.</p>
 

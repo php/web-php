@@ -9,16 +9,23 @@ if (typeof httpHost !== 'string') {
 test.use({ javaScriptEnabled: false });
 
 test('search should fallback when javascript is disabled', async ({ page }) => {
-    await page.goto(httpHost);
-    let searchInput = await page.getByRole('searchbox', { name: 'Search docs' });
+    // Without JavaScript, the header's search button is a link to the lookup form
+    await page.goto(`${httpHost}/docs.php`);
+    await page
+        .getByRole('link', { name: 'Search docs' })
+        .click();
+    await expect(page).toHaveURL(`http://${httpHost}/lookup-form.php`);
+
+    let searchInput = await page.getByRole('searchbox', { name: 'Lookup docs' });
     await searchInput.fill('strpos');
     await searchInput.press('Enter');
     await expect(page).toHaveURL(`http://${httpHost}/manual/en/function.strpos.php`);
 
-    searchInput = await page.getByRole('searchbox', { name: 'Search docs' });
+    await page.goto(`${httpHost}/lookup-form.php`);
+    searchInput = await page.getByRole('searchbox', { name: 'Lookup docs' });
     await searchInput.fill('php basics');
     await searchInput.press('Enter');
-    await expect(page).toHaveURL(`http://${httpHost}/manual-lookup.php?pattern=php+basics&scope=quickref`);
+    await expect(page).toHaveURL(`http://${httpHost}/manual-lookup.php?show=quickref&function=php+basics`);
 });
 
 test('search should fallback when javascript is disabled on mobile', async ({ browser }) => {

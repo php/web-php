@@ -55,6 +55,34 @@
 }
 
 @font-face{
+    font-family: 'Fira Sans';
+    src: url('/fonts/Fira/eot/FiraSans-SemiBold.eot');
+    src: local('Fira Sans SemiBold'),
+         local('FiraSans-SemiBold'),
+         url('/fonts/Fira/woff2/FiraSans-SemiBold.woff2') format('woff2'),
+         url('/fonts/Fira/woff/FiraSans-SemiBold.woff') format('woff'),
+         url('/fonts/Fira/eot/FiraSans-SemiBold.eot') format('embedded-opentype'),
+         url('/fonts/Fira/ttf/FiraSans-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face{
+    font-family: 'Fira Sans';
+    src: url('/fonts/Fira/eot/FiraSans-Bold.eot');
+    src: local('Fira Sans Bold'),
+         local('FiraSans-Bold'),
+         url('/fonts/Fira/woff2/FiraSans-Bold.woff2') format('woff2'),
+         url('/fonts/Fira/woff/FiraSans-Bold.woff') format('woff'),
+         url('/fonts/Fira/eot/FiraSans-Bold.eot') format('embedded-opentype'),
+         url('/fonts/Fira/ttf/FiraSans-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face{
     font-family: 'Fira Mono';
     src: url('/fonts/Fira/eot/FiraMono-Regular.eot');
     src: local('Fira Mono'),

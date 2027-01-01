@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/8_2_34.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 8.2.34 Release Announcement', ['cache' => true, 'cache_control' => 30 * 60]);
 ?>
-<h1>PHP 8.2.34 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP 8.2.34. This is a security release.</p>
 
 <p>All PHP 8.2 users are encouraged to upgrade to this version.</p>

@@ -8,13 +8,10 @@
 $_SERVER['BASE_PAGE'] = 'mod.php';
 require_once __DIR__ . '/../include/prepend.inc';
 
-site_header("Email confirmation", ["current" => "community"]);
-
 // Only run on main php.net box.
 if (!is_primary_site()) {
+    site_header("Email confirmation failed", ["current" => "community"]);
     echo <<<ERROR
-<h1>Email confirmation failed</h1>
-
 <p class="formerror">
  This server is not capable of handling email confirmations.
 </p>
@@ -31,9 +28,8 @@ $sites = ["php.net", "lists.php.net"];
 
 // Error in input data
 if ($sender == "" || strlen($token) < 32 || !isset($sites[$site])) {
+    site_header("Email confirmation failed", ["current" => "community"]);
     echo <<<ERROR
-<h1>Email confirmation failed</h1>
-
 <p class="formerror">
  Sorry, the URL is incomplete. Please verify that you used the
  complete URL even if it spans multiple lines.
@@ -50,9 +46,8 @@ else {
         "From: $sender",
     );
 
+    site_header("Email confirmation successful", ["current" => "community"]);
     echo <<<THANKS
-<h1>Email confirmation successful</h1>
-
 <p>
  Thanks for confirming your email address. No further
  action is required on your part.

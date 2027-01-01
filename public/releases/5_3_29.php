@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_3_29.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.3.29 Release Announcement");
 ?>
-
-<h1>PHP 5.3.29 Release Announcement</h1>
-
      <p>The PHP development team announces the immediate availability of
      PHP 5.3.29. This release marks the <strong>end of life</strong> of the <strong>PHP 5.3 series</strong>.
      Future releases of this series are <strong>not planned</strong>. All PHP 5.3 users are

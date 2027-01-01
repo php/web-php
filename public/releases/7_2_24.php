@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/7_2_24.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 7.2.24 Release Announcement");
 ?>
-<h1>PHP 7.2.24 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP 7.2.24.
 This is a security release which also contains several minor bug fixes.</p>
 

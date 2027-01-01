@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/4_4_5.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 4.4.5 Release Announcement");
 ?>
-
-<h1>PHP 4.4.5 Release Announcement</h1>
 <p>
 The PHP development team would like to announce the immediate availability of
 PHP 4.4.5.  This release is a stability and security enhancement of the 4.4.X

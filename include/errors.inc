@@ -14,7 +14,7 @@ function error_404(): void
     global $MYSITE;
     status_header(404);
     site_header('404 Not Found', ["noindex"]);
-    echo "<h1>Not Found</h1>\n<p><strong>" .
+    echo "<p><strong>" .
          htmlspecialchars(substr($MYSITE, 0, -1) . $_SERVER['REQUEST_URI']) .
          "</strong> not found on this server.</p>\n";
     site_footer();
@@ -27,8 +27,7 @@ function error_404_manual(): void
     global $MYSITE;
     status_header(404);
     site_header('404 Not Found', ["noindex"]);
-    echo "<h1>Not Found</h1>\n" .
-         "<p>The manual page you are looking for (<strong>" .
+    echo "<p>The manual page you are looking for (<strong>" .
          htmlspecialchars(substr($MYSITE, 0, -1) . $_SERVER['REQUEST_URI']) .
          "</strong>) is not available on this server right now. " .
          "Please check back later, or if the problem persists, " .
@@ -43,8 +42,7 @@ function error_inactive_manual_page($lang_name, $en_page): void
     global $MYSITE;
     status_header(404);
     site_header('Page gone', ["noindex"]);
-    echo "<h1>Page gone</h1>\n" .
-         "<p>The " . htmlspecialchars($lang_name) . " manual page you are looking for (<strong>" .
+    echo "<p>The " . htmlspecialchars($lang_name) . " manual page you are looking for (<strong>" .
          htmlspecialchars(substr($MYSITE, 0, -1) . $_SERVER['REQUEST_URI']) .
          "</strong>) is no longer available.</p>\n";
     $en_url = htmlspecialchars(substr($MYSITE, 0, -1) . $en_page);
@@ -68,8 +66,7 @@ function error_noservice(): void
 {
     global $MYSITE;
     site_header('Service not working', ["noindex"]);
-    echo "<h1>Service not working</h1>\n" .
-         "<p>The service you tried to access with <strong>" .
+    echo "<p>The service you tried to access with <strong>" .
          htmlspecialchars(substr($MYSITE, 0, -1) . $_SERVER['REQUEST_URI']) .
          "</strong> is not available on this server right now. " .
          "Please check back later, or if the problem persists, " .
@@ -81,7 +78,7 @@ function error_noservice(): void
 // There is no such mirror
 function error_nomirror($mirror): void {
     site_header("No such mirror", ["noindex"]);
-    echo "<h1>No such mirror</h1>\n<p>The mirror you tried to access (" .
+    echo "<p>The mirror you tried to access (" .
          htmlspecialchars($mirror) .
          ") is not registered php.net mirror. Please check back later," .
          " or if the problem persists, " .
@@ -197,7 +194,6 @@ function fallback_to_legacy_manuals(array $legacy_urls): void
     }
 
     echo <<<HTML
-<h1>Not Found</h1>
 <p>The manual page you are looking for (<strong>$original_url</strong>) is not available.</p>
 
 <p>However, this page exists in a legacy manual for the following PHP versions.</p>

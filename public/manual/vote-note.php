@@ -96,14 +96,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 }
 else {
   // Site header
-  site_header("Vote On User Notes");
+  site_header("Vote On User Notes", ["css" => "manual.css"]);
   $headerset = true;
 
   if (!empty($_REQUEST['id']) && !empty($_REQUEST['page']) && ($N = manual_notes_load($_REQUEST['page'])) && array_key_exists($_REQUEST['id'], $N) && !empty($_REQUEST['vote']) && ($_REQUEST['vote'] === 'up' || $_REQUEST['vote'] === 'down')) {
 ?>
- <div class="container" id="notes-dialog" style="width: 100%; padding-bottom: 15px; margin: auto;">
-  <div style="width: 100%; margin: auto;"><h1>Voting</h1></div>
-  <div style="background-color: #f5f5ff; border: 1px solid black; padding: 15px; width: 90%; margin: auto;">
+ <div id="notes-dialog">
+  <div>
    <form action="" method="post">
     <div>
     <p><label for="form-challenge">Please answer this simple SPAM challenge</label>: <strong><?php $c = gen_challenge(); echo $c[3]; ?></strong>?<br>
@@ -116,15 +115,15 @@ else {
    </form>
   </div>
  </div>
- <div style="width: 100%; margin: auto;"><h1>The Note You're Voting On</h1></div>
- <div style="width: 90%; margin: auto; padding: 15px; background-color: lightgray; border: 1px dashed gray;">
+ <h2>The Note You're Voting On</h2>
+ <div id="usernotes">
 <?php
   $backID = htmlspecialchars($_REQUEST['id']);
   $backPAGE = htmlspecialchars($_REQUEST['page']);
   manual_note_display($N[$_REQUEST['id']], false);
 ?>
  </div>
- <div style="width: 90%; margin: auto;"><p><a href="<?php echo "/{$backPAGE}#{$backID}"; ?>">&lt;&lt; Back to user notes page</a></p></div>
+ <p><a href="<?php echo "/{$backPAGE}#{$backID}"; ?>">&lt;&lt; Back to user notes page</a></p>
 <?php
   }
   else {
@@ -133,26 +132,22 @@ else {
 }
 if ($error) {
     $error_div = <<<EOL
-      <div style="width: 90%; padding: 15px; margin: auto; border: 1px dotted red; background-color: #9999cc; color: white;">
-        <div style="float: left; padding: 15px;">
-          <img src="/images/docs-warning.png">
-        </div>
+      <div class="warn">
         <p>
           <strong>There was an error with your request!</strong>
         </p>
-        </p>
+        <p>
           $error
         </p>
       </div>
 EOL;
 if (!$headerset) {
-  site_header("Error - Voting");
+  site_header("Error - Voting", ["css" => "manual.css"]);
   $headerset = true;
 }
 ?>
- <div class="container" id="notes-dialog" style="width: 100%; padding-bottom: 15px; margin: auto;">
-  <div style="width: 100%; margin: auto;"><h1>Voting</h1></div>
-  <div style="background-color: #f5f5ff; border: 1px solid black; padding: 15px; width: 90%; margin: auto;">
+ <div id="notes-dialog">
+  <div>
    <form action="" method="post">
     <div>
     <p><label for="form-challenge">Please answer this simple SPAM challenge</label>: <strong><?php $c = gen_challenge(); echo $c[3]; ?></strong>?<br>
@@ -169,15 +164,15 @@ if (!$headerset) {
 <?php
   if ($error != "Invalid request.") {
 ?>
- <div style="width: 100%; margin: auto;"><h1>The Note You're Voting On</h1></div>
- <div style="width: 90%; margin: auto; padding: 15px; background-color: lightgray; border: 1px dashed gray;">
+ <h2>The Note You're Voting On</h2>
+ <div id="usernotes">
 <?php
   $backID = htmlspecialchars($_REQUEST['id']);
   $backPAGE = htmlspecialchars($_REQUEST['page']);
   manual_note_display($N[$_REQUEST['id']], false);
 ?>
  </div>
- <div style="width: 90%; margin: auto;"><p><a href="<?php echo "/{$backPAGE}#{$backID}"; ?>">&lt;&lt; Back to user notes page</a></p></div>
+ <p><a href="<?php echo "/{$backPAGE}#{$backID}"; ?>">&lt;&lt; Back to user notes page</a></p>
 <?php
   }
 }
@@ -185,8 +180,7 @@ if ($thankyou) {
   site_header("Thank you for voting!");
   $headerset = true;
 ?>
- <div class="container" id="notes-dialog" style="width: 100%; padding: 15px; margin: auto;">
-  <h1>Thanks for voting!</h1>
+ <div id="notes-dialog">
   <p>To go back to the user notes page <a href="<?php echo $link; ?>">click here</a>.</p>
  </div>
 <?php

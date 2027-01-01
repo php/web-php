@@ -3,10 +3,13 @@
 $_SERVER['BASE_PAGE'] = 'archive/2013.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 news_archive_sidebar();
-site_header("News Archive - 2013", ["cache" => true]);
+site_header("News Archive - 2013", [
+    "cache" => true,
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+    "sidebar_label" => "Archives by year",
+]);
 ?>
-
-<h1>News Archive - 2013</h1>
 
 <p>
  Here are the most important news items we have published in 2013 on PHP.net.
@@ -1484,4 +1487,4 @@ site_header("News Archive - 2013", ["cache" => true]);
 
 <?php
 
-site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+site_footer();

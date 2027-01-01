@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_1_4.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.1.4 Release Announcement");
 ?>
-
-<h1>PHP 5.1.4 Release Announcement</h1>
 <p>
 A critical bug with file uploads as well as the fastcgi sapi has been discovered in PHP 5.1.3 and a new PHP release 5.1.4 has been
  made available to address these two issues. All PHP users are encouraged to upgrade to this release as soon as possible.

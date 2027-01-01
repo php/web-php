@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_3_27.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.3.27 Release Announcement");
 ?>
-
-<h1>PHP 5.3.27 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP 5.3.27. About 10 bugs were fixed, including a security fix in the XML parser (Bug #65236).</p>
 
 <p><b>Please Note:</b> This will be the last regular release of the PHP 5.3 series. All users of PHP are encouraged to upgrade to PHP 5.4 or PHP 5.5. The PHP 5.3 series will receive only security fixes for the next year.</p>

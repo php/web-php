@@ -2,54 +2,35 @@
  * Standalone, framework-free styling for the shared "fancy" footer
  * (see include/shared-footer.inc -> fancy_footer()).
  *
- * This is the vanilla-CSS counterpart to the Tailwind build in php85.css that
- * the release pages use. It is fully self-contained; every rule is scoped under
- * `.php-footer` so it can sit at the bottom of a classic php.net page without
- * leaking into, or inheriting from, the rest of that page's styles.
+ * Every page loads it. Every rule is scoped under `.php-footer`; its colors
+ * come from base.css's tokens, so it flips with the page for dark mode.
  */
 
 .php-footer {
-    --footer-fg: #ffffffcc;        /* body / link text */
-    --footer-fg-strong: #ffffff;   /* headings, logo, hover */
-    --footer-accent: #6b58ff;      /* Donate button */
-    --footer-accent-hover: #5a47e6;
-    --footer-border: #ffffff1a;
+    --footer-fg: var(--muted);              /* body / link text */
+    --footer-fg-strong: var(--ink);         /* headings, logo, hover */
+    --footer-accent: var(--brand);          /* elephpant, in the navbar blue */
+    --footer-accent-hover: color-mix(in oklab, var(--brand), white 12%);
+    --footer-border: var(--line);
 
     isolation: isolate;
     position: relative;
     z-index: 10;
     clear: both;
-    /* Transparent so the classic pages' dark-grey (#333) textured html
-       background shows through, blending the footer into the page. */
-    background-color: transparent;
+    background-color: var(--footer);
     line-height: normal;
     text-align: left;
 }
 
-/*
- * Match the width of the classic site chrome (#layout, .navbar__inner):
- * fluid below 1200px, then fixed 1170px / 1440px, centered.
- */
+/* Lined up with the page's content. */
 .php-footer .footer-container {
     width: auto;
-    max-width: none;
+    max-width: var(--page-width);
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: var(--page-gutter);
     padding-top: 4rem;
     padding-bottom: 2rem;
     box-sizing: border-box;
-}
-
-@media (min-width: 1200px) {
-    .php-footer .footer-container {
-        width: 1170px;
-    }
-}
-
-@media (min-width: 1500px) {
-    .php-footer .footer-container {
-        width: 1440px;
-    }
 }
 
 /* --- top grid: brand column + link columns ------------------------------ */
@@ -126,16 +107,16 @@
     padding-inline: 1.25rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--footer-fg-strong);
-    background-color: var(--footer-accent);
+    color: #fff;
+    background-color: var(--accent);
     border: 0;
-    border-radius: 9999px;
+    border-radius: .75rem;
     text-decoration: none;
     cursor: pointer;
 }
 
 .php-footer .button-primary:hover {
-    background-color: var(--footer-accent-hover);
+    background-color: var(--accent-hover);
 }
 
 .php-footer .button-primary:focus-visible {
@@ -207,6 +188,29 @@
     text-underline-offset: 2px;
 }
 
+/* --- elephpant link, standing on the credits' top border ------------------ */
+
+.php-footer .footer-elephpant {
+    display: flex;
+    width: fit-content;
+    margin-top: 2rem;
+    margin-left: auto;
+    border: 0;
+    text-decoration: none;
+}
+
+.php-footer .footer-elephpant svg {
+    width: 3.5rem;
+    height: 3.5rem;
+    /* The drawing stops 2/16 short of its viewBox's bottom; drop it onto the border. */
+    margin-bottom: -0.4375rem;
+    color: var(--footer-accent);
+}
+
+.php-footer .footer-elephpant:hover svg {
+    color: var(--footer-accent-hover);
+}
+
 /* --- accessibility helper (in case the host page lacks one) -------------- */
 
 .php-footer .sr-only {
@@ -246,12 +250,12 @@
         padding-top: 7rem;
     }
 
-    .php-footer .footer-credits {
-        margin-top: 6rem;
+    .php-footer .footer-elephpant {
+        margin-top: 3rem;
     }
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 64rem) {
     .php-footer .footer-grid {
         display: grid;
         gap: 2rem;

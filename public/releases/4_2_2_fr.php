@@ -4,10 +4,10 @@ require_once __DIR__ . '/../../include/prepend.inc';
 site_header("Annonce de publication de PHP 4.2.2", ["lang" => "fr"]);
 ?>
 
-<h1>
+<h2>
 Alerte de s&eacute;curit&eacute; PHP : Vuln&eacute;rabilit&eacute; dans
 les versions 4.2.0 et 4.2.1 de PHP
-</h1>
+</h2>
 
 <p>[ <a href="/releases/4_2_2.php">English Version</a> ]</p>
 

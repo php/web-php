@@ -1,42 +1,50 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'license/ZendGrant/index.php';
-require_once __DIR__ . '/../../include/prepend.inc';
+require_once __DIR__ . '/../../../include/prepend.inc';
 
 $SIDEBAR_DATA = <<<EOF
-<aside>
-    <h3>Exhibit 1</h3>
-
+<div class="panel">
+  <div class="headline">Exhibit 1</div>
+  <div class="body">
     <ul>
-        <li><a href="/license/ZendGrant/ZendGrant3.png">Page 1</a></li>
-        <li><a href="/license/ZendGrant/ZendGrant4.png">Page 2</a></li>
+      <li><a href="/license/ZendGrant/ZendGrant3.png">Page 1</a></li>
+      <li><a href="/license/ZendGrant/ZendGrant4.png">Page 2</a></li>
     </ul>
+  </div>
+</div>
 
-    <h3>Exhibit 2</h3>
-
+<div class="panel">
+  <div class="headline">Exhibit 2</div>
+  <div class="body">
     <ul>
-        <li><a href="/license/ZendGrant/ZendGrant5.png">Page 1</a></li>
+      <li><a href="/license/ZendGrant/ZendGrant5.png">Page 1</a></li>
     </ul>
+  </div>
+</div>
 
-    <h3>Exhibit 3</h3>
-
+<div class="panel">
+  <div class="headline">Exhibit 3</div>
+  <div class="body">
     <ul>
-        <li><a href="/license/ZendGrant/ZendGrant6.png">Page 1</a></li>
-        <li><a href="/license/ZendGrant/ZendGrant7.png">Page 2</a></li>
+      <li><a href="/license/ZendGrant/ZendGrant6.png">Page 1</a></li>
+      <li><a href="/license/ZendGrant/ZendGrant7.png">Page 2</a></li>
     </ul>
+  </div>
+</div>
 
-    <h3>Resources</h3>
-
+<div class="panel">
+  <div class="headline">Resources</div>
+  <div class="body">
     <ul>
-        <li><a href="/license/ZendGrant/ZendGrant.pdf">Zend Grant (PDF)</a></li>
-        <li><a href="/license/ZendGrant/PHPAssociation.pdf">PHP Association Articles (PDF)</a></li>
+      <li><a href="/license/ZendGrant/ZendGrant.pdf">Zend Grant (PDF)</a></li>
+      <li><a href="/license/ZendGrant/PHPAssociation.pdf">PHP Association Articles (PDF)</a></li>
     </ul>
-</aside>
+  </div>
+</div>
 EOF;
 
-site_header("Zend Grant", ["current" => "help"]);
+site_header("Zend Grant", ["current" => "help", "sidebar" => $SIDEBAR_DATA]);
 ?>
-
-<h1>Zend Grant</h1>
 
 <p>
     Zend Technologies, Ltd.<br>
@@ -155,4 +163,4 @@ site_header("Zend Grant", ["current" => "help"]);
     ZEND TECHNOLOGIES, LTD.
 </p>
 
-<?php site_footer(['sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();

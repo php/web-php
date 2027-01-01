@@ -14,8 +14,6 @@ site_header("PHP.net Manual Lookup", ["noindex"]);
 
 ?>
 
-<h1>PHP.net Manual Lookup</h1>
-
 <form class="lookup-form" action="/manual-lookup.php" method="get">
     <input type="hidden" name="show" value="quickref">
     <div class="">

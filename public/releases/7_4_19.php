@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/7_4_19.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 7.4.19 Release Announcement');
 ?>
-<h1>PHP 7.4.19 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP
 7.4.19. This release reverts a bug related to PDO_pgsql that was
 introduced in PHP 7.4.18.</p>

@@ -2,10 +2,13 @@
 $_SERVER['BASE_PAGE'] = 'archive/1999.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 news_archive_sidebar();
-site_header("News Archive - 1999", ["cache" => true]);
+site_header("News Archive - 1999", [
+    "cache" => true,
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+    "sidebar_label" => "Archives by year",
+]);
 ?>
-
-<h1>News Archive - 1999</h1>
 
 <p>
  Here are the most important news items we have published in 1999 on PHP.net.
@@ -13,7 +16,7 @@ site_header("News Archive - 1999", ["cache" => true]);
 
 <hr>
 
-<h1>The Mars Polar Lander and PHP</h1>
+<h2>The Mars Polar Lander and PHP</h2>
 <p>
  <span class="newsdate">[03-Dec-1999]</span>
  It is scheduled to land on Mars at 12:14 PM Pacific time December 3 and PHP is helping
@@ -28,7 +31,7 @@ site_header("News Archive - 1999", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.0 Beta 3 is out!</h1>
+<h2>PHP 4.0 Beta 3 is out!</h2>
 <p>
  <span class="newsdate">[17-Nov-1999]</span>
  Three months after PHP 4.0 Beta 2 was released, Beta 3 is finally here.
@@ -39,7 +42,7 @@ site_header("News Archive - 1999", ["cache" => true]);
 
 <hr>
 
-<h1>LinuxWorld Editors' Choice Awards</h1>
+<h2>LinuxWorld Editors' Choice Awards</h2>
 <p>
  <span class="newsdate">[31-Jul-1999]</span>
  PHP is a Finalist in the LinuxWorld Editors' Choice Awards to be presented
@@ -49,7 +52,7 @@ site_header("News Archive - 1999", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.0 Beta 1 is out!</h1>
+<h2>PHP 4.0 Beta 1 is out!</h2>
 <p>
  <span class="newsdate">[23-Jul-1999]</span>
  The long awaited beta of the new generation of PHP is here.
@@ -57,7 +60,7 @@ site_header("News Archive - 1999", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Tutorials at O'Reilly Open Source Software Convention</h1>
+<h2>PHP Tutorials at O'Reilly Open Source Software Convention</h2>
 <p>
  <span class="newsdate">[02-Jul-1999]</span>
  Rasmus Lerdorf and Jim Winstead will be giving a pair of three-hour
@@ -68,7 +71,7 @@ site_header("News Archive - 1999", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 3.0.11 has been released!</h1>
+<h2>PHP 3.0.11 has been released!</h2>
 <p>
  <span class="newsdate">[27-Jun-1999]</span>
  Hot on the heels of 3.0.10, along comes another release
@@ -86,7 +89,7 @@ site_header("News Archive - 1999", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 3.0.9 has been released!</h1>
+<h2>PHP 3.0.9 has been released!</h2>
 <p>
  <span class="newsdate">[06-June-1999]</span>
  More bug fixes, including many in the OCI8 module, and an important fix
@@ -98,7 +101,7 @@ site_header("News Archive - 1999", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Related Books are Available</h1>
+<h2>PHP Related Books are Available</h2>
 <p>
  <span class="newsdate">[12-May-1999]</span>
  Get ready for a wave of PHP related books to hit the shelves!
@@ -108,7 +111,7 @@ site_header("News Archive - 1999", ["cache" => true]);
 
 <hr>
 
-<h1>Zend has been announced</h1>
+<h2>Zend has been announced</h2>
 <p>
  <span class="newsdate">[04-Jan-1999]</span>
  <strong>Zend</strong>, a new optimized engine for PHP has been
@@ -117,4 +120,4 @@ site_header("News Archive - 1999", ["cache" => true]);
  information!
 </p>
 
-<?php site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();

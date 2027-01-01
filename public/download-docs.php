@@ -43,6 +43,7 @@ site_header(
 	[
 		"current" => "docs",
 		'cache_control' => 5 * 60, // 5 minutes
+		'sidebar' => $SIDEBAR_DATA,
 	]
 );
 
@@ -54,8 +55,6 @@ $formats = [
     "HTML Help file (with user notes)" => "chm",
 ];
 ?>
-
-<h1>Download documentation</h1>
 
 <p>
  The PHP manual is available in a selection of languages and
@@ -224,4 +223,4 @@ if (count($found_formats) == 0) {
 }
 ?>
 
-<?php site_footer(['sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();

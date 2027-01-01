@@ -2,10 +2,9 @@
 $_SERVER['BASE_PAGE'] = 'mirroring-troubles.php';
 require_once __DIR__ . '/../include/prepend.inc';
 
-site_header("The PHP mirrors problem and troubleshooting guide", ["current" => "help"]);
+site_header("Common troubles that mirrors of PHP.net face", ["current" => "help"]);
 ?>
 
-<h1>Common troubles that mirrors of PHP.net face</h1>
 <p>
  Mirroring the PHP.net website requires a few specific settings and
  considerations, and this document provides a list of problems with possible

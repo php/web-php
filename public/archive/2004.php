@@ -2,10 +2,13 @@
 $_SERVER['BASE_PAGE'] = 'archive/2004.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 news_archive_sidebar();
-site_header("News Archive - 2004", ["cache" => true]);
+site_header("News Archive - 2004", [
+    "cache" => true,
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+    "sidebar_label" => "Archives by year",
+]);
 ?>
-
-<h1>News Archive - 2004</h1>
 
 <p>
  Here are the most important news items we have published in 2004 on PHP.net.
@@ -13,7 +16,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>A Note on Security in PHP</h1>
+<h2>A Note on Security in PHP</h2>
 
 <p>
  <span class="newsdate">[31-Dec-2004]</span>
@@ -27,7 +30,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>Function list suggestions available</h1>
+<h2>Function list suggestions available</h2>
 <p>
  <span class="newsdate">[27-Dec-2004]</span>
  Surely, some of our visitors are back at work for a few days between
@@ -52,7 +55,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.3.10 &amp; 5.0.3 released!</h1>
+<h2>PHP 4.3.10 &amp; 5.0.3 released!</h2>
 <p>
  <span class="newsdate">[15-Dec-2004]</span>
   The PHP Development Team would like to announce the immediate release of
@@ -71,7 +74,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>Second Bulgarian PHP Conference</h1>
+<h2>Second Bulgarian PHP Conference</h2>
 <p>
  <span class="newsdate">[15-Dec-2004]</span>
  The second Web Technology conference in Bulgaria will be held in March 2005
@@ -87,7 +90,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>International PHP Conference 2005 - Spring Edition (Amsterdam, May 2-4)</h1>
+<h2>International PHP Conference 2005 - Spring Edition (Amsterdam, May 2-4)</h2>
 <p>
  <span class="newsdate">[15-Dec-2004]</span>
  The PHP Center and the Software &amp; Support Verlag are pleased
@@ -106,7 +109,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("http://nosoftwarepatents.com/", "90x40_3.jpg", "No Software Patents"); ?>
 
-<h1>MySQL, RedHat and other partners started a new campaign against software patents</h1>
+<h2>MySQL, RedHat and other partners started a new campaign against software patents</h2>
 <p>
  <span class="newsdate">[01-Nov-2004]</span>
  In order to boost more awareness of the pending software patent issues in the
@@ -122,7 +125,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("http://www.zend.com/php5/contest/", "zendtech_logo.gif", "Zend Technologies"); ?>
 
-<h1>Zend's PHP 5 Coding Contest winners announced</h1>
+<h2>Zend's PHP 5 Coding Contest winners announced</h2>
 <p>
  <span class="newsdate">[25-Oct-2004]</span>
  Congratulations to Qiang Xue, whose application
@@ -143,7 +146,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 <hr>
 
 <?php news_image("http://www.phpquebec.com/modules/news/article.php?storyid=55", "conference_php_quebec.gif", "PHP Québec"); ?>
-<h1>PHP before Canadian government, in Ottawa, October 19th and 20th, 2004</h1>
+<h2>PHP before Canadian government, in Ottawa, October 19th and 20th, 2004</h2>
 <p>
  <span class="newsdate">[12-Oct-2004]</span>
  <a href="http://www.phpquebec.com/">PHP Québec</a>, the profesional association
@@ -158,7 +161,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("http://www.afup.org/forumphp/", "afup2004.jpg", "Forum PHP"); ?>
 
-<h1>Forum PHP in Paris, November 18 &amp; 19, 2004</h1>
+<h2>Forum PHP in Paris, November 18 &amp; 19, 2004</h2>
 <p>
  <span class="newsdate">[28-Sep-2004]</span>
  The French <a href="http://www.afup.org/">AFUP association</a>
@@ -173,7 +176,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 <hr>
 
 <?php news_image("/downloads.php#v5", "php-version5.gif", "PHP 5"); ?>
-<h1>PHP 5.0.2 released!</h1>
+<h2>PHP 5.0.2 released!</h2>
 <p>
  <span class="newsdate">[23-Sep-2004]</span>
  The PHP Development Team is proud to announce the immediate release of <a href="/downloads.php#v5">PHP 5.0.2</a>.
@@ -190,7 +193,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 <hr>
 
 <?php news_image("/downloads.php#v4", "php-version4.gif", "PHP 4"); ?>
-<h1>PHP 4.3.9 released!</h1>
+<h2>PHP 4.3.9 released!</h2>
 <p>
  <span class="newsdate">[22-Sep-2004]</span>
  The PHP Development Team is proud to announce the immediate release of <a href="/downloads.php">PHP 4.3.9</a>.
@@ -208,7 +211,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 <hr>
 
 <?php news_image("http://mysqlcomconeurope.com", "MySQLcomcon_logo.gif", "MySQL"); ?>
-<h1>MySQL ComCon Europe</h1>
+<h2>MySQL ComCon Europe</h2>
 <p>
  <span class="newsdate">[06-Sep-2004]</span>
  The MySQL ComCon Europe 2004 brings together the vigor and excitement of a
@@ -224,7 +227,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>OSCOM.4 with Apache Track</h1>
+<h2>OSCOM.4 with Apache Track</h2>
 <p>
  <span class="newsdate">[14-Aug-2004]</span>
  OSCOM, the international association for Open Source Content Management
@@ -240,7 +243,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>New Installation Instructions</h1>
+<h2>New Installation Instructions</h2>
 <p>
  <span class="newsdate">[14-Aug-2004]</span>
  The latest online version of the PHP Manual contains a completely reorganized
@@ -255,7 +258,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("/downloads.php#v5", "php-version5.gif", "PHP 5"); ?>
 <a id="5.0.1"></a>
-<h1>PHP 5.0.1 Released!</h1>
+<h2>PHP 5.0.1 Released!</h2>
 <p>
  <span class="newsdate">[12-Aug-2004]</span>
  The PHP Development Team would like to announce the immediate availability of <a href="/downloads.php">PHP 5.0.1</a>.
@@ -270,7 +273,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Tunisie Magazine</h1>
+<h2>PHP Tunisie Magazine</h2>
 <p>
  <span class="newsdate">[02-Aug-2004]</span>
  <a href="http://www.phptunisie.net/">PHP Tunisie</a> has just released the
@@ -288,7 +291,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("/downloads.php#v5", "php-version5.gif", "PHP 5"); ?>
 <a id="5.0.0"></a>
-<h1>PHP 5.0.0 Released!</h1>
+<h2>PHP 5.0.0 Released!</h2>
 <p>
  <span class="newsdate">[13-Jul-2004]</span>
  The PHP team is proud to announce the <a href="/downloads.php#v5">final release of PHP 5</a>!
@@ -339,7 +342,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("/downloads.php#v4", "php-version4.gif", "PHP 4"); ?>
 
-<h1>PHP 4.3.8 released!</h1>
+<h2>PHP 4.3.8 released!</h2>
 <p>
  <span class="newsdate">[13-Jul-2004]</span>
  PHP Development Team would like to announce the immediate availability of <a href="/downloads.php">PHP 4.3.8</a>.
@@ -349,7 +352,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>International PHP Conference 2004</h1>
+<h2>International PHP Conference 2004</h2>
 <p>
  <span class="newsdate">[18-Jun-2004]</span>
  The traditional International PHP Conference 2004 will be taking
@@ -370,7 +373,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 <hr>
 
 <?php news_image("http://phparch.com/phpworks", "phpworks.png", "php|works"); ?>
-<h1>php|works - early-bird discount now in effect</h1>
+<h2>php|works - early-bird discount now in effect</h2>
 <p>
  <span class="newsdate">[16-Jun-2004]</span>
  <a href="http://www.phparch.com">php|architect</a> magazine is proud to
@@ -400,7 +403,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 <hr>
 
 <?php news_image("http://lamparea.org/en", "lamparea.png", "Lamp Area"); ?>
-<h1>LAMP area at LinuxTag 2004 in Karlsruhe, Germany</h1>
+<h2>LAMP area at LinuxTag 2004 in Karlsruhe, Germany</h2>
 <p>
  <span class="newsdate">[14-Jun-2004]</span>
  The LAMP area will highlight the use of Linux, Apache, MySQL and PHP as
@@ -425,7 +428,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 <hr>
 
 <?php news_image("/downloads.php#5", "php-version5.gif", "PHP 5"); ?>
-<h1>PHP 5 Release Candidate 3 Released!</h1>
+<h2>PHP 5 Release Candidate 3 Released!</h2>
 <p>
  <span class="newsdate">[8-Jun-2004]</span>
  The <a href="/downloads.php#v5">third (and hopefully final) Release Candidate
@@ -442,7 +445,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("http://www.zend.com/php5/contest/", "zendtech_logo.gif", "Zend Technologies"); ?>
 
-<h1>Zend's PHP 5 Coding Contest</h1>
+<h2>Zend's PHP 5 Coding Contest</h2>
 
 <p>
  <span class="newsdate">[06-Jun-2004]</span>
@@ -466,7 +469,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 <hr>
 
 <?php news_image("/downloads.php#5", "php-version5.gif", "PHP 5"); ?>
-<h1>PHP 5 Release Candidate 2 Released!</h1>
+<h2>PHP 5 Release Candidate 2 Released!</h2>
 <p>
  <span class="newsdate">[25-Apr-2004]</span>
  The <a href="/downloads.php#v5">second Release Candidate of PHP 5</a> is now
@@ -506,7 +509,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>Second PHP Marathon announced</h1>
+<h2>Second PHP Marathon announced</h2>
 <p>
  <span class="newsdate">[06-Apr-2004]</span>
  DotGeek.org is proud to announce the <a href="http://marathon.dotgeek.org/">second
@@ -520,7 +523,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("/downloads.php#5", "php-version5.gif", "PHP 5"); ?>
 <a id="5.0.0RC1"></a>
-<h1>PHP 5 Release Candidate 1 Released!</h1>
+<h2>PHP 5 Release Candidate 1 Released!</h2>
 <p>
  <span class="newsdate">[18-Mar-2004]</span>
  The <a href="/downloads.php#v5">first Release Candidate of PHP 5</a> is finally
@@ -573,7 +576,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <hr>
 
-<h1>Spanish PHP Mailing List Now at PHP.net</h1>
+<h2>Spanish PHP Mailing List Now at PHP.net</h2>
 <p>
  <span class="newsdate">[29-Feb-2004]</span>
  The Spanish PHP mailing list was relocated to our list server.
@@ -587,7 +590,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("http://www.phpconference.com/", "intcon2004spring.png", "International PHP Conference 2004 - Spring Edition"); ?>
 
-<h1>International PHP Conference 2004 Amsterdam: Timetable and Open Source PHP projects</h1>
+<h2>International PHP Conference 2004 Amsterdam: Timetable and Open Source PHP projects</h2>
 <p>
  <span class="newsdate">[27-Feb-2004]</span>
  Having the CfP over now, the organizers of the
@@ -611,7 +614,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("http://conf.phpquebec.org/", "conference_php_quebec.gif", "Conference PHP Quebec"); ?>
 
-<h1>Conf&eacute;rence PHP Qu&eacute;bec 2004 - (Montr&eacute;al, March 25&amp;26rst, 2004)</h1>
+<h2>Conf&eacute;rence PHP Qu&eacute;bec 2004 - (Montr&eacute;al, March 25&amp;26rst, 2004)</h2>
 <p>
  <span class="newsdate">[11-Feb-2004]</span>
  The PHP Qu&eacute;bec Association announces the <a
@@ -635,7 +638,7 @@ site_header("News Archive - 2004", ["cache" => true]);
 
 <?php news_image("http://www.pawscon.com/", "paws_small.jpg", "PHP and Web Standards Conference - UK 2004"); ?>
 
-<h1>PaWS Tickets Now On Sale!</h1>
+<h2>PaWS Tickets Now On Sale!</h2>
 <p>
  <span class="newsdate">[05-Feb-2004]</span>
  The <a href="http://www.pawscon.com/">PaWS Group</a> is proud to announce that
@@ -653,4 +656,4 @@ site_header("News Archive - 2004", ["cache" => true]);
  one of a kind conference!
 </p>
 
-<?php site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();

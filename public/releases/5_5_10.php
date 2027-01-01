@@ -1,11 +1,8 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'releases/5_5_10.php';
 require_once __DIR__ . '/../../include/prepend.inc';
-site_header("PHP 5.5.9 Release Announcement");
+site_header("PHP 5.5.10 Release Announcement");
 ?>
-
-<h1>PHP 5.5.10 Release Announcement</h1>
-
 <p>The PHP Development Team announces the immediate availability of PHP 5.5.10.
 This release fixes several bugs against PHP 5.5.9, as well as CVE-2014-1943, CVE-2014-2270
 and CVE-2013-7327</p>

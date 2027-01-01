@@ -2,10 +2,13 @@
 $_SERVER['BASE_PAGE'] = 'archive/2002.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 news_archive_sidebar();
-site_header("News Archive - 2002", ["cache" => true]);
+site_header("News Archive - 2002", [
+    "cache" => true,
+    "sidebar" => $SIDEBAR_DATA,
+    "sidebar_type" => "nav",
+    "sidebar_label" => "Archives by year",
+]);
 ?>
-
-<h1>News Archive - 2002</h1>
 
 <p>
  Here are the most important news items we have published in 2002 on PHP.net.
@@ -13,7 +16,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Look Back 2002</h1>
+<h2>PHP Look Back 2002</h2>
 <p>
  <span class="newsdate">[31-Dec-2002]</span>
  We are at the end of 2002, and it seemed appropriate to look back on the
@@ -27,7 +30,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.3.0 Released!</h1>
+<h2>PHP 4.3.0 Released!</h2>
 <p>
  <span class="newsdate">[27-Dec-2002]</span>
  The PHP developers are pleased to announce the immediate availability of
@@ -46,7 +49,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://weblabor.hu/php-doc-chm", "chmhelp.gif", "CHM"); ?>
 
-<h1>New Release of the PHP Manual CHM Edition - Please Help Us</h1>
+<h2>New Release of the PHP Manual CHM Edition - Please Help Us</h2>
 <p>
  <span class="newsdate">[27-Dec-2002]</span>
  The 11th sample of the CHM edition is available for download from today. The
@@ -68,7 +71,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://www.mysql.com/events/uc2003/", "mysqluc2003.png", "MySQL Users Conference and Expo 2003"); ?>
 
-<h1>MySQL Users Conference and Expo 2003 in San Jose</h1>
+<h2>MySQL Users Conference and Expo 2003 in San Jose</h2>
 <p>
  <span class="newsdate">[16-Dec-2002]</span>
  MySQL AB is proud to host the world's First Annual MySQL User
@@ -84,7 +87,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP news feed available</h1>
+<h2>PHP news feed available</h2>
 <p>
  <span class="newsdate">[01-Dec-2002]</span>
  The news of PHP.net is available now in RSS 1.0 format via our
@@ -99,7 +102,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://www.afup.org/", "afup-logo.gif", "AFUP"); ?>
 
-<h1>Forum PHP 2002 in Paris, France</h1>
+<h2>Forum PHP 2002 in Paris, France</h2>
 <p>
  <span class="newsdate">[21-Nov-2002]</span>
  The French PHP User Group AFUP invites you to the "Forum PHP 2002" in
@@ -113,7 +116,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Magazine - International Edition</h1>
+<h2>PHP Magazine - International Edition</h2>
 <p>
  <span class="newsdate">[17-Nov-2002]</span>
  Software &amp; Support Verlag GmbH is going to publish an International version
@@ -136,7 +139,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>New Monthly PHP Magazine Launched</h1>
+<h2>New Monthly PHP Magazine Launched</h2>
 <p>
  <span class="newsdate">[15-Nov-2002]</span>
  php|architect, a new monthly magazine dedicated exclusively to PHP, has
@@ -149,7 +152,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Search Bars available for major browsers</h1>
+<h2>PHP Search Bars available for major browsers</h2>
 <p>
  <span class="newsdate">[29-Oct-2002]</span>
  We added a new option to access our site's content quickly. In addition to
@@ -163,7 +166,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP at the LinuxWorld Expo Oct. 29-31th in Frankfurt, Germany</h1>
+<h2>PHP at the LinuxWorld Expo Oct. 29-31th in Frankfurt, Germany</h2>
 <p>
  <span class="newsdate">[28-Oct-2002]</span>
  For the first time the Open Source projects comprising the popular LAMP
@@ -184,7 +187,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>New keyboard shortcuts</h1>
+<h2>New keyboard shortcuts</h2>
 <p>
  <span class="newsdate">[17-Oct-2002]</span>
  We introduced new keyboard shortcuts on the site today to make our pages
@@ -199,7 +202,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.2.3 Released</h1>
+<h2>PHP 4.2.3 Released</h2>
 <p>
  <span class="newsdate">[06-Sept-2002]</span>
  <a href="../downloads.php">PHP 4.2.3</a> has been released with a large number
@@ -212,7 +215,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://www.php-conference.de/2002/index_en.php", "phpconf2002.gif", "PHP Conference 2002"); ?>
 
-<h1>International PHP Conference 2002 (Frankfurt, Nov 3-6)</h1>
+<h2>International PHP Conference 2002 (Frankfurt, Nov 3-6)</h2>
 <p>
  <span class="newsdate">[05-Sept-2002]</span>
  After the big success of last year's first International PHP Conference this
@@ -241,7 +244,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://www.php-con.com/", "phpcon2002.png", "PHPCon 2002"); ?>
 
-<h1>PHPCon 2002 (California, Oct 24-25)</h1>
+<h2>PHPCon 2002 (California, Oct 24-25)</h2>
 <p>
  <span class="newsdate">[05-Sept-2002]</span>
  <a href="http://www.php-con.com" title="PHPCon 2002">PHPCon 2002</a>, a
@@ -274,7 +277,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>Printer friendly manual pages with notes</h1>
+<h2>Printer friendly manual pages with notes</h2>
 <p>
  <span class="newsdate">[03-Aug-2002]</span>
  Starting from today, the manual pages are not only available in their
@@ -286,7 +289,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>ActiveState Awards</h1>
+<h2>ActiveState Awards</h2>
 <p>
  <span class="newsdate">[31-Jul-2002]</span> ActiveState is pleased to announce
  the winners of the 2002 Active Awards, presented at the O'Reilly Open Source
@@ -311,7 +314,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.2.2 released in response to vulnerability</h1>
+<h2>PHP 4.2.2 released in response to vulnerability</h2>
 
 <p>
  <span class="newsdate">[22-Jul-2002]</span> The PHP Group today announced
@@ -324,7 +327,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>New comp.lang.php newsgroup started</h1>
+<h2>New comp.lang.php newsgroup started</h2>
 
 <p>
  <span class="newsdate">[09-Jul-2002]</span> comp.lang.php was created yesterday,
@@ -350,7 +353,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php print_image("news/engine.gif", "Zend Engine 2", "right"); ?>
 
-<h1>Alpha 2 of PHP w/ the Zend Engine 2 Now Available</h1>
+<h2>Alpha 2 of PHP w/ the Zend Engine 2 Now Available</h2>
 <p>
  <span class="newsdate">[30-Jun-2002]</span>
  The second alpha release of PHP w/ Zend Engine 2 is <a href="/downloads.php">now
@@ -376,7 +379,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP for NetWare (Beta) Released</h1>
+<h2>PHP for NetWare (Beta) Released</h2>
 <p>
  <span class="newsdate">[27-May-2002]</span>
  A Beta version of PHP for NetWare is available on the
@@ -389,7 +392,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://www.linuxtag.org/2002/deutsch/showitem.php3?item=30&amp;lang=en", "linuxtag3.gif", "LinuxTag"); ?>
 
-<h1>LinuxTag 2002: 6 - 9th June, Karlsruhe, Germany</h1>
+<h2>LinuxTag 2002: 6 - 9th June, Karlsruhe, Germany</h2>
 <p>
  <span class="newsdate">[23-May-2002]</span> PHP will be attending
  <a href="http://www.linuxtag.org/2002/deutsch/showitem.php3?item=30&amp;lang=en">LinuxTag</a>
@@ -404,7 +407,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Coding Contest</h1>
+<h2>PHP Coding Contest</h2>
 <p>
  <span class="newsdate">[16-May-2002]</span>
  CodeWalkers have started a new fortnightly PHP contest. Every two weeks, there
@@ -415,7 +418,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.2.1 released</h1>
+<h2>PHP 4.2.1 released</h2>
 <p>
  <span class="newsdate">[13-May-2002]</span>
  The PHP Group is happy to announce the <a href="/downloads.php">immediate
@@ -435,7 +438,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://www.php-award.net/", "phpaward_100.gif", "PHP Award"); ?>
 
-<h1>PHP Award 2002</h1>
+<h2>PHP Award 2002</h2>
 <p>
  <span class="newsdate">[27-Apr-2002]</span>
  The Association Fran?aise des Utilisateurs de PHP (AFUP) and
@@ -449,7 +452,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP.net: A Tourist's Guide</h1>
+<h2>PHP.net: A Tourist's Guide</h2>
 <p>
  <span class="newsdate">[26-Apr-2002]</span>
  Damien Seguy has written <a href="/sites.php">a tourist's guide</a> to the
@@ -462,7 +465,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP 4.2.0 released</h1>
+<h2>PHP 4.2.0 released</h2>
 <p>
  <span class="newsdate">[22-Apr-2002]</span>
  The PHP Group is happy to announce the <a href="/downloads.php">immediate
@@ -482,7 +485,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://weblabor.hu/php-doc-chm", "chmhelp.gif", "CHM"); ?>
 
-<h1>Fifth sample of 'PHP Manual CHM Edition'</h1>
+<h2>Fifth sample of 'PHP Manual CHM Edition'</h2>
 
 <p>
  <span class="newsdate">[20-Apr-2002]</span>
@@ -502,7 +505,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://www.phpmag.de/", "phpmag.gif", "PHP Magazin"); ?>
 
-<h1>PHP Magazin out now!</h1>
+<h2>PHP Magazin out now!</h2>
 <p>
  <span class="newsdate">[26-Mar-2002]</span>
  The Software &amp; Support Verlag, based in Frankfurt,
@@ -514,7 +517,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>New PHP.net URL Howto</h1>
+<h2>New PHP.net URL Howto</h2>
 <p>
  <span class="newsdate">[23-Mar-2002]</span>
  Ever wondered what you can type in your browsers location
@@ -529,7 +532,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://www.php-ev.de/documents/phpdoc/protocol.html", "brain.gif", "PHPDoc Brain"); ?>
 
-<h1>PHP Documentation Team Meeting</h1>
+<h2>PHP Documentation Team Meeting</h2>
 <p>
  <span class="newsdate">[13-Mar-2002]</span>
  The <a href="http://www.php-ev.de/documents/phpdoc/protocol.html">notes
@@ -539,7 +542,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Security Update - Windows Version</h1>
+<h2>PHP Security Update - Windows Version</h2>
 <p>
  <span class="newsdate">[12-Mar-2002]</span>
  Following up from the previous annoucement, PHP 4.1.2 has been released for
@@ -551,7 +554,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP Security Update</h1>
+<h2>PHP Security Update</h2>
 <p>
  <span class="newsdate">[27-Feb-2002]</span>
  Due to a security issue found in all versions of PHP (including 3.x and 4.x), a
@@ -564,7 +567,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <hr>
 
-<h1>PHP-GTK 0.5.0 released</h1>
+<h2>PHP-GTK 0.5.0 released</h2>
 
 <p>
  <span class="newsdate">[24-Jan-2002]</span>
@@ -585,7 +588,7 @@ site_header("News Archive - 2002", ["cache" => true]);
 
 <?php news_image("http://www.phpconference.de/2001/index_en.php", "international_conference.gif", "International PHP Conference 2001"); ?>
 
-<h1>International PHP Conference slides available</h1>
+<h2>International PHP Conference slides available</h2>
 
 <p>
  <span class="newsdate">[10-Jan-2002]</span>
@@ -601,4 +604,4 @@ site_header("News Archive - 2002", ["cache" => true]);
  <li><a href="http://www.phpconference.de/2001/images/PHP_Konferenz/">Conference photos</a></li>
 </ul>
 
-<?php site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+<?php site_footer();

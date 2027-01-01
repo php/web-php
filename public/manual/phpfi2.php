@@ -10,9 +10,7 @@ when it is bad, it is better than nothing.
                 ++ Dick Brandon
 -->
 
-  <h1 style="text-align: center;">PHP/FI Version 2.0</h1>
-
-  <h1>Table of Contents</h1>
+  <h2>Table of Contents</h2>
 
   <ol>
     <li><a href="#history">Brief History</a></li>

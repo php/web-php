@@ -4,8 +4,6 @@ require_once __DIR__ . '/../include/prepend.inc';
 site_header("Privacy Policy", ["current" => "footer"]);
 ?>
 
-<h1>Privacy Policy</h1>
-
 <p>
  This privacy policy covers php.net and its associated mirrors.
 </p>

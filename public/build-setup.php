@@ -20,11 +20,11 @@ site_header(
         "css" => [
             "code-syntax.css",
         ],
+        "sidebar" => $SIDEBAR_DATA,
     ],
 );
 
 ?>
-<h2 id="os-prep" class="content-header">Operating System Preparation</h2>
 <div class="content-box">
 <p>
     Improving PHP requires a working build environment to test changes, the following section deals with setting up a working build environment.
@@ -191,4 +191,4 @@ make install</pre>
 </div>
 </div>
 <?php
-site_footer(['sidebar' => $SIDEBAR_DATA]);
+site_footer();

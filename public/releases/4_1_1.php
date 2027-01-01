@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/4_1_1.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 4.1.1 Release Announcement");
 ?>
-
-<h1>PHP 4.1.1 Release Announcement</h1>
-
 <p>
  Due to a few bugs in PHP 4.1.0, we decided to release PHP 4.1.1.  The bugs
  that were fixed are not major ones but minor ones, which could be annoying

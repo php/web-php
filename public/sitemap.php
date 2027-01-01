@@ -4,8 +4,6 @@ require_once __DIR__ . '/../include/prepend.inc';
 site_header("Sitemap", ["current" => "help"]);
 ?>
 
-<h1>PHP.net Sitemap</h1>
-
 <h2>News</h2>
 
 <ul>

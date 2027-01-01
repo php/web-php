@@ -43,25 +43,26 @@ function changelog_makelink(string $branch): string {
     return '<a href="#PHP_' . urlencode(strtr($branch, '.', '_')) . '">' . htmlentities($branch) . '</a>';
 }
 
+/**
+ * @param list<string> $minor_versions
+ */
 function changelog_header(int $major_version, array $minor_versions): void {
     site_header("PHP {$major_version} ChangeLog", [
         'current' => 'docs',
         'css' => ['changelog.css'],
-        'layout_span' => 12,
         'cache' => true,
         'cache_control' => 30 * 60, // 30 minutes
+        'sidebar' => changelog_sidebar($major_version, $minor_versions),
+        'sidebar_type' => 'nav',
+        'sidebar_label' => 'ChangeLogs',
     ]);
-    echo "<h1>PHP {$major_version} ChangeLog</h1>\n";
-    $glue = '';
-    foreach ($minor_versions as $branch) {
-        echo $glue, changelog_makelink($branch);
-        $glue = ' | ';
-    }
-    echo "\n";
 }
 
-function changelog_footer(int $current_major, array $minor_versions): void {
-    $sidebar = "<div class=\"panel\">ChangeLogs<div class=\"body\"><ul>\n";
+/**
+ * @param list<string> $minor_versions
+ */
+function changelog_sidebar(int $current_major, array $minor_versions): string {
+    $sidebar = "<div class=\"panel\"><div class=\"headline\">ChangeLogs</div><div class=\"body\"><ul>\n";
     foreach ([8, 7, 5, 4] as $major) {
         if ($major === $current_major) {
             $sidebar .= "  <li><b>PHP {$major}.x</b>\n    <ul>";
@@ -73,5 +74,12 @@ function changelog_footer(int $current_major, array $minor_versions): void {
             $sidebar .= "  <li><a href=\"/ChangeLog-{$major}.php\">PHP {$major}.x</a></li>\n";
         }
     }
-    site_footer(['sidebar' => "$sidebar</ul></div></div>"]);
+    return "$sidebar</ul></div></div>";
+}
+
+/**
+ * @param list<string> $minor_versions
+ */
+function changelog_footer(int $current_major, array $minor_versions): void {
+    site_footer();
 }

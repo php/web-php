@@ -72,8 +72,6 @@ if (isset($_POST['action'])) {
 
 // No form submitted
 ?>
-<h1>Mailing Lists</h1>
-
 <p>
  There are many PHP-related mailing lists available on our server.
  Most of them are archived, and all of them are available as newsgroups

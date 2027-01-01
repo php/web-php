@@ -1,11 +1,8 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'copyright.php';
 require_once __DIR__ . '/../include/prepend.inc';
-site_header("Copyright", ["current" => "footer"]);
+site_header("Website Copyright", ["current" => "footer"]);
 ?>
-
-<a id="copyright"></a>
-<h1>Website Copyright</h1>
 
 <p>
  The code, text, PHP logo, and graphical elements on this website

@@ -339,14 +339,20 @@ function news_archive_sidebar(): void
 {
     global $SIDEBAR_DATA;
     $SIDEBAR_DATA = '
-<h3 class="announcements">Archives by year</h3>
-
+<div class="panel">
+  <div class="headline">Archives by year</div>
+  <div class="body">
+    <ul>
 ';
     for ($i = date("Y"); $i >= 1998; $i--) {
         $pagename = "archive/$i.php";
-        $classname = ($pagename == $_SERVER['BASE_PAGE'] ? " active" : '');
-        $SIDEBAR_DATA .= "<p class='panel{$classname}'><a href=\"/{$pagename}\">{$i}</a></p>\n";
+        $current = ($pagename == $_SERVER['BASE_PAGE'] ? ' aria-current="page"' : '');
+        $SIDEBAR_DATA .= "      <li><a href=\"/{$pagename}\"{$current}>{$i}</a></li>\n";
     }
+    $SIDEBAR_DATA .= '    </ul>
+  </div>
+</div>
+';
 }
 
 // Get Last-Modified timestamp for a year's archive page:
@@ -452,6 +458,8 @@ function site_header(?string $title = NULL, array $config = []): void
 {
     global $MYSITE, $LANG;
 
+    // The content layout shows the title as passed, without the "PHP: " prefix.
+    $pageTitle = (string) $title;
     $title = $title ? "PHP: {$title}" : 'PHP';
     $meta_image_path = $MYSITE . 'images/meta-image.png';
     $meta_description = $config['description'] ?? "PHP is a popular general-purpose scripting language that powers everything from your blog to the most popular websites in the world.";
@@ -461,7 +469,21 @@ function site_header(?string $title = NULL, array $config = []): void
         "current" => "",
         "meta-navigation" => [],
         'classes' => '',
-        'layout_span' => 9,
+        // 'content' wraps the page in the content layout (see
+        // content-layout.inc); 'custom' is for pages that render their own
+        // (the homepage and the release pages).
+        'layout' => 'content',
+        // For the 'content' layout: a sidebar, placed below the body on
+        // smaller devices. With 'sidebar_type' => 'nav' (e.g. for a table of
+        // contents), it is placed above the body on mobile, collapsed, behind a
+        // 'sidebar_label' toggle ('On this page' by default).
+        'sidebar' => '',
+        'sidebar_type' => '',
+        'sidebar_label' => '',
+        // Also for the 'content' layout: links shown above the title, and
+        // false to leave the title out (for pages whose body starts with its own).
+        'breadcrumbs' => [],
+        'page_title' => true,
         "cache" => false,
         'cache_control' => false,
         "headsup" => "",
@@ -480,6 +502,7 @@ META
     ];
 
     $config = array_merge($defaults, $config);
+    site_layout($config['layout']);
 
     // Set OG defaults
     $og = [
@@ -499,8 +522,6 @@ META
     $config["headsup"] = get_news_changes();
 
     $lang = (new Languages())->convert($config["lang"]);
-    // The third-party extensions manual is not a language, but has its own TOC.
-    $config["toc_lang"] = $config["lang"] === "extensions" ? "extensions" : $lang;
     $curr = $config["current"];
     $classes = $config['classes'];
 
@@ -511,9 +532,57 @@ META
 
     require __DIR__ . "/header.inc";
 }
+/**
+ * The layout the current page uses ('content', or 'custom' when the page
+ * renders its own). site_header() sets it, so site_footer() can close it.
+ */
+function site_layout(?string $layout = null): string
+{
+    static $current = 'content';
+
+    if ($layout !== null) {
+        $current = $layout;
+    }
+
+    return $current;
+}
+
+/**
+ * For the 'content' layout, passing 'sidebar' here is deprecated: pass it to
+ * site_header() instead. It still works, rendered below the body.
+ */
 function site_footer(array $config = []): void
 {
     require __DIR__ . "/footer.inc";
+}
+
+/**
+ * Inline include/svg/{$name}.svg (e.g. 'logos/nike'), so it can use
+ * currentColor and the page's CSS variables. The attributes are added to its
+ * root <svg>; it is hidden from screen readers unless it is given an aria-label.
+ *
+ * @param array<string, string> $attributes
+ */
+function site_svg(string $name, array $attributes = []): string
+{
+    static $files = [];
+    $svg = $files[$name] ??= trim((string) file_get_contents(__DIR__ . "/svg/$name.svg"));
+
+    if (!isset($attributes['aria-label'])) {
+        $attributes['aria-hidden'] = 'true';
+    }
+
+    $html = '';
+    foreach ($attributes as $attribute => $value) {
+        $html .= ' ' . $attribute . '="' . htmlspecialchars($value) . '"';
+    }
+
+    return substr_replace($svg, $html, strlen('<svg'), 0);
+}
+
+function site_icon(string $name, string $class = 'icon'): string
+{
+    return site_svg($name, ['class' => $class]);
 }
 
 // Render the shared footer template to a string
@@ -528,6 +597,41 @@ function fancy_footer(string $extraCredit = ''): string
     ob_start();
     require __DIR__ . "/shared-footer.inc";
     return (string) ob_get_clean();
+}
+
+function get_news_changes(): string|false
+{
+    $lastNews = (new NewsHandler())->getLastestNews();
+    if ($lastNews === null) {
+        return false;
+    }
+
+    $date = date_create($lastNews["updated"]);
+    if ($date === false) {
+        return false;
+    }
+    if (isset($_COOKIE["LAST_NEWS"]) && $_COOKIE["LAST_NEWS"] >= $date->getTimestamp()) {
+        return false;
+    }
+
+    /* It is a bug when this happens.. but I don't know where it is coming from */
+    if (!isset($_SERVER["BASE_PAGE"])) {
+        return false;
+    }
+    if ($_SERVER["BASE_PAGE"] == "index.php") {
+        return false;
+    }
+
+    $date->modify("+1 week");
+    if ($date->getTimestamp() > $_SERVER["REQUEST_TIME"]) {
+        $link = preg_replace('~^(http://php.net/|https://www.php.net/)~', '/', $lastNews["link"][0]["href"]);
+        $title = $lastNews["title"];
+        $label = NewsHandler::isSecurity($lastNews)
+            ? "<span class='headsup__label headsup__label--security'>Security</span>"
+            : "<span class='headsup__label'>News</span>";
+        return "{$label} <a href='{$link}'>{$title}</a>";
+    }
+    return false;
 }
 
 function sha256_html(string $checksum): string
@@ -568,111 +672,3 @@ function get_nav_items(): array {
   ];
 }
 
-function get_news_changes()
-{
-    $lastNews = (new NewsHandler())->getLastestNews();
-    if ($lastNews === null) {
-        return false;
-    }
-
-    $date = date_create($lastNews["updated"]);
-    if (isset($_COOKIE["LAST_NEWS"]) && $_COOKIE["LAST_NEWS"] >= $date->getTimestamp()) {
-        return false;
-    }
-
-    /* It is a bug when this happens.. but I don't know where it is coming from */
-    if (!isset($_SERVER["BASE_PAGE"])) {
-        return false;
-    }
-    if ($_SERVER["BASE_PAGE"] == "index.php") {
-        return false;
-    }
-
-    $date->modify("+1 week");
-    if ($date->getTimestamp() > $_SERVER["REQUEST_TIME"]) {
-        $link = preg_replace('~^(http://php.net/|https://www.php.net/)~', '/', $lastNews["link"][0]["href"]);
-        $title = $lastNews["title"];
-        return "<a href='{$link}'>{$title}</a>";
-    }
-    return false;
-}
-
-function doc_toc($lang): void {
-    $file = ProjectGlobals::getPublicRoot() . "/manual/$lang/toc/index.inc";
-    if (!file_exists($file)) {
-        $lang = "en"; // Fallback on English if the translation doesn't exist
-        $file = ProjectGlobals::getPublicRoot() . "/manual/en/toc/index.inc";
-    }
-    require ProjectGlobals::getPublicRoot() . "/manual/$lang/toc/index.inc";
-
-    if ($lang === "extensions") {
-        // The third-party extensions manual (php/doc-extensions) has its own,
-        // smaller set of sections.
-        $extensionsToc = $TOC ?? [];
-
-        echo "<dl>\n";
-        doc_toc_list($lang, $extensionsToc, "langref");
-        echo "</dl>\n";
-
-        echo "<dl>\n";
-        doc_toc_list($lang, $extensionsToc, "extensions");
-        echo "</dl>\n";
-    } else {
-        echo "<dl>\n";
-        doc_toc_list($lang, $TOC, "getting-started");
-        doc_toc_list($lang, $TOC, "langref");
-        echo "</dl>\n";
-
-        echo "<dl>\n";
-        doc_toc_list($lang, $TOC, "security");
-        doc_toc_list($lang, $TOC, "features");
-        echo "</dl>\n";
-
-        echo "<dl>\n";
-        doc_toc_list($lang, $TOC, "funcref");
-        echo "</dl>\n";
-    }
-
-    echo "<dl>\n";
-    echo "<dt>Keyboard Shortcuts</dt>";
-    echo "<dt>?</dt>\n";
-    echo "<dd>This help</dd>\n";
-    echo "<dt>j</dt>\n";
-    echo "<dd>Next menu item</dd>\n";
-    echo "<dt>k</dt>\n";
-    echo "<dd>Previous menu item</dd>\n";
-    echo "<dt>g p</dt>\n";
-    echo "<dd>Previous man page</dd>\n";
-    echo "<dt>g n</dt>\n";
-    echo "<dd>Next man page</dd>\n";
-    echo "<dt>G</dt>\n";
-    echo "<dd>Scroll to bottom</dd>\n";
-    echo "<dt>g g</dt>\n";
-    echo "<dd>Scroll to top</dd>\n";
-    echo "<dt>g h</dt>\n";
-    echo "<dd>Goto homepage</dd>\n";
-    echo "<dt>g s</dt>\n";
-    echo "<dd>Goto search<br>(current page)</dd>\n";
-    echo "<dt>/</dt>\n";
-    echo "<dd>Focus search box</dd>\n";
-    echo "</dl>";
-
-}
-function doc_toc_list($lang, $index, $file): void {
-    include ProjectGlobals::getPublicRoot() . "/manual/$lang/toc/$file.inc";
-
-    doc_toc_title($lang, $index, $file);
-    foreach ($TOC as $entry) {
-        echo "\t<dd><a href='/manual/$lang/{$entry[0]}'>{$entry[1]}</a></dd>\n";
-    }
-}
-function doc_toc_title($lang, $index, $file, $elm = "dt"): void {
-    foreach ($index as $entry) {
-        if ($entry[0] == "$file.php") {
-            $link = $entry[0];
-            $title = $entry[1];
-            break;
-        }
-    }
-    echo "<$elm><a href='/manual/$lang/$link'>$title</a></$elm>\n";
-}

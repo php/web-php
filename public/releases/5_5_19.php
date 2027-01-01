@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_5_19.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.5.19 Release Announcement");
 ?>
-
-<h1>PHP 5.5.19 Release Announcement</h1>
-
      <p>The PHP development team announces the immediate availability of PHP
      5.5.19. This release fixes several bugs and one CVE in the fileinfo extension.
 

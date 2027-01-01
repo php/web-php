@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_5_14.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.5.14 Release Announcement");
 ?>
-
-<h1>PHP 5.5.14 Release Announcement</h1>
-
 <p>The PHP Development Team announces the immediate availability of PHP 5.5.14.
 This release fixes several bugs against PHP 5.5.13.
 Also, this release fixes a total of 8 CVEs, half of them concerning the FileInfo

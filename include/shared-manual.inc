@@ -47,24 +47,30 @@ function manual_notes($notes):void {
     }
 
     $userContributedNotes = autogen('user_contributed_notes', $LANG);
-    echo <<<END_USERNOTE_HEADER
-<section id="usernotes">
- <div class="head">
-  <h3 class="title">$userContributedNotes {$noteCountHtml}</h3>
- </div>
-END_USERNOTE_HEADER;
 
-    // If we have no notes, then inform the user
     if ($num_notes === 0) {
         $noUserContributedNotes = autogen('no_user_notes', $LANG);
-        echo "\n <div class=\"note\">$noUserContributedNotes</div>";
+        echo <<<END_USERNOTE_HEADER
+<section id="usernotes">
+ <div class="head">
+  <h3 class="title">$userContributedNotes</h3>
+ </div>
+ <div class="note">$noUserContributedNotes</div>
+END_USERNOTE_HEADER;
     } else {
-        // If we have notes, print them out
+        echo <<<END_USERNOTE_HEADER
+<section id="usernotes">
+ <details class="usernotes-toggle">
+  <summary class="head">
+   <h3 class="title">$userContributedNotes {$noteCountHtml}</h3>
+  </summary>
+END_USERNOTE_HEADER;
         echo '<div id="allnotes">';
         foreach ($notes as $note) {
             manual_note_display($note);
         }
         echo "</div>\n";
+        echo " </details>\n";
     }
     echo "<div class=\"foot\">$disabled</div>\n";
     echo "</section>";
@@ -215,14 +221,6 @@ function manual_navigation_related(array $setup) {
         ];
     }
 
-    // The index manual page has no parent..
-    if ($setup["up"][0]) {
-        $last_item = [
-            "title" => $setup["up"][1],
-            "link" => $setup["up"][0],
-        ];
-        $siblings = [array_merge($last_item, ["children" => $siblings])];
-    }
     return $siblings;
 }
 
@@ -255,9 +253,6 @@ function manual_navigation_methodname($methodname) {
 function manual_setup($setup): void {
     global $PGI, $MYSITE, $USERNOTES;
 
-    //TODO: get rid of this hack to get the related items into manual_footer
-    global $__RELATED;
-
     if (!isset($setup["toc_deprecated"])) {
         $setup["toc_deprecated"] = [];
     }
@@ -273,7 +268,8 @@ function manual_setup($setup): void {
     $timestamps = [
         filemtime(ProjectGlobals::getPublicRoot() . "/" . $_SERVER["BASE_PAGE"]),
         filemtime(ProjectGlobals::getProjectRoot() . "/include/prepend.inc"),
-        filemtime(ProjectGlobals::getPublicRoot() . "/styles/theme-base.css"),
+        filemtime(ProjectGlobals::getPublicRoot() . "/styles/manual.css"),
+        filemtime(ProjectGlobals::getPublicRoot() . "/js/manual.js"),
     ];
 
     // Load user note for this page
@@ -292,12 +288,19 @@ function manual_setup($setup): void {
     $lastmod = max($timestamps);
 
     $breadcrumbs = manual_navigation_breadcrumbs($setup);
-    $__RELATED['toc'] = manual_navigation_related($setup);
-    $__RELATED['toc_deprecated'] = manual_navigation_deprecated($setup);
 
     $config = [
         "current" => "docs",
+        "css" => ["manual.css"],
+        "js_files" => ["js/manual.js"],
         "breadcrumbs" => $breadcrumbs,
+        "pager" => manual_navigation_pager($setup),
+        // Manual pages start with their own title.
+        "page_title" => false,
+        "sidebar" => manual_navigation_sidebar($setup),
+        "sidebar_type" => "nav",
+        "sidebar_label" => $setup["up"][1] ?: "Contents",
+        "language_switcher" => $isExtensionsManual ? [] : manual_language_switcher($setup["head"][1], $setup["this"][0]),
         "languages" => $isExtensionsManual ? [] : array_keys(Languages::ACTIVE_ONLINE_LANGUAGES),
         "meta-navigation" => [
             "contents" => $base . $setup["home"][0],
@@ -307,62 +310,100 @@ function manual_setup($setup): void {
         ],
         "lang" => $setup["head"][1],
         "thispage" => $setup["this"][0],
-        "prev" => $setup["prev"],
-        "next" => $setup["next"],
         "cache" => $lastmod,
         'cache_control' => 5 * 60, // 5 minutes
         "description" => $setup["this"][2] ?? null,
     ];
     site_header($setup["this"][1] . " - Manual", $config);
-
-    if ($isExtensionsManual) {
-        return;
-    }
-
-    $languageChooser = manual_language_chooser($config['lang'], $config['thispage']);
-
-    echo <<<PAGE_TOOLS
-  <div class="page-tools">
-    <div class="change-language">
-      {$languageChooser}
-    </div>
-  </div>
-PAGE_TOOLS;
 }
 
-function manual_language_chooser($currentlang, $currentpage) {
-    global $LANG;
-
-    // Prepare the form with all the options
-    $othersel = ' selected="selected"';
-    $out = [];
+/**
+ * The manual's translations, for the site header's language switcher.
+ *
+ * @return list<array{name: string, url: string, selected: bool}>
+ */
+function manual_language_switcher(string $currentlang, string $currentpage): array {
+    $languages = [];
+    $selected = false;
     foreach (Languages::ACTIVE_ONLINE_LANGUAGES as $lang => $text) {
-        $selected = '';
-        if ($lang == $currentlang) {
-            $selected = ' selected="selected"';
-            $othersel = '';
-        }
-        $out[] = "<option value='$lang/$currentpage'$selected>$text</option>";
+        $languages[] = [
+            'name' => $text,
+            'url' => '/manual/change.php?page=' . urlencode("$lang/$currentpage"),
+            'selected' => $lang === $currentlang,
+        ];
+        $selected = $selected || $lang === $currentlang;
     }
-    $out[] = "<option value='help-translate.php'{$othersel}>Other</option>";
-    $format_options = implode("\n" . str_repeat('  ', 6), $out);
+    $languages[] = [
+        'name' => 'Other',
+        'url' => '/manual/change.php?page=help-translate.php',
+        'selected' => !$selected,
+    ];
 
-    $changeLanguage = autogen('change_language', $LANG);
-    $r = <<<CHANGE_LANG
-      <form action="/manual/change.php" method="get" id="changelang" name="changelang">
-        <fieldset>
-          <label for="changelang-langs">$changeLanguage:</label>
-          <select onchange="document.changelang.submit()" name="page" id="changelang-langs">
-            {$format_options}
-          </select>
-        </fieldset>
-      </form>
-CHANGE_LANG;
-    return trim($r);
+    return $languages;
+}
+
+/**
+ * The pages next to this one in the manual (and its deprecated ones), for the
+ * sidebar.
+ *
+ * @param array<string, mixed> $setup
+ */
+function manual_navigation_sidebar(array $setup): string {
+    $list = static function (array $items): string {
+        $html = '';
+        foreach ($items as $item) {
+            $current = $item['current'] ? ' aria-current="page"' : '';
+            // Let long namespaced names (Random\Engine\...) wrap after each separator.
+            $title = str_replace('\\', '\\<wbr>', $item['title']);
+            $html .= "      <li><a href=\"{$item['link']}\"{$current}>{$title}</a></li>\n";
+        }
+        return $html;
+    };
+
+    $related = manual_navigation_related($setup);
+    if ($related === []) {
+        return '';
+    }
+
+    $up = ($setup['up'][0] ?? false)
+        ? "<a href=\"{$setup['up'][0]}\">{$setup['up'][1]}</a>"
+        : 'Contents';
+    $html = "<div class=\"panel\">\n  <div class=\"headline\">{$up}</div>\n  <div class=\"body\">\n    <ul>\n"
+        . $list($related)
+        . "    </ul>\n";
+
+    // In the same panel, so one long list scrolls as a whole.
+    $deprecated = manual_navigation_deprecated($setup);
+    if ($deprecated) {
+        $html .= "    <p class=\"page-sidebar-subhead\">Deprecated</p>\n    <ul>\n"
+            . $list($deprecated)
+            . "    </ul>\n";
+    }
+
+    return $html . "  </div>\n</div>\n";
+}
+
+/**
+ * The previous and next pages of the manual, for the header.
+ *
+ * @param array<string, mixed> $setup
+ * @return array<string, array{title: string, link: string}>
+ */
+function manual_navigation_pager(array $setup): array {
+    $pager = [];
+    foreach (['prev', 'next'] as $key) {
+        if ($setup[$key][0] ?? false) {
+            // Long names can wrap after "-" and "_", as in the sidebar.
+            $title = str_replace(['-', '_'], ['-&#8203;', '_&#8203;'], $setup[$key][1]);
+            $pager[$key] = ['title' => $title, 'link' => $setup[$key][0]];
+        }
+    }
+
+    return $pager;
 }
 
 function manual_footer($setup): void {
-    global $USERNOTES, $__RELATED, $LANG;
+    global $USERNOTES, $LANG;
 
     $id = substr($setup['this'][0], 0, -4);
     $repo = strtolower($setup["head"][1]); // pt_BR etc.
@@ -415,10 +456,7 @@ function manual_footer($setup): void {
 CONTRIBUTE;
 
     manual_notes($USERNOTES);
-    site_footer([
-        'related_menu' => $__RELATED['toc'],
-        'related_menu_deprecated' => $__RELATED['toc_deprecated'],
-    ]);
+    site_footer();
 }
 
 // This function takes a DateTime object and returns a formated string of the time difference relative to now
@@ -451,10 +489,11 @@ function contributors($setup) {
     }
 
     $contributorList = "<li>" . implode("</li><li>", $setup["history"]["contributors"]) . "</li>";
+    $title = $setup["this"][1];
 
     echo <<<CONTRIBUTORS
 <div class="book">
-  <h1 class="title">Output Buffering Control</h1>
+  <h1 class="title">{$title}</h1>
   The following have authored commits that contributed to this page:
   <ul>
    $contributorList

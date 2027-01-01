@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_4_39.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.4.39 Release Announcement");
 ?>
-
-<h1>PHP 5.4.39 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP
 5.4.39. Six security-related bugs were fixed in this release, including CVE-2015-0231, CVE-2015-2305 and CVE-2015-2331.
 

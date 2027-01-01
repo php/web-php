@@ -5,8 +5,6 @@ require_once __DIR__ . '/../include/historical_mirrors.inc';
 site_header("Thanks", ["current" => "community"]);
 ?>
 
-<h1>Thanks</h1>
-
 <ul class="thanks-list">
     <li class="thanks">
         <a href="http://www.easydns.com/?V=698570efeb62a6e2" class="thanks__logo">
@@ -53,7 +51,7 @@ site_header("Thanks", ["current" => "community"]);
     </li>
 </ul>
 
-<h1>Thanks Emeritus</h1>
+<h2>Thanks Emeritus</h2>
 
 <p>
     Special 'legacy' thanks go to the people and companies who have helped

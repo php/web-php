@@ -1,11 +1,8 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'releases/5_5_8.php';
 require_once __DIR__ . '/../../include/prepend.inc';
-site_header("PHP 5.5.7 Release Announcement");
+site_header("PHP 5.5.8 Release Announcement");
 ?>
-
-<h1>PHP 5.5.8 Release Announcement</h1>
-
 <p>The PHP Development Team announces the immediate availability of PHP 5.5.8.
 This release fixes about 20 bugs against PHP 5.5.7.</p>
 

@@ -39,8 +39,6 @@ if (is_official_mirror()) {
 site_header("Information About This PHP Mirror Site", ["current" => "community"]);
 ?>
 
-<h1>Information About This PHP Mirror Site</h1>
-
 <p>
  Here you can get more information about this PHP Mirror site, as
  well as some details about the provider. The information you find

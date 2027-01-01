@@ -109,19 +109,20 @@ if (count($temp) > 0) {
 if (count($maybe) > 0) { $head_options = ["noindex"]; }
 else { $head_options = []; }
 
-site_header("Manual Quick Reference", $head_options + ["current" => "help"]);
-
 // Note: $notfound is defined (with htmlspecialchars) inside manual-lookup.php
 $notfound_enc = urlencode($notfound);
 
+site_header("PHP Function List", $head_options + [
+    "current" => "help",
+    "sidebar" => '<p class="panel"><a href="/search.php?show=all&amp;pattern=' . $notfound_enc . '">Full website search</a></p>',
+]);
+
 if ($snippet = is_known_snippet($notfound)) {
-    echo "<h1>Related snippet found for '{$notfound}'</h1>";
+    echo "<h2>Related snippet found for '{$notfound}'</h2>";
     echo "<p>{$snippet}</p>";
 }
 
 ?>
-
-<h1>PHP Function List</h1>
 
 <?php if (!empty($notfound) && count($maybe) > 0) { ?>
 
@@ -132,7 +133,5 @@ if ($snippet = is_known_snippet($notfound)) {
 <?php
 quickref_table($maybe, false);
 
-site_footer([
-    "sidebar" => '<p class="panel"><a href="/search.php?show=all&amp;pattern=' . $notfound_enc . '">Full website search</a>',
-]);
+site_footer();
 }

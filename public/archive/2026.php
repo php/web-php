@@ -10,10 +10,11 @@ $news = (new NewsHandler())->getNewsByYear(2026);
 site_header("News Archive - 2026", [
     'cache' => news_archive_last_modified($news, __FILE__),
     'cache_control' => 15 * 60,
+    'sidebar' => $SIDEBAR_DATA,
+    'sidebar_type' => 'nav',
+    'sidebar_label' => 'Archives by year',
 ]);
 ?>
-
-<h1>News Archive - 2026</h1>
 
 <p>
  Here are the most important news items we have published in 2026 on PHP.net.
@@ -24,4 +25,4 @@ site_header("News Archive - 2026", [
 <?php
 
 print_news($news, null, 500);
-site_footer(['elephpants' => true, 'sidebar' => $SIDEBAR_DATA]);
+site_footer();

@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_5_18.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.5.18 Release Announcement");
 ?>
-
-<h1>PHP 5.5.18 Release Announcement</h1>
-
      <p>The PHP development team announces the immediate availability of PHP
      5.5.18. Several bugs were fixed in this release. A regression in OpenSSL introduced in PHP 5.5.17 has
      also been addressed in this release.

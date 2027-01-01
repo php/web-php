@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/8_0_6.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 8.0.6 Release Announcement');
 ?>
-<h1>PHP 8.0.6 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP
 8.0.6. This release reverts a bug related to PDO_pgsql that was
 introduced in PHP 8.0.5.</p>

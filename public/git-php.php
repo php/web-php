@@ -21,8 +21,6 @@ $groups = [
 
 ?>
 
-<h1 class="content-header">Using Git for PHP Development</h1>
-
 <?php
 
 // We have a form submitted, and the user have read all the comments

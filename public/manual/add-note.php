@@ -9,7 +9,7 @@ include __DIR__ . '/spam_challenge.php';
 
 use phpweb\UserNotes\UserNote;
 
-site_header("Add Manual Note", ['css' => 'add-note.css']);
+site_header("Add Manual Note", ['css' => ['manual.css', 'add-note.css']]);
 
 // Copy over "sect", "redirect" and "repo" from GET to POST
 if (empty($_POST['sect']) && isset($_GET['sect'])) {
@@ -157,7 +157,6 @@ else {
 ?>
 
 <section id="add-note-usernotes" class="clearfix">
-  <h1>Adding a note to the manual</h1>
   <div class="note_description">
     <ul>
       <li>

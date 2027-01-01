@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/5_4_18.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 5.4.18 Release Announcement");
 ?>
-
-<h1>PHP 5.4.18 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP
 5.4.18. About 30 bugs were fixed, including security issues CVE-2013-4113 and CVE-2013-4248.
 </p>

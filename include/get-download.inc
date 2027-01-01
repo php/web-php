@@ -27,7 +27,7 @@ foreach ($possible_files as $name) {
 }
 
 // Print out common header
-site_header('Get Download', $site_config);
+site_header($file === false ? 'Download not found' : 'Get Download', $site_config);
 
 echo '<div id="mirrors-container">';
 $size = 0;
@@ -38,7 +38,6 @@ if ($file === false) {
  this server (<strong>{$MYSITE}</strong>).</p>";
 
     echo <<<EOT
-<h1>Download not found</h1>
 {$info}
 EOT;
 } else {

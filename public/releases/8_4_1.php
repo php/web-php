@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/8_4_1.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 8.4.1 Release Announcement');
 ?>
-<h1>PHP 8.4.1 Release Announcement</h1>
-
 <p>The PHP development team announces the immediate availability of PHP 8.4.1. This release marks
 the latest minor release of the PHP language.</p>
 

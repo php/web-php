@@ -3,9 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/7_3_7.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 7.3.7 Release Announcement");
 ?>
-
-  <h1>PHP 7.3.7 Release Announcement</h1>
-
   <p>The PHP development team announces the immediate availability of PHP
   7.3.7. This is a bug fix release.</p>
 

@@ -3,8 +3,6 @@ $_SERVER['BASE_PAGE'] = 'releases/4_3_9.php';
 require_once __DIR__ . '/../../include/prepend.inc';
 site_header("PHP 4.3.9 Release Announcement");
 ?>
-
-<h1>PHP 4.3.9 Release Announcement</h1>
 <p>[ <a href="/releases/4_3_9_fr.php">Version Fran&ccedil;aise</a> ]</p>
 <p>
  PHP Development Team is proud to announce the immediate release of PHP <a href="/downloads.php">PHP 4.3.9</a>.
